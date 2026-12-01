@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 04e5fd47175156c04fb1ff51ac1348f0584a5f0e
+          ref: 28ec10624cfc2ce27e317e1c35f96d44b7b284c5
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           node build-seo.mjs
           node tests/seo.mjs
-          node -e 'console.log("GALLERY_HTML:" + JSON.stringify(require("node:fs").readFileSync("public/client-success/index.html", "utf8")))'
+          git diff --exit-code -- public/client-success/index.html
           page=public/client-success/index.html
           grep -Fq 'Client photos and stories will appear here' "$page"
           grep -Fq 'The relevant immigration authority assesses and decides each application.' "$page"
@@ -35,3 +35,14 @@ jobs:
           test "$(grep -Fc 'class="client-success-caption">Visa approved' "$page")" = 2
           ! grep -Fq 'Client photos and stories will appear here' "$page"
           ! grep -Eq 'ignore\.txt|\.hidden\.png' "$page"
+      - name: Verify the generated page on Cloudflare
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp=$(mktemp)
+          curl --silent --show-error --fail --location --max-time 25 \
+            'https://bf59d583.eu-pathfinder.pages.dev/client-success/' --output "$temp"
+          grep -Fq '<h1>Client Success</h1>' "$temp"
+          grep -Fq 'The relevant immigration authority assesses and decides each application.' "$temp"
+          grep -Fq 'Speak with an adviser' "$temp"
+          grep -Fq '/styles.css?v=923d49de83a0' "$temp"
