@@ -20,7 +20,7 @@ const gulf=pages.get('/guides/europe-work-guidance-from-gulf/');
 for(const country of ['saudi-arabia','uae','qatar','oman','kuwait','bahrain'])assert.ok(gulf.includes(`/europe-jobs-from-${country}/`));
 for(const country of ['pakistan','india','nepal','bangladesh'])assert.ok(pages.get(`/europe-jobs-from-${country}/`).includes('Related regional guides'));
 const clientSuccess=pages.get('/client-success/');
-assert.ok(clientSuccess.includes('<h1>Client Success</h1>'));
+assert.ok(clientSuccess.includes('<h1>A New Chapter in Europe</h1>'));
 assert.ok(clientSuccess.includes('href="/#contact"'));
 assert.ok(pages.get('/').includes('href="/client-success/"'));
 console.log('SEO checks passed: 69 canonical pages, WebPage/Breadcrumb data, one H1, internal links/fragments, client success, eight African and six Gulf targets.');
