@@ -1,6 +1,22 @@
-# EU PathFinder Agency 
+# EU PathFinder Agency
 
-A responsive website for EU Pathfinder with European destination guides and worker-market landing pages for applicants in Pakistan, India, Bangladesh and Nepal, plus South Asian and African workers in Saudi Arabia, the UAE, Oman, Qatar, Kuwait and Bahrain. It includes work-route guidance, document checklists, support services, pricing information, FAQs, phone and WhatsApp contacts, email, and an enquiry form. Customer support and inquiries (calls and WhatsApp): +1 469 626 8272. Refunds and complaints (calls only): +1 289 914 3132. CEO contact: `Eupathfinder@gmail.com`. Format validation does not verify account registration or ownership.
+The official website of EuPathFinder.Agency helps workers explore employment in Europe and prepare for the next step. It offers destination guides, employer matching, work visa and residence permit guidance, and relocation support. Visitors can find document checklists, service and pricing information, FAQs, and an enquiry form.
+
+The site serves applicants in Pakistan, India, Bangladesh, and Nepal, as well as South Asian and African workers living in Saudi Arabia, the UAE, Oman, Qatar, Kuwait, and Bahrain.
+
+## Contact
+
+- **Customer support** — Call or WhatsApp +1 469 626 8272.
+- **Refunds and complaints by phone** — Call +1 289 914 3132. This number is for calls only.
+- **Refunds and complaints in writing** — Email [eupathfinder@gmail.com](mailto:eupathfinder@gmail.com).
+
+## A New Chapter in Europe
+
+Our Client Success page is dedicated to clients who received visa approval after working with EuPathFinder.Agency. The gallery is designed to feature documented approvals and portraits shared with each client’s permission.
+
+Our team helps applicants explore suitable roles, prepare their documents, and understand the application process. Visa decisions rest with the relevant immigration authority.
+
+[Explore A New Chapter in Europe](https://eupathfinder.agency/client-success/)
 
 Destination, worker-market and guide content live in `public\script.js`; `build-seo.mjs` prerenders the homepage and all routes into HTML with page-specific titles, descriptions, canonical URLs, and social metadata. It also generates the sitemap. Destination photos are from Wikipedia and Wikimedia Commons and are credited in the site footer; flag artwork supplies a fallback for destinations without a thumbnail. The original travel illustrations use fictional, non-official documents.
 
