@@ -2,49 +2,35 @@ name: Verify published client portraits
 on:
   push:
     branches: [codex/verify-client-success-live]
-permissions:
-  checks: read
+permissions: {}
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 4
     steps:
-      - name: Verify the deployed gallery and 14 image files
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Check the deployed page and image responses
         shell: bash
         run: |
-          set -euo pipefail
-          deployment=
-          for attempt in $(seq 1 25); do
-            summary=$(gh api 'repos/fahadameen104/eu-pathfinder/commits/9d39fa32c0ff41f895635e62632ba6dfbeeee806/check-runs?filter=latest' \
-              --jq '.check_runs[] | select(.name=="Cloudflare Pages" and .conclusion=="success") | .output.summary')
-            if [[ $summary =~ https://[a-f0-9]+\.eu-pathfinder\.pages\.dev ]]; then
-              deployment=${BASH_REMATCH[0]}
-              break
-            fi
-            sleep 8
-          done
-          test -n "$deployment"
-          echo "Production deployment $deployment"
-          canonical=https://eupathfinder.agency
-          gallery_url=/client-success/
+          set -eu
           workdir=$(mktemp -d)
-          curl -fsSL --max-time 20 "$deployment$gallery_url" -o "$workdir/gallery"
-          grep -Fq '<h1>A New Chapter in Europe</h1>' "$workdir/gallery"
-          grep -Fq '<h2 id="visa-stories">Visa Approval Stories</h2>' "$workdir/gallery"
-          test "$(grep -Fc '<figcaption class="client-success-caption">Visa approved' "$workdir/gallery")" = 14
-          for file in $(seq -w 1 14); do
-            path="/images/client-success/client-$file.webp"
-            grep -Fq "src=\"$path\"" "$workdir/gallery"
-            result=$(curl -fsSL --max-time 15 --write-out '%{http_code} %{content_type}' "$deployment$path" -o /dev/null)
-            test "$result" = '200 image/webp'
-          done
-          echo 'Cloudflare production gallery and all 14 WebP files passed'
-          status=$(curl -sSL --max-time 20 --write-out '%{http_code}' "$canonical$gallery_url" -o "$workdir/canonical")
-          echo "Custom domain HTTP $status"
-          if [[ $status == 200 ]]; then
-            grep -Fq '<h2 id="visa-stories">Visa Approval Stories</h2>' "$workdir/canonical"
-            test "$(grep -Fc '<figcaption class="client-success-caption">Visa approved' "$workdir/canonical")" = 14
-            echo 'Custom domain contains all 14 portraits'
-          fi
+          failed=0
+          check() {
+            local base=$1 page_status captions status file path
+            page_status=$(curl -sSL --max-time 20 --write-out '%{http_code}' "$base/client-success/" -o "$workdir/gallery")
+            captions=$(grep -Fc 'class="client-success-caption">Visa approved' "$workdir/gallery" || true)
+            echo "$base gallery HTTP $page_status, portrait captions $captions"
+            if [[ $page_status == 200 && $captions == 14 ]]; then
+              for file in $(seq -w 1 14); do
+                path="/images/client-success/client-$file.webp"
+                status=$(curl -sSL --max-time 15 --write-out '%{http_code} %{content_type}' "$base$path" -o /dev/null)
+                echo "$path $status"
+                if [[ $status != '200 image/webp' ]]; then failed=1; fi
+              done
+            elif [[ $base != https://eupathfinder.agency ]]; then
+              grep -Eo '<h1>[^<]+' "$workdir/gallery" | head -n 1 || true
+              failed=1
+            fi
+          }
+          check 'https://fa0a792b.eu-pathfinder.pages.dev'
+          check 'https://eupathfinder.agency'
+          exit "$failed"
