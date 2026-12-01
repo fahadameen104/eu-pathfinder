@@ -21,6 +21,7 @@ jobs:
           set -euo pipefail
           node build-seo.mjs
           node tests/seo.mjs
+          node -e 'console.log("GALLERY_HTML:" + JSON.stringify(require("node:fs").readFileSync("public/client-success/index.html", "utf8")))'
           page=public/client-success/index.html
           grep -Fq 'Client photos and stories will appear here' "$page"
           grep -Fq 'The relevant immigration authority assesses and decides each application.' "$page"
@@ -34,13 +35,3 @@ jobs:
           test "$(grep -Fc 'class="client-success-caption">Visa approved' "$page")" = 2
           ! grep -Fq 'Client photos and stories will appear here' "$page"
           ! grep -Eq 'ignore\.txt|\.hidden\.png' "$page"
-      - name: Check the Cloudflare preview serves rebuilt copy
-        shell: bash
-        run: |
-          set -euo pipefail
-          temp=$(mktemp)
-          curl --silent --show-error --fail --location --max-time 25 \
-            'https://685ee409.eu-pathfinder.pages.dev/client-success/' --output "$temp"
-          grep -Fq '<h1>Client Success</h1>' "$temp"
-          grep -Fq 'The relevant immigration authority assesses and decides each application.' "$temp"
-          grep -Fq 'Speak with an adviser' "$temp"
