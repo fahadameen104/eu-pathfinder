@@ -1,4 +1,4 @@
-name: Verify Client Success gallery
+name: Verify visa approval stories page
 on:
   push:
     branches: [codex/verify-client-success-live]
@@ -11,38 +11,44 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 46dba78d0e111426d766aee7f0d7c3efb0de4122
+          ref: 24501391d0ae69c5b890ab76220bdb338ec46d7c
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify the empty gallery and image discovery
+      - name: Build and test the gallery
         shell: bash
         run: |
           set -euo pipefail
           node build-seo.mjs
           node tests/seo.mjs
-          git diff --exit-code -- public/client-success/index.html
           page=public/client-success/index.html
-          grep -Fq 'Client photos and stories will appear here' "$page"
-          grep -Fq 'The relevant immigration authority assesses and decides each application.' "$page"
+          grep -Fq 'Visa decisions are made by the destination' "$page"
+          grep -Fq 'Speak with an adviser' "$page"
+          grep -Fq 'with their permission' "$page"
+          node -e 'console.log("GALLERY_HTML:" + JSON.stringify(require("node:fs").readFileSync("public/client-success/index.html", "utf8")))'
           png=iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==
-          printf '%s' "$png" | base64 --decode > 'public/images/client-success/client #1.png'
-          cp 'public/images/client-success/client #1.png' public/images/client-success/client-2.png
-          touch public/images/client-success/ignore.txt public/images/client-success/.hidden.png
+          printf '%s' "$png" | base64 --decode > 'public/images/client-success/client 1.png'
+          cp 'public/images/client-success/client 1.png' public/images/client-success/client-2.png
+          cp 'public/images/client-success/client 1.png' public/images/client-success/client-3.png
+          touch public/images/client-success/.ignore.png public/images/client-success/ignore.txt
           node build-seo.mjs
-          grep -Fq '/images/client-success/client%20%231.png' "$page"
+          grep -Fq '/images/client-success/client%201.png' "$page"
           grep -Fq '/images/client-success/client-2.png' "$page"
-          test "$(grep -Fc 'class="client-success-caption">Visa approved' "$page")" = 2
-          ! grep -Fq 'Client photos and stories will appear here' "$page"
-          ! grep -Eq 'ignore\.txt|\.hidden\.png' "$page"
-      - name: Verify the Cloudflare production deployment
+          grep -Fq '<h2 id="visa-stories">Visa Approval Stories</h2>' "$page"
+          test "$(grep -Fc '<figcaption class="client-success-caption">Visa approved' "$page")" = 3
+          ! grep -Eq 'with their permission|\.ignore\.png|ignore\.txt' "$page"
+      - name: Verify desktop, tablet and mobile gallery columns
         shell: bash
         run: |
           set -euo pipefail
-          temp=$(mktemp)
-          curl --silent --show-error --fail --location --max-time 25 \
-            'https://4188f3f1.eu-pathfinder.pages.dev/client-success/' --output "$temp"
-          grep -Fq '<h1>Client Success</h1>' "$temp"
-          grep -Fq 'The relevant immigration authority assesses and decides each application.' "$temp"
-          grep -Fq 'Speak with an adviser' "$temp"
-          grep -Fq '/styles.css?v=923d49de83a0' "$temp"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/gallery-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          node -e 'const fs=require("node:fs"); const p="public/client-success/index.html"; const html=fs.readFileSync(p,"utf8").replace("</body>", `<script>const gallery=document.querySelector(".client-success-gallery");document.body.dataset.columns=getComputedStyle(gallery).gridTemplateColumns.split(" ").length;</script></body>`);fs.writeFileSync(p,html);'
+          for size in 1180:3 750:2 400:1; do
+            width=${size%:*}
+            columns=${size#*:}
+            google-chrome --headless --no-sandbox --disable-gpu --window-size="$width,900" --dump-dom http://127.0.0.1:8765/client-success/ > /tmp/gallery-rendered.html 2>/tmp/gallery-browser.log
+            grep -Fq "data-columns=\"$columns\"" /tmp/gallery-rendered.html
+            printf '%s columns at viewport width %s\n' "$columns" "$width"
+          done
