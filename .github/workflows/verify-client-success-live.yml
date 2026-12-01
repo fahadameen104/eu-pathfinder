@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 28ec10624cfc2ce27e317e1c35f96d44b7b284c5
+          ref: 46dba78d0e111426d766aee7f0d7c3efb0de4122
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -35,13 +35,13 @@ jobs:
           test "$(grep -Fc 'class="client-success-caption">Visa approved' "$page")" = 2
           ! grep -Fq 'Client photos and stories will appear here' "$page"
           ! grep -Eq 'ignore\.txt|\.hidden\.png' "$page"
-      - name: Verify the generated page on Cloudflare
+      - name: Verify the live Client Success page
         shell: bash
         run: |
           set -euo pipefail
           temp=$(mktemp)
-          curl --silent --show-error --fail --location --max-time 25 \
-            'https://bf59d583.eu-pathfinder.pages.dev/client-success/' --output "$temp"
+          curl --silent --show-error --fail --location --retry 3 --retry-delay 3 --max-time 25 \
+            'https://eupathfinder.agency/client-success/' --output "$temp"
           grep -Fq '<h1>Client Success</h1>' "$temp"
           grep -Fq 'The relevant immigration authority assesses and decides each application.' "$temp"
           grep -Fq 'Speak with an adviser' "$temp"
