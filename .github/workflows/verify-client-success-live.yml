@@ -1,37 +1,46 @@
-name: Verify live Client Success
+name: Verify Client Success gallery
 on:
   push:
     branches: [codex/verify-client-success-live]
-permissions: {}
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Check production and deployment URLs
+      - uses: actions/checkout@v4
+        with:
+          ref: 04e5fd47175156c04fb1ff51ac1348f0584a5f0e
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the empty gallery and image discovery
         shell: bash
         run: |
-          set -u
-          production=https://eupathfinder.agency
-          deployment=https://b32ea75a.eu-pathfinder.pages.dev
-          workdir=$(mktemp -d)
-          failures=0
-          check() {
-            local url=$1 expected=$2 response
-            if response=$(curl --silent --show-error --location --max-time 20 \
-              --output "$workdir/body" --write-out '%{http_code} %{url_effective}' "$url"); then
-              printf '%s -> %s\n' "$url" "$response"
-              if [[ $response != '200 '* ]] || ! grep -Fq -- "$expected" "$workdir/body"; then
-                failures=$((failures + 1))
-              fi
-            else
-              failures=$((failures + 1))
-            fi
-          }
-          check "$production/" 'href="/client-success/"'
-          check "$production/client-success/" '<h1>Client Success</h1>'
-          check "$production/client-success/?deployment=0ecf2f2" '<h1>Client Success</h1>'
-          check "$production/sitemap.xml" '<loc>https://eupathfinder.agency/client-success/</loc>'
-          check "$production/robots.txt" 'Sitemap: https://eupathfinder.agency/sitemap.xml'
-          check "$deployment/client-success/" '<h1>Client Success</h1>'
-          exit "$failures"
+          set -euo pipefail
+          node build-seo.mjs
+          node tests/seo.mjs
+          page=public/client-success/index.html
+          grep -Fq 'Client photos and stories will appear here' "$page"
+          grep -Fq 'The relevant immigration authority assesses and decides each application.' "$page"
+          png=iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==
+          printf '%s' "$png" | base64 --decode > 'public/images/client-success/client #1.png'
+          cp 'public/images/client-success/client #1.png' public/images/client-success/client-2.png
+          touch public/images/client-success/ignore.txt public/images/client-success/.hidden.png
+          node build-seo.mjs
+          grep -Fq '/images/client-success/client%20%231.png' "$page"
+          grep -Fq '/images/client-success/client-2.png' "$page"
+          test "$(grep -Fc 'class="client-success-caption">Visa approved' "$page")" = 2
+          ! grep -Fq 'Client photos and stories will appear here' "$page"
+          ! grep -Eq 'ignore\.txt|\.hidden\.png' "$page"
+      - name: Check the Cloudflare preview serves rebuilt copy
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp=$(mktemp)
+          curl --silent --show-error --fail --location --max-time 25 \
+            'https://685ee409.eu-pathfinder.pages.dev/client-success/' --output "$temp"
+          grep -Fq '<h1>Client Success</h1>' "$temp"
+          grep -Fq 'The relevant immigration authority assesses and decides each application.' "$temp"
+          grep -Fq 'Speak with an adviser' "$temp"
