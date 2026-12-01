@@ -32,7 +32,7 @@ for(const img of html.matchAll(/<img\b[^>]*>/g))assert.match(img[0],/\balt="[^"]
 for(const json of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))JSON.parse(json[1]);
 }}
 await scan(fileURLToPath(new URL('../public',import.meta.url)));
-assert.equal(backgrounds.size,68);assert.equal(primaryPhotos.size,55);
+assert.equal(backgrounds.size,69);assert.equal(primaryPhotos.size,56);
 assert.equal(runInNewContext('isValidContactNumber("+12899143132")',scope),true);
 const {onRequestPost}=await import('../functions/api/enquiry.js');
 let sent=0,lastPayload;

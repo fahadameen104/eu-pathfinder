@@ -200,6 +200,7 @@ const guides = [
 ];
 
 const publicationPages = [
+  { slug: "client-success", title: "Client Success", description: "See the EuPathFinder.Agency client photo gallery and learn how to get guidance on the next step in your own application." },
   { slug:"services","title":"Guidance, Employer Matching and Relocation Services","description":"Explore EU PathFinder Agency guidance, employer-matching and relocation support. Understand deliverables, your preparation and next steps. Contact us for pricing."},
   { slug:"insights","title":"Insights and Resources for Work in Europe","description":"Explore EU PathFinder Agency articles about international hiring, work visas, residence permits, employer checks and preparation for life in Europe."},
   { slug:"gdpr","title":"GDPR Notice and Data Rights","description":"Read EU PathFinder Agency’s GDPR notice, processing information and contact route for access, correction, deletion and other applicable privacy rights."},
@@ -444,7 +445,7 @@ function renderPeoplePhotoSection(
 
 function pageVisualTheme() {
   const route = window.location.pathname.replace(/\/index\.html$/, "/").replace(/^\/+|\/+$/g, "");
-  const routes = ["", ...publicationPages.map(p => p.slug), ...countries.map(c => c.slug), ...workerMarkets.map(m => m.slug), ...guides.map(g => `guides/${g.slug}`), "privacy"];
+  const routes = ["", ...publicationPages.filter(p => p.slug !== "client-success").map(p => p.slug), ...countries.map(c => c.slug), ...workerMarkets.map(m => m.slug), ...guides.map(g => `guides/${g.slug}`), "privacy", "client-success"];
   const index = Math.max(0, routes.indexOf(route));
   const country = countries.find(c => c.slug === route);
   const extraPhotos = [
@@ -457,7 +458,7 @@ function pageVisualTheme() {
   const marketIndex = workerMarkets.findIndex(m => m.slug === route);
   const guideIndex = guides.findIndex(g => `guides/${g.slug}` === route);
   const articlePhoto = editorialContent.articles.find(a => `insights/${a.slug}` === route);
-  const primary = route === "insights" ? editorialContent.photos.team.src : articlePhoto ? editorialContent.photos[articlePhoto.image].src : route === "gdpr" ? editorialContent.photos.logistics.src : route === "refund-policy" ? editorialContent.photos.family.src : route === "services" ? "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=960&q=68" : !route ? "/images/editorial/airport-family.jpg" : country ? countryPhotos[country.slug] : marketIndex >= 0 ? marketPhotos[marketIndex] : guideIndex >= 0 ? (guides[guideIndex].background || extraPhotos[guideIndex + 1]) : extraPhotos[3];
+  const primary = route === "client-success" ? "/logo.png" : route === "insights" ? editorialContent.photos.team.src : articlePhoto ? editorialContent.photos[articlePhoto.image].src : route === "gdpr" ? editorialContent.photos.logistics.src : route === "refund-policy" ? editorialContent.photos.family.src : route === "services" ? "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=960&q=68" : !route ? "/images/editorial/airport-family.jpg" : country ? countryPhotos[country.slug] : marketIndex >= 0 ? marketPhotos[marketIndex] : guideIndex >= 0 ? (guides[guideIndex].background || extraPhotos[guideIndex + 1]) : extraPhotos[3];
   const secondary = primary;
   return { route, index, primary, secondary };
 }

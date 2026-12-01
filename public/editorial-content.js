@@ -716,3 +716,6 @@ const editorialContent = {
     "Healthcare support roles"
   ]
 };
+
+// Each entry refers to a photo cleared for public use, with document details removed from the image.
+const clientSuccessPhotos = [];
