@@ -717,5 +717,5 @@ const editorialContent = {
   ]
 };
 
-// Each entry refers to a photo cleared for public use, with document details removed from the image.
+// Optional captions, alt text and dimensions for approved portraits in images/client-success/.
 const clientSuccessPhotos = [];

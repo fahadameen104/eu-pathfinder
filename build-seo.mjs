@@ -1,4 +1,4 @@
-import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,6 +6,15 @@ import { runInNewContext } from "node:vm";
 
 const root = new URL(".", import.meta.url);
 const publicDir = new URL("public/", root);
+const galleryDir = new URL("images/client-success/", publicDir);
+const galleryEntries = await readdir(galleryDir, { withFileTypes: true }).catch((error) => {
+  if (error.code === "ENOENT") return [];
+  throw error;
+});
+const clientSuccessPhotoFiles = galleryEntries
+  .filter((entry) => entry.isFile() && /\.(avif|jpe?g|png|webp)$/i.test(entry.name) && !entry.name.startsWith("."))
+  .map((entry) => entry.name)
+  .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 const script = (await Promise.all(["editorial-content.js", "editorial-renderers.js", "script.js"].map(file => readFile(new URL(file, publicDir), "utf8")))).join("\n").replace(/\r\n/g, "\n");
 const stylesheet = (await readFile(new URL("styles.css", publicDir), "utf8")).replace(/\r\n/g, "\n");
 const analytics = (await readFile(new URL("analytics.js", publicDir), "utf8")).replace(/\r\n/g, "\n");
@@ -83,7 +92,7 @@ function renderPage(pathname) {
 
   runInNewContext(script, {
     document,
-    window: { location: { pathname, protocol: "https:" } }
+    window: { location: { pathname, protocol: "https:" }, clientSuccessPhotoFiles }
   }, { timeout: 5000 });
 
   return {
