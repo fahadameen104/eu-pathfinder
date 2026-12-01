@@ -62,30 +62,40 @@ function renderPolicyPage(kind) {
   return `<article class="editorial-page legal-page">${editorialHero(title,intro,"Policies & information",null)}<div class="wrap policy-dates"><p>Effective: ${policy.effective} · Last updated: ${policy.updated}</p><nav class="regional-links" aria-label="Related policies"><a href="/privacy/">Privacy policy</a><a href="/gdpr/">GDPR notice</a><a href="/refund-policy/">Refund and cancellation</a><a href="/services/">Service scope</a></nav></div><div class="wrap article-layout"><aside class="article-aside reading-card"><h2>On this page</h2><nav aria-label="Policy sections">${sections.map(s=>`<a href="#policy-${s.number}">${escapeHtml(s.title)}</a>`).join("")}</nav></aside><div class="article-prose">${kind==="gdpr"?'<section class="reading-card"><h2>Where GDPR applies</h2><p>This notice explains our data-protection commitments and how to contact us. It is not a certification or a claim that GDPR applies to every interaction. The legal rights and obligations depend on the applicable law and circumstances.</p><p>Contact <a href="mailto:info@eupathfinder.agency">info@eupathfinder.agency</a> to ask about access, correction, deletion, restriction, portability, objection or withdrawal of consent. Do not send passport scans or sensitive records with an initial request.</p></section>':""}${kind==="refund-policy"?'<section class="reading-card"><h2>Before you pay</h2><p>Request a written service agreement, an itemised fee breakdown and the cancellation and refund terms for your particular service. The provisions below are subject to mandatory consumer rights and any applicable legal requirements.</p><p><a href="mailto:Eupathfinder@gmail.com?subject=Cancellation%20or%20refund%20request">Email the refund team</a> · <a href="mailto:info@eupathfinder.agency">Contact customer support</a></p></section>':""}${sections.map(legalSection).join("")}</div></div></article>`;
 }
 function renderClientSuccessPage() {
-  const gallery = clientSuccessPhotos.length
-    ? `<ul class="client-success-gallery" aria-label="Client photos">
-        ${clientSuccessPhotos.map(({ file, width, height, alt }, index) => `
-          <li><img src="/images/client-success/${escapeHtml(file)}" alt="${escapeHtml(alt)}"
-            width="${width}" height="${height}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></li>
-        `).join("")}
+  const photoDetails = new Map(clientSuccessPhotos.map((photo) => [photo.file, photo]));
+  const photoFiles = window.clientSuccessPhotoFiles ?? [...photoDetails.keys()];
+  const gallery = photoFiles.length
+    ? `<ul class="client-success-gallery" aria-label="Client visa approval photos">
+        ${photoFiles.map((file, index) => {
+          const { alt = "EU PathFinder Agency client", caption = "Visa approved", width, height } = photoDetails.get(file) ?? {};
+          const dimensions = width && height ? ` width="${width}" height="${height}"` : "";
+          return `<li>
+            <img src="/images/client-success/${encodeURIComponent(file)}" alt="${escapeHtml(alt)}"${dimensions}
+              ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+            <p class="client-success-caption">${escapeHtml(caption)}</p>
+          </li>`;
+        }).join("")}
       </ul>`
-    : `<p class="client-success-empty">Client photos will appear here once they’re ready to share.</p>`;
+    : `<p class="client-success-empty">Client photos and stories will appear here when they’re ready to share.</p>`;
 
   return `<article class="editorial-page client-success">
     <header class="wrap client-success-hero">
       <div>
         <h1>Client Success</h1>
-        <p>Meet clients who reached a milestone in their visa or residence permit application with guidance from EuPathFinder.Agency.</p>
+        <p>Meet clients whose visas were approved after they worked with EuPathFinder.Agency. We help applicants explore employment opportunities, prepare documents, and understand the next steps.</p>
+        <p class="client-success-outcomes">The relevant immigration authority assesses and decides each application.</p>
       </div>
       <img class="client-success-brand" src="/brand-logo.png" width="120" height="130" alt="" decoding="async">
     </header>
     <div class="wrap client-success-body">
       ${gallery}
-      <div class="client-success-contact">
-        <h2>Talk with an adviser</h2>
-        <p>Ask about the documents, steps and options for your own application.</p>
-        <a class="button primary" href="/#contact">Contact us</a>
-      </div>
+      <section class="client-success-contact">
+        <div>
+          <h2>Planning your next step?</h2>
+          <p>Ask us about employment opportunities and the documents to prepare for your application.</p>
+        </div>
+        <a class="button button-gold" href="/#contact">Speak with an adviser</a>
+      </section>
     </div>
   </article>`;
 }
