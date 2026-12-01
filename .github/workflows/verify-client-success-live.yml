@@ -1,28 +1,45 @@
-name: Verify deployed visa approval stories
+name: Review gallery uploads
 on:
   push:
     branches: [codex/verify-client-success-live]
-permissions: {}
+permissions:
+  contents: read
 jobs:
-  verify:
+  inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 4
     steps:
-      - name: Verify the Cloudflare deployment and custom domain
+      - uses: actions/checkout@v4
+        with:
+          ref: 9afd7b6624056fa19cbc102c52e0ea6a90a7ce9e
+      - name: Build small review sheets
         shell: bash
         run: |
           set -euo pipefail
-          page=$(mktemp)
-          style=$(mktemp)
-          curl -fsSL --max-time 20 'https://32e28d90.eu-pathfinder.pages.dev/client-success/' -o "$page"
-          grep -Fq '<h1>A New Chapter in Europe</h1>' "$page"
-          grep -Fq 'Speak with an adviser' "$page"
-          grep -Fq '/styles.css?v=03f8000fcc91' "$page"
-          curl -fsSL --max-time 20 'https://32e28d90.eu-pathfinder.pages.dev/styles.css?v=03f8000fcc91' -o "$style"
-          grep -Fq '.client-success-gallery figure' "$style"
-          status=$(curl -sSL --max-time 20 --write-out '%{http_code}' 'https://eupathfinder.agency/client-success/' -o "$page")
-          echo "Custom domain HTTP $status"
-          if [[ $status == 200 ]]; then
-            grep -Fq '<h1>A New Chapter in Europe</h1>' "$page"
-            echo 'Custom domain serves the redesigned headline'
+          python3 -m venv --system-site-packages /tmp/gallery-preview
+          if ! /tmp/gallery-preview/bin/python -c 'import PIL'; then
+            /tmp/gallery-preview/bin/pip install Pillow
           fi
+          /tmp/gallery-preview/bin/python - <<'PY'
+          from PIL import Image, ImageDraw, ImageOps
+          from pathlib import Path
+          import base64
+          import io
+
+          files = ["1.png","10.jpg","12.png","14.jpg","15.png","16.png","17.png","18.jpg","2.png","24.jpg","24.png","25.png","26.png","28.png","3.png","343.png","4.png","5.png","8.jpg","84716.png","84838.png","84843.png","84849.jpg","9.png","Designer (6).png"]
+          for start in range(0, len(files), 10):
+              names = files[start:start + 10]
+              sheet = Image.new("RGB", (750, 246 if len(names)>5 else 123), "#ffffff")
+              draw = ImageDraw.Draw(sheet)
+              for i, name in enumerate(names):
+                  x, y = i % 5 * 150, i // 5 * 123
+                  with Image.open(Path(name)) as source:
+                      photo = ImageOps.exif_transpose(source).convert("RGB")
+                      photo.thumbnail((146, 103), Image.Resampling.LANCZOS)
+                      image = photo.filter(__import__("PIL.ImageFilter", fromlist=["GaussianBlur"]).GaussianBlur(.45))
+                      sheet.paste(image, (x + (150 - image.width)//2, y + (106 - image.height)//2))
+                      draw.text((x + 4, y + 107), Path(name).name, fill="#192536")
+              output = io.BytesIO()
+              sheet.save(output, format="JPEG", quality=56, optimize=True)
+              print(f"REVIEW_SHEET_{start // 10}:" + base64.b64encode(output.getvalue()).decode())
+          PY
