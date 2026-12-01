@@ -1,0 +1,37 @@
+name: Verify live Client Success
+on:
+  push:
+    branches: [codex/verify-client-success-live]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check production and deployment URLs
+        shell: bash
+        run: |
+          set -u
+          production=https://eupathfinder.agency
+          deployment=https://b32ea75a.eu-pathfinder.pages.dev
+          workdir=$(mktemp -d)
+          failures=0
+          check() {
+            local url=$1 expected=$2 response
+            if response=$(curl --silent --show-error --location --max-time 20 \
+              --output "$workdir/body" --write-out '%{http_code} %{url_effective}' "$url"); then
+              printf '%s -> %s\n' "$url" "$response"
+              if [[ $response != '200 '* ]] || ! grep -Fq -- "$expected" "$workdir/body"; then
+                failures=$((failures + 1))
+              fi
+            else
+              failures=$((failures + 1))
+            fi
+          }
+          check "$production/" 'href="/client-success/"'
+          check "$production/client-success/" '<h1>Client Success</h1>'
+          check "$production/client-success/?deployment=0ecf2f2" '<h1>Client Success</h1>'
+          check "$production/sitemap.xml" '<loc>https://eupathfinder.agency/client-success/</loc>'
+          check "$production/robots.txt" 'Sitemap: https://eupathfinder.agency/sitemap.xml'
+          check "$deployment/client-success/" '<h1>Client Success</h1>'
+          exit "$failures"
