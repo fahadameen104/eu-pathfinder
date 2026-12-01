@@ -1,76 +1,50 @@
-name: Build privacy-safe client gallery assets
+name: Verify published client portraits
 on:
   push:
     branches: [codex/verify-client-success-live]
 permissions:
-  contents: read
+  checks: read
 jobs:
-  prepare:
+  live:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
-    strategy:
-      matrix:
-        batch: [0, 1, 2]
+    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 9afd7b6624056fa19cbc102c52e0ea6a90a7ce9e
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Prepare gallery assets
+      - name: Verify the deployed gallery and 14 image files
         env:
-          GALLERY_BATCH: ${{ matrix.batch }}
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m venv --system-site-packages /tmp/gallery-assets
-          if ! /tmp/gallery-assets/bin/python -c 'import PIL' 2>/dev/null; then
-            /tmp/gallery-assets/bin/pip install Pillow
-          fi
-          /tmp/gallery-assets/bin/python - <<'PY'
-          from PIL import Image, ImageOps
-          from pathlib import Path
-          import base64
-          import json
-          import os
-
-          plan = [["2.png",0.3,0.03,0.8,0.47,"Client wearing glasses outdoors"],["12.png",0.447,0.035,0.94,0.96,"Client smiling in glasses"],["3.png",0.2,0.015,0.8,0.48,"Client in a yellow striped shirt"],["15.png",0.045,0.015,0.531,0.63,"Client wearing glasses and a dark shirt"],["4.png",0.02,0.01,0.573,0.56,"Client with her hand resting against her face"],["84838.png",0.322,0.21,0.613,0.57,"Seated client in a dark shirt"],["5.png",0.145,0.095,0.86,0.461,"Client smiling in glasses with blue reflections"],["10.jpg",0.2,0.01,0.88,0.54,"Client in a plaid shirt"],["26.png",0.34,0.025,0.87,0.86,"Client in a blue top outdoors"],["343.png",0.2,0.04,0.84,0.48,"Client in a dark crew-neck shirt"],["25.png",0.42,0.015,0.96,0.96,"Client wearing a lavender scarf"],["24.jpg",0,0.08,1,0.65,"Three clients standing together"],["24.png",0.49,0.015,0.975,0.65,"Client in a striped top"],["28.png",0.47,0.015,0.965,0.68,"Client wearing a burgundy scarf"]]
-          batch = int(os.environ["GALLERY_BATCH"])
-          gallery = Path("public/images/client-success")
-          catalog = []
-          for i, (source, x0, y0, x1, y1, alt) in enumerate(plan):
-              if batch and i // 5 != batch:
-                  continue
-              target = gallery / f"client-{i+1:02d}.webp"
-              with Image.open(source) as original:
-                  photo = ImageOps.exif_transpose(original).convert("RGB")
-                  crop = photo.crop(tuple(round(f * n) for f, n in zip((x0, y0, x1, y1), (photo.width, photo.height, photo.width, photo.height))))
-                  crop.thumbnail((720, 720), Image.Resampling.LANCZOS)
-                  crop.save(target, "WEBP", quality=81, method=6)
-                  catalog.append(dict(file=target.name, width=crop.width, height=crop.height, alt=alt))
-              with Image.open(target) as exported:
-                  exported.load()
-                  assert exported.format == "WEBP" and not any(key in exported.info for key in ("exif", "xmp"))
-              if i // 5 == batch:
-                  raw = target.read_bytes()
-                  encoded = base64.b64encode(raw).decode()
-                  print(f"WEBP_BYTES:{target.name}:{len(raw)}")
-                  for chunk in range(0, len(encoded), 10000):
-                      print(f"WEBP_CHUNK:{target.name}:{chunk // 10000}:{encoded[chunk:chunk + 10000]}")
-          if batch == 0:
-              registry = Path("public/editorial-content.js")
-              before = registry.read_text(encoding="utf-8")
-              old = "const clientSuccessPhotos = [];"
-              assert before.count(old) == 1
-              definition = "const clientSuccessPhotos = " + json.dumps(catalog, ensure_ascii=False, indent=2) + ";"
-              registry.write_text(before.replace(old, definition), encoding="utf-8")
-              print("GALLERY_MANIFEST:" + json.dumps(definition, ensure_ascii=False))
-          PY
-          if [[ $GALLERY_BATCH == 0 ]]; then
-            node build-seo.mjs
-            node tests/seo.mjs
-            page=public/client-success/index.html
-            test "$(grep -Fc '<figcaption class="client-success-caption">Visa approved' "$page")" = 14
-            node -e 'console.log("GALLERY_HTML:" + JSON.stringify(require("node:fs").readFileSync("public/client-success/index.html", "utf8")))'
+          deployment=
+          for attempt in $(seq 1 25); do
+            summary=$(gh api 'repos/fahadameen104/eu-pathfinder/commits/9d39fa32c0ff41f895635e62632ba6dfbeeee806/check-runs?filter=latest' \
+              --jq '.check_runs[] | select(.name=="Cloudflare Pages" and .conclusion=="success") | .output.summary')
+            if [[ $summary =~ https://[a-f0-9]+\.eu-pathfinder\.pages\.dev ]]; then
+              deployment=${BASH_REMATCH[0]}
+              break
+            fi
+            sleep 8
+          done
+          test -n "$deployment"
+          echo "Production deployment $deployment"
+          canonical=https://eupathfinder.agency
+          gallery_url=/client-success/
+          workdir=$(mktemp -d)
+          curl -fsSL --max-time 20 "$deployment$gallery_url" -o "$workdir/gallery"
+          grep -Fq '<h1>A New Chapter in Europe</h1>' "$workdir/gallery"
+          grep -Fq '<h2 id="visa-stories">Visa Approval Stories</h2>' "$workdir/gallery"
+          test "$(grep -Fc '<figcaption class="client-success-caption">Visa approved' "$workdir/gallery")" = 14
+          for file in $(seq -w 1 14); do
+            path="/images/client-success/client-$file.webp"
+            grep -Fq "src=\"$path\"" "$workdir/gallery"
+            result=$(curl -fsSL --max-time 15 --write-out '%{http_code} %{content_type}' "$deployment$path" -o /dev/null)
+            test "$result" = '200 image/webp'
+          done
+          echo 'Cloudflare production gallery and all 14 WebP files passed'
+          status=$(curl -sSL --max-time 20 --write-out '%{http_code}' "$canonical$gallery_url" -o "$workdir/canonical")
+          echo "Custom domain HTTP $status"
+          if [[ $status == 200 ]]; then
+            grep -Fq '<h2 id="visa-stories">Visa Approval Stories</h2>' "$workdir/canonical"
+            test "$(grep -Fc '<figcaption class="client-success-caption">Visa approved' "$workdir/canonical")" = 14
+            echo 'Custom domain contains all 14 portraits'
           fi
