@@ -1,45 +1,76 @@
-name: Review document-free client portraits
+name: Build privacy-safe client gallery assets
 on:
   push:
     branches: [codex/verify-client-success-live]
 permissions:
   contents: read
 jobs:
-  review:
+  prepare:
     runs-on: ubuntu-latest
     timeout-minutes: 4
+    strategy:
+      matrix:
+        batch: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
           ref: 9afd7b6624056fa19cbc102c52e0ea6a90a7ce9e
-      - name: Check the portrait framing
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare gallery assets
+        env:
+          GALLERY_BATCH: ${{ matrix.batch }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m venv --system-site-packages /tmp/gallery-preview
-          if ! /tmp/gallery-preview/bin/python -c 'import PIL' 2>/dev/null; then
-            /tmp/gallery-preview/bin/pip install Pillow
+          python3 -m venv --system-site-packages /tmp/gallery-assets
+          if ! /tmp/gallery-assets/bin/python -c 'import PIL' 2>/dev/null; then
+            /tmp/gallery-assets/bin/pip install Pillow
           fi
-          /tmp/gallery-preview/bin/python - <<'PY'
-          from PIL import Image, ImageDraw, ImageOps
+          /tmp/gallery-assets/bin/python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
           import base64
-          import io
+          import json
+          import os
 
-          plan = [["2.png",0.3,0.03,0.8,0.47],["12.png",0.447,0.035,0.94,0.96],["3.png",0.2,0.015,0.8,0.48],["15.png",0.045,0.015,0.531,0.63],["4.png",0.02,0.01,0.573,0.56],["84838.png",0.322,0.21,0.613,0.57],["5.png",0.145,0.095,0.86,0.461],["10.jpg",0.2,0.01,0.88,0.54],["26.png",0.34,0.025,0.87,0.86],["343.png",0.2,0.04,0.84,0.48],["25.png",0.42,0.015,0.96,0.96],["24.jpg",0,0.08,1,0.65],["24.png",0.49,0.015,0.975,0.65],["28.png",0.47,0.015,0.965,0.68]]
-          for start in range(0, len(plan), 7):
-              entries = plan[start:start + 7]
-              sheet = Image.new("RGB", (800, 400), "#eee6d8")
-              draw = ImageDraw.Draw(sheet)
-              for i, (name, left, top, right, bottom) in enumerate(entries):
-                  with Image.open(name) as source:
-                      image = ImageOps.exif_transpose(source).convert("RGB")
-                      box = tuple(round(v * scale) for v, scale in zip((left, top, right, bottom), (image.width, image.height, image.width, image.height)))
-                      photo = image.crop(box)
-                      photo.thumbnail((194, 171), Image.Resampling.LANCZOS)
-                      x, y = i % 4 * 200, i // 4 * 200
-                      sheet.paste(photo, (x + (200 - photo.width)//2, y + 4 + (171 - photo.height)//2))
-                      draw.text((x + 5, y + 182), f"{start+i+1:02d} {name}", fill="#192536")
-              output = io.BytesIO()
-              sheet.save(output, format="JPEG", quality=68, optimize=True)
-              print(f"CROP_SHEET_{start // 7}:" + base64.b64encode(output.getvalue()).decode())
+          plan = [["2.png",0.3,0.03,0.8,0.47,"Client wearing glasses outdoors"],["12.png",0.447,0.035,0.94,0.96,"Client smiling in glasses"],["3.png",0.2,0.015,0.8,0.48,"Client in a yellow striped shirt"],["15.png",0.045,0.015,0.531,0.63,"Client wearing glasses and a dark shirt"],["4.png",0.02,0.01,0.573,0.56,"Client with her hand resting against her face"],["84838.png",0.322,0.21,0.613,0.57,"Seated client in a dark shirt"],["5.png",0.145,0.095,0.86,0.461,"Client smiling in glasses with blue reflections"],["10.jpg",0.2,0.01,0.88,0.54,"Client in a plaid shirt"],["26.png",0.34,0.025,0.87,0.86,"Client in a blue top outdoors"],["343.png",0.2,0.04,0.84,0.48,"Client in a dark crew-neck shirt"],["25.png",0.42,0.015,0.96,0.96,"Client wearing a lavender scarf"],["24.jpg",0,0.08,1,0.65,"Three clients standing together"],["24.png",0.49,0.015,0.975,0.65,"Client in a striped top"],["28.png",0.47,0.015,0.965,0.68,"Client wearing a burgundy scarf"]]
+          batch = int(os.environ["GALLERY_BATCH"])
+          gallery = Path("public/images/client-success")
+          catalog = []
+          for i, (source, x0, y0, x1, y1, alt) in enumerate(plan):
+              if batch and i // 5 != batch:
+                  continue
+              target = gallery / f"client-{i+1:02d}.webp"
+              with Image.open(source) as original:
+                  photo = ImageOps.exif_transpose(original).convert("RGB")
+                  crop = photo.crop(tuple(round(f * n) for f, n in zip((x0, y0, x1, y1), (photo.width, photo.height, photo.width, photo.height))))
+                  crop.thumbnail((720, 720), Image.Resampling.LANCZOS)
+                  crop.save(target, "WEBP", quality=81, method=6)
+                  catalog.append(dict(file=target.name, width=crop.width, height=crop.height, alt=alt))
+              with Image.open(target) as exported:
+                  exported.load()
+                  assert exported.format == "WEBP" and not any(key in exported.info for key in ("exif", "xmp"))
+              if i // 5 == batch:
+                  raw = target.read_bytes()
+                  encoded = base64.b64encode(raw).decode()
+                  print(f"WEBP_BYTES:{target.name}:{len(raw)}")
+                  for chunk in range(0, len(encoded), 10000):
+                      print(f"WEBP_CHUNK:{target.name}:{chunk // 10000}:{encoded[chunk:chunk + 10000]}")
+          if batch == 0:
+              registry = Path("public/editorial-content.js")
+              before = registry.read_text(encoding="utf-8")
+              old = "const clientSuccessPhotos = [];"
+              assert before.count(old) == 1
+              definition = "const clientSuccessPhotos = " + json.dumps(catalog, ensure_ascii=False, indent=2) + ";"
+              registry.write_text(before.replace(old, definition), encoding="utf-8")
+              print("GALLERY_MANIFEST:" + json.dumps(definition, ensure_ascii=False))
           PY
+          if [[ $GALLERY_BATCH == 0 ]]; then
+            node build-seo.mjs
+            node tests/seo.mjs
+            page=public/client-success/index.html
+            test "$(grep -Fc '<figcaption class="client-success-caption">Visa approved' "$page")" = 14
+            node -e 'console.log("GALLERY_HTML:" + JSON.stringify(require("node:fs").readFileSync("public/client-success/index.html", "utf8")))'
+          fi
