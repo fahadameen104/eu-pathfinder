@@ -200,7 +200,7 @@ const guides = [
 ];
 
 const publicationPages = [
-  { slug: "client-success", title: "Client Success", description: "See client visa approval stories and learn how EuPathFinder.Agency can help you prepare for your own application." },
+  { slug: "client-success", title: "A New Chapter in Europe", description: "Browse visa approval stories from EuPathFinder.Agency clients and see how our team can help you prepare for your own application." },
   { slug:"services","title":"Guidance, Employer Matching and Relocation Services","description":"Explore EU PathFinder Agency guidance, employer-matching and relocation support. Understand deliverables, your preparation and next steps. Contact us for pricing."},
   { slug:"insights","title":"Insights and Resources for Work in Europe","description":"Explore EU PathFinder Agency articles about international hiring, work visas, residence permits, employer checks and preparation for life in Europe."},
   { slug:"gdpr","title":"GDPR Notice and Data Rights","description":"Read EU PathFinder Agency’s GDPR notice, processing information and contact route for access, correction, deletion and other applicable privacy rights."},

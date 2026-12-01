@@ -65,34 +65,41 @@ function renderClientSuccessPage() {
   const photoDetails = new Map(clientSuccessPhotos.map((photo) => [photo.file, photo]));
   const photoFiles = window.clientSuccessPhotoFiles ?? [...photoDetails.keys()];
   const gallery = photoFiles.length
-    ? `<ul class="client-success-gallery" aria-label="Client visa approval photos">
-        ${photoFiles.map((file, index) => {
-          const { alt = "EU PathFinder Agency client", caption = "Visa approved", width, height } = photoDetails.get(file) ?? {};
-          const dimensions = width && height ? ` width="${width}" height="${height}"` : "";
-          return `<li>
-            <img src="/images/client-success/${encodeURIComponent(file)}" alt="${escapeHtml(alt)}"${dimensions}
-              ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
-            <p class="client-success-caption">${escapeHtml(caption)}</p>
-          </li>`;
-        }).join("")}
-      </ul>`
-    : `<p class="client-success-empty">Client photos and stories will appear here when they’re ready to share.</p>`;
+    ? `<section class="client-success-body" aria-labelledby="visa-stories">
+        <h2 id="visa-stories">Visa Approval Stories</h2>
+        <ul class="client-success-gallery" role="list">
+          ${photoFiles.map((file, index) => {
+            const { alt = "EuPathFinder.Agency client", caption = "Visa approved", width, height } = photoDetails.get(file) ?? {};
+            const dimensions = width && height ? ` width="${width}" height="${height}"` : "";
+            return `<li>
+              <figure>
+                <img src="/images/client-success/${encodeURIComponent(file)}" alt="${escapeHtml(alt)}"${dimensions}
+                  ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+                <figcaption class="client-success-caption">${escapeHtml(caption)}</figcaption>
+              </figure>
+            </li>`;
+          }).join("")}
+        </ul>
+      </section>`
+    : `<div class="client-success-body"><p class="client-success-empty">We’ll share client photos here with their permission.</p></div>`;
 
   return `<article class="editorial-page client-success">
     <header class="wrap client-success-hero">
-      <div>
-        <h1>Client Success</h1>
-        <p>Meet clients whose visas were approved after they worked with EuPathFinder.Agency. We help applicants explore employment opportunities, prepare documents, and understand the next steps.</p>
-        <p class="client-success-outcomes">The relevant immigration authority assesses and decides each application.</p>
+      <div class="client-success-intro">
+        <h1>A New Chapter in Europe</h1>
+        <p>Meet clients who received visa approval after working with EuPathFinder.Agency. We help applicants explore employment opportunities, prepare their documents and understand each step of the application process.</p>
       </div>
-      <img class="client-success-brand" src="/brand-logo.png" width="120" height="130" alt="" decoding="async">
+      <div class="client-success-mark" aria-hidden="true">
+        <img class="client-success-brand" src="/brand-logo.png" width="120" height="130" alt="" decoding="async">
+      </div>
     </header>
-    <div class="wrap client-success-body">
+    <div class="wrap client-success-content">
       ${gallery}
       <section class="client-success-contact">
         <div>
-          <h2>Planning your next step?</h2>
-          <p>Ask us about employment opportunities and the documents to prepare for your application.</p>
+          <h2>Plan your next step</h2>
+          <p>Talk with our team about employer matching and the documents to prepare for your chosen destination.</p>
+          <p class="client-success-outcomes">Visa decisions are made by the destination’s immigration authority.</p>
         </div>
         <a class="button button-gold" href="/#contact">Speak with an adviser</a>
       </section>
