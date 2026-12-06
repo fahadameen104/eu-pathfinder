@@ -64,25 +64,36 @@ function renderPolicyPage(kind) {
 function renderClientSuccessPage() {
   const photoDetails = new Map(clientSuccessPhotos.map((photo) => [photo.file, photo]));
   const photoFiles = window.clientSuccessPhotoFiles ?? [...photoDetails.keys()];
-  const gallery = photoFiles.length
-    ? `<section class="client-success-body" aria-labelledby="visa-stories">
-        <h2 id="visa-stories">Client Photos and Travel Images</h2>
-        <p>Client photos are shared with permission. AI-edited images are labelled and are not evidence of visa approval.</p>
+  const isDocument = file => file.startsWith("document-");
+  const photos = photoFiles.filter(file => !isDocument(file));
+  const documents = photoFiles.filter(isDocument);
+  const galleryItems = (files, defaultAlt, prioritizeFirst = false) => `
         <ul class="client-success-gallery" role="list">
-          ${photoFiles.map((file, index) => {
-            const { alt = "EuPathFinder.Agency gallery image", caption = "Gallery image", width, height } = photoDetails.get(file) ?? {};
+          ${files.map((file, index) => {
+            const { alt = defaultAlt, width, height } = photoDetails.get(file) ?? {};
             const dimensions = width && height ? ` width="${width}" height="${height}"` : "";
             return `<li>
               <figure>
                 <img src="/images/client-success/${encodeURIComponent(file)}" alt="${escapeHtml(alt)}"${dimensions}
-                  ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
-                <figcaption class="client-success-caption">${escapeHtml(caption)}</figcaption>
+                  ${prioritizeFirst && index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
               </figure>
             </li>`;
           }).join("")}
-        </ul>
+        </ul>`;
+  const photoGallery = photos.length
+    ? `<section class="client-success-body" aria-labelledby="client-gallery-title">
+        <h2 id="client-gallery-title">Client Photos and Travel Images</h2>
+        ${documents.length ? '<p><a href="#client-documents">Jump to documents with personal details covered</a></p>' : ''}
+        ${galleryItems(photos, "Photo shared with EuPathFinder.Agency.", true)}
       </section>`
-    : `<div class="client-success-body"><p class="client-success-empty">We’ll share client photos here with their permission.</p></div>`;
+    : "";
+  const documentGallery = documents.length
+    ? `<section class="client-success-body" id="client-documents" aria-labelledby="client-documents-title">
+        <h2 id="client-documents-title">Documents With Personal Details Covered</h2>
+        <p>Personal details and scannable codes are covered in these copies.</p>
+        ${galleryItems(documents, "Document image with identifying details covered.")}
+      </section>`
+    : "";
 
   return `<article class="editorial-page client-success">
     <header class="wrap client-success-hero">
@@ -95,7 +106,7 @@ function renderClientSuccessPage() {
       </div>
     </header>
     <div class="wrap client-success-content">
-      ${gallery}
+      ${photoGallery}${documentGallery || (!photoGallery ? '<p class="client-success-body">We’ll share client photos here with their permission.</p>' : '')}
       <section class="client-success-contact">
         <div>
           <h2>Plan your next step</h2>

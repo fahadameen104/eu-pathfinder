@@ -717,12 +717,11 @@ const editorialContent = {
   ]
 };
 
-// Captions, alt text and dimensions for photos in images/client-success/.
+// Alt text and dimensions for selected photos in images/client-success/.
 const clientSuccessPhotos = [
   {
     file: "client-portrait-01.webp",
     alt: "Client holding a document with identifying details covered.",
-    caption: "Client photo shared with permission",
     width: 1024,
     height: 1024
   },
@@ -735,5 +734,5 @@ const clientSuccessPhotos = [
     "gallery-travel-06.webp",
     "gallery-travel-07.webp",
     "sofia-airport.webp"
-  ].map(file => ({ file, alt: "AI-edited travel image.", caption: "AI-edited gallery image" }))
+  ].map(file => ({ file, alt: "Travel photo shared with EuPathFinder.Agency." }))
 ];

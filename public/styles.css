@@ -3950,6 +3950,13 @@ body { background:#100f30; }
 .client-success-body h2 {
   margin-bottom: clamp(1.15rem, 3vw, 2rem);
 }
+.client-success-body + .client-success-body {
+  margin-top: clamp(1rem, 3vw, 2rem);
+}
+.client-success-body a {
+  color: #294762;
+  text-underline-offset: .2em;
+}
 .client-success-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3979,18 +3986,6 @@ body { background:#100f30; }
   aspect-ratio: 4 / 3;
   object-fit: contain;
   background: #e9e0d2;
-}
-.client-success-caption {
-  margin: 0;
-  padding: .9rem 1rem;
-  border-top: 2px solid var(--story-gold);
-  color: var(--story-ink);
-  font-weight: 650;
-  overflow-wrap: anywhere;
-}
-.client-success-empty {
-  margin: 0;
-  color: #3b485d;
 }
 .client-success-contact {
   display: flex;
