@@ -66,10 +66,11 @@ function renderClientSuccessPage() {
   const photoFiles = window.clientSuccessPhotoFiles ?? [...photoDetails.keys()];
   const gallery = photoFiles.length
     ? `<section class="client-success-body" aria-labelledby="visa-stories">
-        <h2 id="visa-stories">Visa Approval Stories</h2>
+        <h2 id="visa-stories">Client Photos and Travel Images</h2>
+        <p>Client photos are shared with permission. AI-edited images are labelled and are not evidence of visa approval.</p>
         <ul class="client-success-gallery" role="list">
           ${photoFiles.map((file, index) => {
-            const { alt = "EuPathFinder.Agency client", caption = "Visa approved", width, height } = photoDetails.get(file) ?? {};
+            const { alt = "EuPathFinder.Agency gallery image", caption = "Gallery image", width, height } = photoDetails.get(file) ?? {};
             const dimensions = width && height ? ` width="${width}" height="${height}"` : "";
             return `<li>
               <figure>
@@ -87,7 +88,7 @@ function renderClientSuccessPage() {
     <header class="wrap client-success-hero">
       <div class="client-success-intro">
         <h1>A New Chapter in Europe</h1>
-        <p>Meet clients who received visa approval after working with EuPathFinder.Agency. We help applicants explore employment opportunities, prepare their documents and understand each step of the application process.</p>
+        <p>See photos shared with EuPathFinder.Agency. We help applicants explore employment opportunities, prepare their documents and understand the steps involved in working abroad.</p>
       </div>
       <div class="client-success-mark" aria-hidden="true">
         <img class="client-success-brand" src="/brand-logo.png" width="120" height="130" alt="" decoding="async">
@@ -107,7 +108,75 @@ function renderClientSuccessPage() {
   </article>`;
 }
 
+function renderCanadaPage() {
+  const message = "Hello EU PathFinder Agency, I would like information about Canada services.\nCurrent country of residence: \nOccupation and experience: \nPurpose of my enquiry: ";
+  const work = "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/";
+  const official = "https://www.canada.ca/en/immigration-refugees-citizenship/services/";
+  const photo = editorialContent.photos.arrival;
+  return `<article class="editorial-page canada-page">
+    <header class="wrap client-success-hero canada-hero">
+      <div class="client-success-intro">
+        <p class="eyebrow">Canada</p>
+        <h1>Planning to work in Canada?</h1>
+        <p>Start with the two types of Canadian work permits. Then tell EU PathFinder Agency about your plans so we can discuss document preparation, relocation support and pricing.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="${whatsappLink(whatsappNumber,message)}" target="_blank" rel="noopener noreferrer">Discuss Canada services on WhatsApp</a>
+          <a class="text-link" href="${emailLink('Canada services enquiry',message)}">Email our team</a>
+        </div>
+      </div>
+      <img class="canada-hero-photo" src="${photo.src}" alt="${escapeHtml(photo.alt)}" width="${photo.width}" height="${photo.height}" fetchpriority="high" decoding="async">
+    </header>
+    <nav class="wrap canada-page-nav" aria-label="On this page">
+      <a href="#work-permits">Work permits</a>
+      <a href="#other-canada-routes">Study, visit or immigrate</a>
+      <a href="#canada-enquiries">Talk to our team</a>
+    </nav>
+    <div class="wrap canada-content">
+      <section class="reading-card" id="work-permits" aria-labelledby="work-permits-title">
+        <h2 id="work-permits-title">Canadian work permits at a glance</h2>
+        <div class="canada-permits">
+          <div>
+            <h3>Employer-specific work permit</h3>
+            <p>This permit limits where or for whom you can work according to its conditions. Ask the employer whether the role requires a Labour Market Impact Assessment (LMIA) or qualifies for an exemption, and what documents they will provide.</p>
+            <a href="${work}employer-specific.html">Check employer-specific permit rules</a>
+          </div>
+          <div>
+            <h3>Open work permit</h3>
+            <p>This permit is not tied to a single employer. It is available only in certain situations, and restrictions may still apply. Check whether you meet an eligible category before planning around it.</p>
+            <a href="${work}open-work-permit.html">Check open work permit eligibility</a>
+          </div>
+        </div>
+        <p>A job offer by itself is not permission to work. Check the employer and written terms independently, then confirm your next step with <a href="${official}work-canada.html">Immigration, Refugees and Citizenship Canada (IRCC)</a>.</p>
+      </section>
+      <section class="reading-card" id="other-canada-routes" aria-labelledby="other-canada-routes-title">
+        <h2 id="other-canada-routes-title">Other ways to come to Canada</h2>
+        <ul>
+          <li><a href="${official}study-canada.html">Study in Canada:</a> Check the rules for choosing a school and applying for a study permit.</li>
+          <li><a href="${official}visit-canada.html">Visit Canada:</a> Check which travel document you need. Visiting and working are different purposes.</li>
+          <li><a href="${official}immigrate-canada.html">Permanent immigration:</a> Compare routes such as Express Entry, the Provincial Nominee Program and family sponsorship. Each has its own requirements.</li>
+        </ul>
+        <p>Ask us what practical support is available for your plans. An enquiry does not establish eligibility.</p>
+      </section>
+      <section class="reading-card" id="canada-enquiries" aria-labelledby="canada-enquiries-title">
+        <h2 id="canada-enquiries-title">What we can discuss with you</h2>
+        <ul>
+          <li>Non-sensitive documents and employment records to organize before your next step.</li>
+          <li>Questions to take to a prospective employer and practical relocation planning.</li>
+          <li>The service scope and what is included in a written agreement, before you pay anything.</li>
+        </ul>
+        <p>Tell us where you live, what work experience you have and whether you already have an offer. Please do not send passport scans or sensitive records in your first message.</p>
+        <p>We do not guarantee a job or permit. For paid Canadian immigration advice or representation, confirm the individual is <a href="${official}immigration-citizenship-representative/choose.html">authorized under Canadian rules</a>. IRCC makes immigration decisions.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="${whatsappLink(whatsappNumber,message)}" target="_blank" rel="noopener noreferrer">Ask our team about services and pricing</a>
+          <a class="text-link" href="/#destinations">Compare European destinations</a>
+        </div>
+      </section>
+    </div>
+  </article>`;
+}
+
 function renderEditorialPublication(page) {
+  if (page.slug === "canada") return renderCanadaPage();
   if (page.slug === "client-success") return renderClientSuccessPage();
   if(page.slug==="services")return renderFocusedServicesPage();
   if(page.slug==="insights")return renderInsightsPage();

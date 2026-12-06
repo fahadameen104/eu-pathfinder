@@ -4025,3 +4025,99 @@ body { background:#100f30; }
   .client-success-mark { grid-row: 1; justify-self: start; width: 4.25rem; }
   .client-success-gallery { grid-template-columns: minmax(0, 1fr); }
 }
+
+.page-theme[data-background-key="home"] .page-photo-layer {
+  filter: blur(2px) saturate(1.05);
+}
+.page-theme[data-background-key="home"] .hero-inner {
+  min-height: clamp(29rem, 62vh, 39rem);
+}
+.home-hero .hero-supporting a,
+.destination-quick-preview summary {
+  color: #baffed;
+  text-underline-offset: .25em;
+}
+.destination-quick-preview {
+  margin-block: 0 1rem;
+}
+.destination-quick-preview summary {
+  width: fit-content;
+  padding-block: .65rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.canada-hero {
+  --story-gold: #c7a264;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  padding: clamp(1.35rem, 4vw, 3.75rem);
+}
+.canada-hero h1 {
+  max-width: 15ch;
+  font-size: clamp(2.5rem, 5.25vw, 4.7rem);
+}
+.canada-hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+  border: 1px solid #dcc59180;
+}
+.canada-page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-block: 0 1.25rem;
+}
+.canada-page-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #baffed;
+  font-weight: 700;
+  text-underline-offset: .25em;
+}
+.canada-content {
+  display: grid;
+  gap: 1.25rem;
+}
+.canada-content section {
+  scroll-margin-top: 1.5rem;
+}
+.canada-permits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.canada-permits > div {
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid #b0cafa66;
+  border-radius: 1rem;
+  background: #101c3155;
+}
+.canada-page .canada-permits h3 {
+  margin-top: 0;
+}
+.canada-content li + li {
+  margin-top: .65rem;
+}
+.canada-content .hero-actions,
+.canada-hero .hero-actions {
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .page-theme[data-background-key="home"] .hero-inner {
+    min-height: 0;
+  }
+  .canada-hero,
+  .canada-permits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .canada-hero-photo {
+    aspect-ratio: 16 / 10;
+  }
+}

@@ -200,7 +200,8 @@ const guides = [
 ];
 
 const publicationPages = [
-  { slug: "client-success", title: "A New Chapter in Europe", description: "Browse visa approval stories from EuPathFinder.Agency clients and see how our team can help you prepare for your own application." },
+  { slug: "canada", title: "Work in Canada: Work Permit Guidance", description: "Explore Canada work permit basics, prepare for a conversation with EU PathFinder Agency and find official resources for studying, visiting and immigration." },
+  { slug: "client-success", title: "A New Chapter in Europe", description: "Browse EuPathFinder.Agency’s client photo gallery and learn how our team can help you prepare for working abroad." },
   { slug:"services","title":"Guidance, Employer Matching and Relocation Services","description":"Explore EU PathFinder Agency guidance, employer-matching and relocation support. Understand deliverables, your preparation and next steps. Contact us for pricing."},
   { slug:"insights","title":"Insights and Resources for Work in Europe","description":"Explore EU PathFinder Agency articles about international hiring, work visas, residence permits, employer checks and preparation for life in Europe."},
   { slug:"gdpr","title":"GDPR Notice and Data Rights","description":"Read EU PathFinder Agency’s GDPR notice, processing information and contact route for access, correction, deletion and other applicable privacy rights."},
@@ -458,7 +459,21 @@ function pageVisualTheme() {
   const marketIndex = workerMarkets.findIndex(m => m.slug === route);
   const guideIndex = guides.findIndex(g => `guides/${g.slug}` === route);
   const articlePhoto = editorialContent.articles.find(a => `insights/${a.slug}` === route);
-  const primary = route === "client-success" ? "/logo.png" : route === "insights" ? editorialContent.photos.team.src : articlePhoto ? editorialContent.photos[articlePhoto.image].src : route === "gdpr" ? editorialContent.photos.logistics.src : route === "refund-policy" ? editorialContent.photos.family.src : route === "services" ? "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=960&q=68" : !route ? "/images/editorial/airport-family.jpg" : country ? countryPhotos[country.slug] : marketIndex >= 0 ? marketPhotos[marketIndex] : guideIndex >= 0 ? (guides[guideIndex].background || extraPhotos[guideIndex + 1]) : extraPhotos[3];
+  const editorialPhotos = {
+    canada: editorialContent.photos.arrival.src,
+    insights: editorialContent.photos.team.src,
+    gdpr: editorialContent.photos.logistics.src,
+    "refund-policy": editorialContent.photos.family.src
+  };
+  const primary = editorialPhotos[route] ?? (
+    route === "client-success" ? "/logo.png" :
+    articlePhoto ? editorialContent.photos[articlePhoto.image].src :
+    route === "services" ? "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=960&q=68" :
+    !route ? "/images/editorial/airport-family.jpg" :
+    country ? countryPhotos[country.slug] :
+    marketIndex >= 0 ? marketPhotos[marketIndex] :
+    guideIndex >= 0 ? (guides[guideIndex].background || extraPhotos[guideIndex + 1]) : extraPhotos[3]
+  );
   const secondary = primary;
   return { route, index, primary, secondary };
 }
@@ -710,7 +725,7 @@ function renderClientStart() {
     {name: "Workers", title: "Plan your next step in Europe", intro: "Discuss your experience, destination and questions about employer matching, documents or relocation.", items: ["Nationality and current country", "Occupation, experience and training", "Preferred destination and main question"], action: "Discuss my work plans", message: "Hello EU PathFinder Agency, I am a worker seeking guidance.\nNationality: \nCurrent country: \nOccupation and experience: \nPreferred destination: \nMy question: "},
     {name: "Employers", title: "Discuss your workforce needs", intro: "Tell us about your business and roles to discuss candidate requirements and employer-matching support.", items: ["Company website and work location", "Roles, skills and number of workers", "Proposed pay, hours and start date"], action: "Discuss workforce needs", message: "Hello EU PathFinder Agency, I represent an employer and would like to discuss employer-matching support.\nCompany name and website: \nWork location: \nRoles and number of workers: \nProposed pay, hours and start date: \nMy question: "}
   ];
-  return `<section class="section client-start wrap" id="start-here" aria-labelledby="client-start-title"><h2 id="client-start-title">Workers and employers: start here</h2><p class="section-lead">Tell us what you need so we can discuss the relevant support, scope and current pricing.</p><div class="client-start-grid">${audiences.map(a=>`<article class="reading-card"><p class="eyebrow">For ${a.name.toLowerCase()}</p><h3>${a.title}</h3><p>${a.intro}</p><ul class="check-list">${a.items.map(i=>`<li>${i}</li>`).join("")}</ul><a class="button button-gold" href="${whatsappLink(whatsappNumber,a.message)}" target="_blank" rel="noopener noreferrer">${a.action}</a><a class="text-link" href="${emailLink(a.name + ' enquiry',a.message)}">Prefer email? Send an enquiry</a></article>`).join("")}</div><p class="client-start-note">Opening WhatsApp or email prepares a message for you to review and send. Share a short summary only; keep passport scans and sensitive documents out of your first enquiry. Recruitment or placement requires a separate written agreement. Jobs and visas are not guaranteed.</p><a class="text-link" href="/services/">What support is included?</a></section>`;
+  return `<section class="section client-start wrap" id="start-here" aria-labelledby="client-start-title"><h2 id="client-start-title">Workers and employers: start here</h2><p class="section-lead">Tell us what you need so we can discuss the relevant support, scope and current pricing.</p><div class="client-start-grid">${audiences.map(a=>`<article class="reading-card" id="${a.name === 'Employers' ? 'employer-enquiries' : 'worker-enquiries'}"><p class="eyebrow">For ${a.name.toLowerCase()}</p><h3>${a.title}</h3><p>${a.intro}</p><ul class="check-list">${a.items.map(i=>`<li>${i}</li>`).join("")}</ul><a class="button button-gold" href="${whatsappLink(whatsappNumber,a.message)}" target="_blank" rel="noopener noreferrer">${a.action}</a><a class="text-link" href="${emailLink(a.name + ' enquiry',a.message)}">Prefer email? Send an enquiry</a></article>`).join("")}</div><p class="client-start-note">Opening WhatsApp or email prepares a message for you to review and send. Share a short summary only; keep passport scans and sensitive documents out of your first enquiry. Recruitment or placement requires a separate written agreement. Jobs and visas are not guaranteed.</p><a class="text-link" href="/services/">What support is included?</a></section>`;
 }
 
 function renderHome() {
@@ -721,25 +736,33 @@ function renderHome() {
       <span class="hero-photo-backdrop" aria-hidden="true"></span>
       <div class="wrap hero-inner">
         <figure class="hero-travel-art">
-          <img src="glass-globe-hero.svg" alt="A luminous 3D glass globe with a glowing route from South Asia to Europe and a floating compass." width="900" height="700" fetchpriority="high">
-          <figcaption>A luminous route toward Europe</figcaption>
+          <img src="/glass-globe-hero.svg" alt="" width="900" height="700">
         </figure>
         <div class="hero-copy">
-          <p class="eyebrow">EU PathFinder Agency</p><h1 id="home-title">Genuine opportunities in Europe,<span>guidance for every step</span></h1>
-          <p class="hero-intro">At <strong>EU PathFinder Agency</strong>, we help workers from <strong>India, Bangladesh, Nepal, and Pakistan</strong> find genuine job opportunities across Europe.</p><p class="hero-supporting">From work visa and residence permit guidance to employer matching and relocation support, we’re with you at every step of your journey. By connecting qualified candidates with European employers facing labour shortages, we create opportunities that benefit both workers and businesses.</p><p class="hero-scope">Guidance and employer-matching support. Recruitment or placement only under a separate written agreement.</p>
+          <p class="eyebrow">EU PathFinder Agency</p><h1 id="home-title">Planning to work in Europe?</h1>
+          <p class="hero-intro">Compare European destinations and get help with work visa documents, employer matching and preparing for your move.</p>
           <div class="hero-actions">
-            <a class="button button-gold" href="/#start-here">Workers &amp; employers: start here</a>
+            <a class="button button-gold" href="/#destinations">I’m looking for work in Europe</a>
+            <a class="button hero-secondary" href="/#employer-enquiries">I’m hiring workers</a>
             <a class="button hero-secondary" href="${whatsappLink()}" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12 12 0 0 0-10.3 18.2L4 28l6.5-1.7A12 12 0 1 0 16 3.5Zm0 21.8a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.8 1 1-3.7-.3-.4A9.7 9.7 0 1 1 16 25.3Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.2-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z"></path></svg>
               Chat on WhatsApp
             </a>
           </div>
-          <a
-            class="featured-place"
-            id="featured-destination"
-            href="/${featured.slug}/"
-            style="--country-a:${featured.colors[0]};--country-b:${featured.colors[1]}"
-          >
+          <p class="hero-supporting"><a href="/canada/">Planning to work in Canada instead? Explore Canada services.</a></p>
+          <p class="hero-scope">We don’t guarantee jobs or permits. Recruitment or placement requires a separate written agreement.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section destinations-section photo-backed-section" ${sectionPhotoStyle(workplacePhotos.logistics)} id="destinations" aria-labelledby="destinations-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><h2 id="destinations-title">Choose your European destination</h2><p class="section-lead">Browse all ${countries.length} European destination guides. Each one explains what to check for that country. For Canada, see our <a href="/canada/">Canada work permit guide</a>.</p></div>
+        </div>
+        <details class="destination-quick-preview">
+          <summary>Quick destination preview</summary>
+          <a class="featured-place" id="featured-destination" href="/${featured.slug}/" style="--country-a:${featured.colors[0]};--country-b:${featured.colors[1]}">
             <span class="featured-flag"><img id="featured-flag" src="${getFlag(featured, 80)}" alt="" width="36" height="27"></span>
             <span class="featured-copy"><strong id="featured-name">${escapeHtml(featured.name)}</strong><span id="featured-landmark">${escapeHtml(featured.landmark)}</span></span>
             <span class="featured-arrow" aria-hidden="true">↗</span>
@@ -747,32 +770,7 @@ function renderHome() {
           <div role="group" class="hero-chips" aria-label="Select a destination to preview">
             ${countries.map((country) => renderCountryChip(country, country.slug === featured.slug)).join("")}
           </div>
-        </div>
-      </div>
-    </section>
-
-    ${renderClientStart()}
-    <section class="proof-strip photo-backed-section" ${sectionPhotoStyle(workplacePhotos.consultation)} aria-label="How EU PathFinder Agency supports you">
-      <div class="proof-item"><span class="proof-icon" aria-hidden="true">✓</span><div><strong>Practical document guidance</strong><p>We explain common document steps and what to confirm for your situation.</p></div></div>
-      <div class="proof-item"><span class="proof-icon" aria-hidden="true">↗</span><div><strong>A clear, step-by-step process</strong><p>You always know what happens next, from first review through arrival.</p></div></div>
-      <div class="proof-item"><span class="proof-icon" aria-hidden="true">↗</span><div><strong>Direct email support</strong><p>Send your questions to our team and we will reply with next steps.</p></div></div>
-    </section>
-
-
-    ${renderPeoplePhotoSection([
-      workplacePhotos.consultation,
-      workplacePhotos.agriculture,
-      workplacePhotos.logistics,
-      workplacePhotos.transport,
-      workplacePhotos.teamPlanning,
-      workplacePhotos.teamCollaboration
-    ], "A human conversation. A clearer path to work.", workplacePhotos.construction)}
-
-    <section class="section destinations-section photo-backed-section" ${sectionPhotoStyle(workplacePhotos.logistics)} id="destinations" aria-labelledby="destinations-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><h2 id="destinations-title">Choose your destination</h2><p class="section-lead">Browse 37 destination guides. Work authorization and application rules vary by country; each guide provides general information and a way to ask us about current vacancies.</p></div>
-        </div>
+        </details>
         <div class="destination-controls">
           <div class="region-filters" role="group" aria-label="Filter countries by region">
             <button class="filter-button" type="button" data-filter="All" aria-pressed="true">All</button>
@@ -798,11 +796,26 @@ function renderHome() {
       </div>
     </section>
 
+    ${renderClientStart()}
+    <section class="proof-strip photo-backed-section" ${sectionPhotoStyle(workplacePhotos.consultation)} aria-label="How EU PathFinder Agency supports you">
+      <div class="proof-item"><span class="proof-icon" aria-hidden="true">✓</span><div><strong>Practical document guidance</strong><p>We explain common document steps and what to confirm for your situation.</p></div></div>
+      <div class="proof-item"><span class="proof-icon" aria-hidden="true">↗</span><div><strong>A clear, step-by-step process</strong><p>See what to prepare before an application and what to check before travel.</p></div></div>
+      <div class="proof-item"><span class="proof-icon" aria-hidden="true">↗</span><div><strong>Direct email support</strong><p>Send your questions to our team and we will reply with next steps.</p></div></div>
+    </section>
+
+    ${renderPeoplePhotoSection([
+      workplacePhotos.consultation,
+      workplacePhotos.agriculture,
+      workplacePhotos.logistics,
+      workplacePhotos.transport,
+      workplacePhotos.teamPlanning,
+      workplacePhotos.teamCollaboration
+    ], "Workplace and relocation preparation", workplacePhotos.construction)}
 
     <section class="section other-destinations photo-backed-section" ${sectionPhotoStyle(workplacePhotos.agriculture)} id="worker-markets" aria-labelledby="worker-markets-title">
       <div class="wrap">
         <div class="section-heading">
-          <div><h2 id="worker-markets-title">Looking for work in Europe from South Asia, Africa or the Gulf?</h2><p class="section-lead">Explore guidance for applicants in Pakistan, India, Bangladesh and Nepal, and for South Asian and African workers living in Saudi Arabia, the UAE, Oman, Qatar, Kuwait and Bahrain. Share your experience with EU PathFinder Agency to discuss support and current fees. Our Africa guide covers Nigeria, Ghana, Kenya, Uganda, Tanzania, Ethiopia, Egypt and South Africa.</p>
+          <div><h2 id="worker-markets-title">Applying from your country</h2><p class="section-lead">After choosing a European destination, use these guides to see which preparation steps can depend on where you live and your nationality.</p>
         <nav class="regional-links" aria-label="Regional work guides"><a href="/guides/europe-work-guidance-from-africa/">Europe work guidance from Africa</a><a href="/guides/europe-work-guidance-from-gulf/">Europe work guidance from the Gulf</a></nav></div>
         </div>
         <div class="destination-pills">
@@ -1228,7 +1241,7 @@ function updatePageMetadata(country, market, guide, publication) {
       ? market.seoTitle
       : country
         ? `Jobs and Work Permits in ${country.name} | EU PathFinder Agency`
-        : "Europe Work Guidance: South Asia, Africa & Gulf | EU PathFinder Agency";
+        : "Work Visa Guidance for Europe and Canada | EU PathFinder Agency";
   const description = publication
     ? publication.description
     : guide
@@ -1239,7 +1252,7 @@ function updatePageMetadata(country, market, guide, publication) {
         ? indicativeVacancies[country.slug]
           ? `Jobs and work in ${country.name}: review indicative, unverified role profiles. Confirm current openings, employer, pay and written terms.`
           : `${country.intro} Explore work routes, common hiring sectors, documents and support for ${country.name}.`
-        : "Europe work guidance for Pakistan, India, Nepal, Bangladesh and African applicants, plus workers in Saudi Arabia, UAE, Qatar, Oman, Kuwait and Bahrain.";
+        : "Explore European destinations and Canada with EU PathFinder Agency. Get work visa, document preparation and relocation guidance, and speak with our team.";
   const canonicalPath = publication
     ? publication.slug
     : guide
