@@ -202,7 +202,9 @@ const guides = [
 const publicationPages = [
   { slug: "canada", title: "Work in Canada: Work Permit Guidance", description: "Explore Canada work permit basics, prepare for a conversation with EU PathFinder Agency and find official resources for studying, visiting and immigration." },
   { slug: "client-success", title: "A New Chapter in Europe", description: "Browse EuPathFinder.Agency’s client photo gallery and learn how our team can help you prepare for working abroad." },
-  { slug:"services","title":"Guidance, Employer Matching and Relocation Services","description":"Explore EU PathFinder Agency guidance, employer-matching and relocation support. Understand deliverables, your preparation and next steps. Contact us for pricing."},
+  { slug:"services","title":"Guidance, Employer Matching and Relocation Services","description":"Explore EU PathFinder Agency guidance, employer-matching and relocation support. Understand the support available, what to prepare and what happens next."},
+  { slug:"about", title:"About EU PathFinder Agency", description:"Learn what EU PathFinder Agency does, what it does not promise and how to contact the team." },
+  { slug:"terms", title:"Website and Service Terms", description:"Understand the scope of information on this website, written service agreements and where to find the cancellation policy." },
   { slug:"insights","title":"Insights and Resources for Work in Europe","description":"Explore EU PathFinder Agency articles about international hiring, work visas, residence permits, employer checks and preparation for life in Europe."},
   { slug:"gdpr","title":"GDPR Notice and Data Rights","description":"Read EU PathFinder Agency’s GDPR notice, processing information and contact route for access, correction, deletion and other applicable privacy rights."},
   { slug:"refund-policy","title":"Refund and Cancellation Policy","description":"Read EU PathFinder Agency’s cancellation and refund terms, how requests are assessed and how to contact the refund and customer support teams."},
@@ -271,12 +273,12 @@ const processSteps = [
 const services = [
   ["Visa appointment assistance", "Available for selected destinations, confirmed case by case."],
   ["Visa refusal review and re-application", "A careful review of the refusal letter and the options that follow."],
-  ["Employment letter", "A letter from your future employer, issued on official letterhead."],
+  ["Employer letter guidance", "When a role requires a letter, the employer issues it. We can explain what to check before you rely on it."],
   ["Personal document checklist", "Tailored to your country of residence and your destination."],
   ["Interview preparation", "Common employer and embassy questions, explained clearly."],
   ["CV and cover letter", "Rewritten in a clear format that European employers expect."],
   ["Health insurance guidance", "Help choosing cover that meets visa requirements before you leave."],
-  ["Airport and arrival support", "Airport pickup coordinated with your flight details."],
+  ["Airport and arrival planning", "We can discuss arrival arrangements. Airport pickup is not included unless confirmed in your written service agreement."],
   ["Legal job-change support", "A review of your current permit and what a change of employer requires."]
 ];
 
@@ -446,7 +448,7 @@ function renderPeoplePhotoSection(
 
 function pageVisualTheme() {
   const route = window.location.pathname.replace(/\/index\.html$/, "/").replace(/^\/+|\/+$/g, "");
-  const routes = ["", ...publicationPages.filter(p => p.slug !== "client-success").map(p => p.slug), ...countries.map(c => c.slug), ...workerMarkets.map(m => m.slug), ...guides.map(g => `guides/${g.slug}`), "privacy", "client-success"];
+  const routes = ["", ...publicationPages.filter(p => !["client-success","about","terms"].includes(p.slug)).map(p => p.slug), ...countries.map(c => c.slug), ...workerMarkets.map(m => m.slug), ...guides.map(g => `guides/${g.slug}`), "privacy", "client-success", "about", "terms"];
   const index = Math.max(0, routes.indexOf(route));
   const country = countries.find(c => c.slug === route);
   const extraPhotos = [
@@ -460,6 +462,8 @@ function pageVisualTheme() {
   const guideIndex = guides.findIndex(g => `guides/${g.slug}` === route);
   const articlePhoto = editorialContent.articles.find(a => `insights/${a.slug}` === route);
   const editorialPhotos = {
+    about: editorialContent.photos.meeting.src,
+    terms: editorialContent.photos.team.src,
     canada: editorialContent.photos.arrival.src,
     insights: editorialContent.photos.team.src,
     gdpr: editorialContent.photos.logistics.src,
@@ -479,7 +483,7 @@ function pageVisualTheme() {
 }
 function renderPageAtmosphere(content) {
   const theme = pageVisualTheme();
-  return `<div class="page-theme" data-background-key="${escapeHtml(theme.route || "home")}" style="--page-photo:url('${escapeHtml(theme.primary)}');--page-photo-secondary:url('${escapeHtml(theme.secondary)}');--page-hue:${(theme.index * 19) % 65}deg;--page-position:${30 + theme.index % 5 * 10}%">
+  return `<div class="page-theme" data-background-key="${escapeHtml(theme.route || "home")}" style="--page-photo:url('${escapeHtml(theme.primary)}');--page-photo-secondary:url('${escapeHtml(theme.secondary)}');--page-hue:${theme.route === "terms" ? 66 : (theme.index * 19) % 65}deg;--page-position:${30 + theme.index % 5 * 10}%">
     <div class="page-photo-layer" aria-hidden="true"></div>
     <div class="page-identity-layer" aria-hidden="true"><div class="ambient-globe globe-host" data-globe-host><img class="globe-poster" src="/glass-globe-hero.svg" alt="" width="900" height="700" decoding="async"></div><div class="ambient-logo"><img src="/brand-logo.png" alt="" width="240" height="260"><span>EU PathFinder<small>AGENCY</small></span></div></div>
     <div class="page-content-layer">${content}${theme.route === "privacy" ? "" : `<aside class="advertisement wrap" aria-label="Advertisement"><h2>Advertisement</h2><p>Third-party advertising is separate from EU PathFinder Agency services.</p><div id="adsterra-slot" class="advertisement-slot"><p data-ad-status>Advertising is optional.</p></div></aside>`}</div></div>`;

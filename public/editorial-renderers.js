@@ -64,9 +64,7 @@ function renderPolicyPage(kind) {
 function renderClientSuccessPage() {
   const photoDetails = new Map(clientSuccessPhotos.map((photo) => [photo.file, photo]));
   const photoFiles = window.clientSuccessPhotoFiles ?? [...photoDetails.keys()];
-  const isDocument = file => file.startsWith("document-");
-  const photos = photoFiles.filter(file => !isDocument(file));
-  const documents = photoFiles.filter(isDocument);
+  const photos = photoFiles.filter(file => photoDetails.has(file));
   const galleryItems = (files, defaultAlt, prioritizeFirst = false) => `
         <ul class="client-success-gallery" role="list">
           ${files.map((file, index) => {
@@ -83,30 +81,21 @@ function renderClientSuccessPage() {
   const photoGallery = photos.length
     ? `<section class="client-success-body" aria-labelledby="client-gallery-title">
         <h2 id="client-gallery-title">Client Photos and Travel Images</h2>
-        ${documents.length ? '<p><a href="#client-documents">Jump to documents with personal details covered</a></p>' : ''}
         ${galleryItems(photos, "Photo shared with EuPathFinder.Agency.", true)}
       </section>`
     : "";
-  const documentGallery = documents.length
-    ? `<section class="client-success-body" id="client-documents" aria-labelledby="client-documents-title">
-        <h2 id="client-documents-title">Documents With Personal Details Covered</h2>
-        <p>Personal details and scannable codes are covered in these copies.</p>
-        ${galleryItems(documents, "Document image with identifying details covered.")}
-      </section>`
-    : "";
-
   return `<article class="editorial-page client-success">
     <header class="wrap client-success-hero">
       <div class="client-success-intro">
         <h1>A New Chapter in Europe</h1>
-        <p>See photos shared with EuPathFinder.Agency. We help applicants explore employment opportunities, prepare their documents and understand the steps involved in working abroad.</p>
+        <p>See travel photos shared with permission. These photos do not establish visa status or predict the outcome of another application.</p>
       </div>
       <div class="client-success-mark" aria-hidden="true">
         <img class="client-success-brand" src="/brand-logo.png" width="120" height="130" alt="" decoding="async">
       </div>
     </header>
     <div class="wrap client-success-content">
-      ${photoGallery}${documentGallery || (!photoGallery ? '<p class="client-success-body">We’ll share client photos here with their permission.</p>' : '')}
+      ${photoGallery || '<p class="client-success-body">We’ll share client photos here with their permission.</p>'}
       <section class="client-success-contact">
         <div>
           <h2>Plan your next step</h2>
@@ -186,7 +175,20 @@ function renderCanadaPage() {
   </article>`;
 }
 
+function renderAgencyInformationPage(kind) {
+  const isAbout = kind === "about";
+  const title = isAbout ? "About EU PathFinder Agency" : "Website and service terms";
+  const intro = isAbout
+    ? "We help applicants prepare for working abroad through document guidance, employer-matching support and relocation planning."
+    : "This page explains how to use the information on our site and what to confirm before agreeing to a service.";
+  const body = isAbout
+    ? `<section class="reading-card"><h2>What our team can help with</h2><p>We can explain what to prepare, help you review documents you provide and discuss employer matching or arrival planning where applicable. See our <a href="/services/">services and the information to prepare</a>.</p></section><section class="reading-card"><h2>What we do not promise</h2><p>Employers decide whom to hire. The relevant authorities decide visas, work permits and residence permissions. We do not guarantee any outcome, and recruitment or placement requires a separate written agreement.</p></section>`
+    : `<section class="reading-card"><h2>Use the guides to prepare</h2><p>Our guides are general information, not a decision on your eligibility or a confirmed job offer. Verify current requirements with the relevant authority and confirm any offer directly with the named employer.</p></section><section class="reading-card"><h2>Confirm your service in writing</h2><p>Before you agree to a paid service, confirm who does each step, what is included, and the terms that apply to your case. See our <a href="/refund-policy/">Refund and Cancellation Policy</a> and <a href="/privacy/">Privacy Policy</a>. This page does not replace your written agreement or limit mandatory rights.</p></section>`;
+  return `<article class="editorial-page services-editorial">${editorialHero(title,intro,"EU PathFinder Agency","meeting")}<div class="wrap editorial-body">${body}<section class="reading-card"><h2>Contact us</h2><p>For enquiries, use the <a href="/#contact">contact details on our website</a>. For written cancellations, use the address in the <a href="/refund-policy/">refund policy</a>.</p></section></div></article>`;
+}
+
 function renderEditorialPublication(page) {
+  if (["about","terms"].includes(page.slug)) return renderAgencyInformationPage(page.slug);
   if (page.slug === "canada") return renderCanadaPage();
   if (page.slug === "client-success") return renderClientSuccessPage();
   if(page.slug==="services")return renderFocusedServicesPage();

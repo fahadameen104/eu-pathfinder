@@ -717,22 +717,9 @@ const editorialContent = {
   ]
 };
 
-// Alt text and dimensions for selected photos in images/client-success/.
+// Document-free travel photos cleared for public gallery use.
 const clientSuccessPhotos = [
-  {
-    file: "client-portrait-01.webp",
-    alt: "Client holding a document with identifying details covered.",
-    width: 1024,
-    height: 1024
-  },
-  ...[
-    "gallery-travel-01.webp",
-    "gallery-travel-02.webp",
-    "gallery-travel-03.webp",
-    "gallery-travel-04.webp",
-    "gallery-travel-05.webp",
-    "gallery-travel-06.webp",
-    "gallery-travel-07.webp",
-    "sofia-airport.webp"
-  ].map(file => ({ file, alt: "Travel photo shared with EuPathFinder.Agency." }))
+  { file: "client-gallery-12.webp", alt: "Group outside an airport terminal." },
+  { file: "gallery-travel-05.webp", alt: "Group with luggage inside an airport terminal." },
+  { file: "sofia-airport.webp", alt: "Traveller with luggage outside an airport terminal." }
 ];
