@@ -8,7 +8,7 @@ The site serves applicants in Pakistan, India, Bangladesh, and Nepal, as well as
 
 - **Customer support** — Call or WhatsApp +1 469 626 8272.
 - **Refunds and complaints by phone** — Call +1 289 914 3132. This number is for calls only.
-- **Refunds and complaints in writing** — Email [eupathfinder@gmail.com](mailto:eupathfinder@gmail.com).
+- **Refunds and complaints in writing** — Email [resolutions@eupathfinder.agency](mailto:resolutions@eupathfinder.agency).
 
 ## A New Chapter in Europe
 
@@ -22,7 +22,7 @@ Destination, worker-market and guide content live in `public\script.js`; `build-
 
 The shared template declares stable ICO/PNG/SVG favicons, an Apple touch icon, social logo metadata and an Organization logo. Brand assets are served from `public/`; robots.txt allows crawling them. Google controls when its search results pick up favicon changes after recrawling.
 
-The enquiry form posts to a Cloudflare Pages Function at `functions\api\enquiry.js`. The function validates submissions and uses the Resend email API to deliver them to `info@eupathfinder.agency`. Before enabling the form in Cloudflare Pages:
+The enquiry form posts to a Cloudflare Pages Function at `functions\api\enquiry.js`. The function validates submissions and uses the Resend email API to deliver them to `contact@eupathfinder.agency`. Before enabling the form in Cloudflare Pages:
 
 1. Verify a sender domain in Resend.
 2. Add `RESEND_API_KEY` as an encrypted Pages secret.

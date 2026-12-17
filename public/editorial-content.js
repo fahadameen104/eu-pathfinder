@@ -318,8 +318,8 @@ const editorialContent = {
           "This Privacy Policy explains how we collect, use, process, store, disclose, and protect personal information when you access our website, communicate with us, or utilise our services.",
           "Contact Information",
           "Website: https://www.eupathfinder.agency",
-          "Customer Support: info@eupathfinder.agency",
-          "Written cancellation requests: Eupathfinder@gmail.com",
+          "Customer Support: contact@eupathfinder.agency",
+          "Refunds, cancellations and complaints: resolutions@eupathfinder.agency",
           "Refunds and complaints (calls only): +1 289 914 3132",
           "Customer Support Calls & WhatsApp: +1 469 626 8272",
           "Reading or using this website does not, by itself, give consent to optional analytics, advertising or marketing. Use the separate choices described below."
@@ -463,7 +463,7 @@ const editorialContent = {
         "number": 9,
         "title": "Third-Party Services",
         "lines": [
-          "Website enquiries pass through Cloudflare Pages and Resend to info@eupathfinder.agency. Cloudflare may process connection, security and separate site-analytics information. Optional GA4 uses Google services only after acceptance. Images may connect your browser to Unsplash, Wikimedia or FlagCDN, while supplied editorial images are hosted with this website. Opening email or WhatsApp links uses the service you choose.",
+          "Website enquiries pass through Cloudflare Pages and Resend to contact@eupathfinder.agency. Cloudflare may process connection, security and separate site-analytics information. Optional GA4 uses Google services only after acceptance. Images may connect your browser to Unsplash, Wikimedia or FlagCDN, while supplied editorial images are hosted with this website. Opening email or WhatsApp links uses the service you choose.",
           "EU PathFinder Agency works with a variety of independent third parties. These may include:",
           "Employers",
           "Recruiters",
@@ -525,7 +525,7 @@ const editorialContent = {
           "Right to Object: object to specific processing activities.",
           "Right to Withdraw Consent: withdraw consent where processing is based upon consent.",
           "Right to Lodge a Complaint: file a complaint with an appropriate supervisory authority.",
-          "Requests may be submitted to: info@eupathfinder.agency"
+          "Requests may be submitted to: contact@eupathfinder.agency"
         ]
       },
       {
@@ -630,8 +630,8 @@ const editorialContent = {
           "EU PathFinder Agency provides consultancy, advisory, administrative support, document preparation assistance, and referral services. Payment for services does not constitute payment for a guaranteed outcome.",
           "Cancellation Requests",
           "Cancellation requests must be submitted in writing to:",
-          "Written cancellation requests: Eupathfinder@gmail.com",
-          "Support Team: info@eupathfinder.agency",
+          "Refunds, cancellations and complaints: resolutions@eupathfinder.agency",
+          "Support Team: contact@eupathfinder.agency",
           "Refund Eligibility",
           "All fees are earned progressively as services are performed. Refund requests will be evaluated individually and subject to:",
           "Applicable consumer protection laws",
@@ -658,7 +658,7 @@ const editorialContent = {
           "Approved refunds will generally be returned through the original payment method. Processing times vary according to financial institutions and payment providers.",
           "Refund Complaints",
           "For refund disputes, call the number below.",
-          "Written cancellation requests: Eupathfinder@gmail.com",
+          "Refunds, cancellations and complaints: resolutions@eupathfinder.agency",
           "Refunds and complaints (calls only): +1 289 914 3132"
         ]
       },
@@ -694,8 +694,8 @@ const editorialContent = {
           "For privacy requests, complaints, customer support, cancellations, and refund enquiries:",
           "EU PathFinder Agency",
           "Website: https://www.eupathfinder.agency",
-          "Privacy & Customer Support: info@eupathfinder.agency",
-          "Written cancellation requests: Eupathfinder@gmail.com",
+          "Privacy & Customer Support: contact@eupathfinder.agency",
+          "Refunds, cancellations and complaints: resolutions@eupathfinder.agency",
           "Refunds and complaints (calls only): +1 289 914 3132",
           "Customer Support Calls: +1 469 626 8272",
           "Customer Support WhatsApp: +1 469 626 8272"

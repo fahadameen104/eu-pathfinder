@@ -1,5 +1,5 @@
 const allowedContexts = new Set(["/services/", "/guides/europe-work-guidance-from-africa/", "/guides/europe-work-guidance-from-gulf/", "/guides/europe-hospitality-jobs/", "/guides/europe-entry-level-seasonal-work-guide/", "/", "/privacy/", "/albania/", "/turkey/", "/poland/", "/uk/", "/germany/", "/austria/", "/croatia/", "/slovakia/", "/portugal/", "/norway/", "/switzerland/", "/belgium/", "/bulgaria/", "/cyprus/", "/czechia/", "/denmark/", "/estonia/", "/finland/", "/france/", "/serbia/", "/moldova/", "/ukraine/", "/greece/", "/ireland/", "/romania/", "/latvia/", "/lithuania/", "/luxembourg/", "/netherlands/", "/slovenia/", "/spain/", "/sweden/", "/russia/", "/malta/", "/belarus/", "/hungary/", "/italy/", "/europe-jobs-from-pakistan/", "/europe-jobs-from-india/", "/europe-jobs-from-bangladesh/", "/europe-jobs-from-malaysia/", "/europe-jobs-from-nepal/", "/europe-jobs-from-saudi-arabia/", "/europe-jobs-from-uae/", "/europe-jobs-from-oman/", "/europe-jobs-from-qatar/", "/europe-jobs-from-kuwait/", "/europe-jobs-from-bahrain/"]);
-const recipient = "info@eupathfinder.agency";
+const recipient = "contact@eupathfinder.agency";
 const allowedInterests = new Set([
   "Hospitality work",
   "Seasonal or entry-level work",
@@ -121,7 +121,7 @@ export async function onRequestPost({ request, env }) {
 
   if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL) {
     console.error("Enquiry email is not configured: add RESEND_API_KEY and RESEND_FROM_EMAIL secrets.");
-    return response(request, 503, "The enquiry form is not configured yet. Please email info@eupathfinder.agency.", false);
+    return response(request, 503, "The enquiry form is not configured yet. Please email contact@eupathfinder.agency.", false);
   }
 
   const entries = [

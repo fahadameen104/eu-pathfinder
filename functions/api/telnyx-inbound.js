@@ -1,4 +1,4 @@
-const recipient = "info@eupathfinder.agency";
+const recipient = "contact@eupathfinder.agency";
 const phoneNumber = "+12899143132";
 const telnyxPublicKey = "DoF6dX66xDs6XzhgrDU+A36uwjYIo+UzPPgHsu9H1/0=";
 

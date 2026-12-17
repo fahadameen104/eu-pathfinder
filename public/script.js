@@ -1,11 +1,11 @@
 const privacyPage = { slug: "privacy", title: "Privacy Policy", description: "How EU PathFinder Agency handles website enquiries, agreed service information, analytics and advertising choices, retention and privacy requests." };
 
-const contactEmail = "info@eupathfinder.agency";
+const contactEmail = "contact@eupathfinder.agency";
 const whatsappNumber = "+447822037104";
 const middleEastNumber = "+14696268272";
 const complaintsNumber = "+12899143132";
 const callNumber = "+447822037104";
-const ceoEmail = "Eupathfinder@gmail.com";
+const resolutionsEmail = "resolutions@eupathfinder.agency";
 const isValidContactNumber = (number) => /^\+(?:1[2-9]\d{2}[2-9]\d{6}|44[1-9]\d{9})$/.test(number);
 const whatsappLink = (number = whatsappNumber, message = "Hello EU PathFinder Agency, I would like guidance about working in Europe.") => {
   if (!isValidContactNumber(number)) throw new Error("Invalid contact number: " + number);
@@ -566,7 +566,7 @@ function renderContactSection({
           <div class="contact-option"><span class="contact-option-label">Middle East clients · Calls &amp; WhatsApp</span><a class="contact-number" href="tel:${middleEastNumber}">+1 469 626 8272</a><div class="contact-option-actions"><a href="tel:${middleEastNumber}">Call</a> · <a href="${whatsappLink(middleEastNumber)}">WhatsApp</a></div></div>
           </div>
           <a class="contact-email" href="mailto:${contactEmail}">Customer support: ${contactEmail}</a>
-          <a class="contact-email ceo-contact" href="mailto:${ceoEmail}">Written cancellation requests: ${ceoEmail}</a>
+          <a class="contact-email ceo-contact" href="mailto:${resolutionsEmail}">Refunds, cancellations and complaints: ${resolutionsEmail}</a>
           <figure class="contact-travel-art">
             <img src="/family-airport.svg" alt="Illustration of a family preparing to travel with generic, fictional travel documents." width="700" height="440" loading="lazy" decoding="async">
           </figure>
@@ -1369,7 +1369,7 @@ function setupEnquiryForms() {
         status.dataset.state = "error";
         status.textContent = error instanceof Error
           ? error.message
-          : "We couldn't send your enquiry. Please try again or email info@eupathfinder.agency.";
+          : "We couldn't send your enquiry. Please try again or email contact@eupathfinder.agency.";
       } finally {
         button.disabled = false;
         form.removeAttribute("aria-busy");
@@ -1396,7 +1396,7 @@ function getAssistantReply(question) {
   }
   if (matches(/\b(whatsapp|phone|telephone|call|contact|human|adviser|advisor)\b/)) {
     return answer(
-      `Customer support: call ${callNumber} or WhatsApp ${whatsappNumber}, or email ${contactEmail}. For refunds and complaints, call ${complaintsNumber}.`,
+      `Customer support: call ${callNumber} or WhatsApp ${whatsappNumber}, or email ${contactEmail}. For refunds and complaints, email ${resolutionsEmail} or call ${complaintsNumber}.`,
       { href: whatsappLink(), label: "Chat with our team on WhatsApp" }
     );
   }
@@ -1527,7 +1527,7 @@ function setupWebsiteAssistant() {
     launcher.focus();
   };
 
-  addMessage("Hello! Ask me about destinations, documents, services or how to get started. For individual advice, email our team at info@eupathfinder.agency.", "bot");
+  addMessage("Hello! Ask me about destinations, documents, services or how to get started. For individual advice, email our team at contact@eupathfinder.agency.", "bot");
   launcher.addEventListener("click", () => {
     panel.hidden = !panel.hidden;
     launcher.setAttribute("aria-expanded", String(!panel.hidden));

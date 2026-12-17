@@ -25,7 +25,7 @@ for(const label of html.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/g)){assert
 const theme=html.match(/class="page-theme" data-background-key="([^"]+)" style="([^"]+)"/);if(theme){assert.ok(!backgrounds.has(theme[2]),path);backgrounds.add(theme[2]);const photo=theme[2].match(/--page-photo:url\('([^']+)'\)/)[1];const editorial=theme[1].startsWith('insights')||['about','terms','canada','gdpr','refund-policy'].includes(theme[1]);if(editorial){assert.match(photo,/^\/images\/editorial\//);}else{assert.ok(!primaryPhotos.has(photo),path);primaryPhotos.add(photo);}}
 assert.ok(html.includes('tel:+447822037104'),path);
 assert.ok(!html.includes('wa.me/12899143132'),path);
-if(!path.endsWith('404.html')){assert.ok(html.includes('tel:+12899143132'),path);assert.ok(html.includes('https://wa.me/447822037104'),path);assert.ok(html.includes('mailto:Eupathfinder@gmail.com'),path);}
+if(!path.endsWith('404.html')){assert.ok(html.includes('tel:+12899143132'),path);assert.ok(html.includes('https://wa.me/447822037104'),path);assert.ok(html.includes('mailto:resolutions@eupathfinder.agency'),path);}
 const context=html.match(/name="context" value="([^"]+)"/);if(context)assert.ok(allowedContexts.includes(context[1]),path);
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,path);
 for(const img of html.matchAll(/<img\b[^>]*>/g))assert.match(img[0],/\balt="[^"]*"/,path);
@@ -39,7 +39,7 @@ let sent=0,lastPayload;
 const originalFetch=globalThis.fetch;globalThis.fetch=async(_url,options)=>{sent++;lastPayload=JSON.parse(options.body);return new Response('{"id":"mock"}',{status:200});};
 const env={RESEND_API_KEY:'mock',RESEND_FROM_EMAIL:'mock@example.test'};
 async function submit(values={},opts={}){const data=new URLSearchParams({name:'Test Visitor',email:'visitor@example.test',nationality:'Test',interest:'Another question',consent:'on',context:'/poland/',...values});const headers={'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json',...opts.headers};const body=opts.body??data.toString();return onRequestPost({request:new Request('https://eupathfinder.agency/api/enquiry',{method:'POST',headers,body}),env:opts.env??env});}
-assert.equal((await submit()).status,200);assert.match(lastPayload.text,/\/poland\//);
+assert.equal((await submit()).status,200);assert.match(lastPayload.text,/\/poland\//);assert.deepEqual(lastPayload.to,['contact@eupathfinder.agency']);assert.equal(lastPayload.reply_to,'visitor@example.test');
 assert.equal((await submit({context:''})).status,200); // cached UI compatibility
 assert.equal((await submit({context:'/made-up/'})).status,400);
 assert.equal((await submit({consent:''})).status,400);
