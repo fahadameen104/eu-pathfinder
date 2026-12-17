@@ -29,7 +29,7 @@ assert.equal([...clientSuccess.matchAll(/src="\/images\/client-success\//g)].len
 assert.doesNotMatch(clientSuccess,/\/images\/client-success\/document-/);
 const canada=pages.get('/canada/');
 assert.ok(canada?.includes('<h1>Planning to work in Canada?</h1>'));
-assert.ok(canada.includes('https://wa.me/14696268272'));
+assert.ok(canada.includes('https://wa.me/447822037104'));
 assert.ok(canada.includes('https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/'));
 assert.ok(pages.get('/').includes('href="/canada/"'));
 console.log('SEO checks passed: 72 pages, including Canada, with canonicals, structured data, headings and internal links.');

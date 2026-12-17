@@ -14,7 +14,7 @@ assert.match(reply('hidden fees before I commit'),/fee|rates|pricing/i);
 assert.match(reply('What documents do I need?'),/passport/i);
 assert.match(reply('How do I get started?'),/contact|email|message/i);
 assert.match(reply('Tell me about Germany'),/Germany|economy/i);
-assert.match(reply('How can I contact you?'),/14696268272/);
+assert.match(reply('How can I contact you?'),/447822037104/);
 assert.throws(()=>runInNewContext('whatsappLink("+128991443132")',scope),/Invalid/);
 const backendSource=await readFile(new URL('../functions/api/enquiry.js',import.meta.url),'utf8');
 const allowedContexts=JSON.parse(backendSource.match(/new Set\((\[[^;]+\])\)/)[1]);
@@ -25,7 +25,7 @@ for(const label of html.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/g)){assert
 const theme=html.match(/class="page-theme" data-background-key="([^"]+)" style="([^"]+)"/);if(theme){assert.ok(!backgrounds.has(theme[2]),path);backgrounds.add(theme[2]);const photo=theme[2].match(/--page-photo:url\('([^']+)'\)/)[1];const editorial=theme[1].startsWith('insights')||['about','terms','canada','gdpr','refund-policy'].includes(theme[1]);if(editorial){assert.match(photo,/^\/images\/editorial\//);}else{assert.ok(!primaryPhotos.has(photo),path);primaryPhotos.add(photo);}}
 assert.ok(html.includes('tel:+447822037104'),path);
 assert.ok(!html.includes('wa.me/12899143132'),path);
-if(!path.endsWith('404.html')){assert.ok(html.includes('tel:+12899143132'),path);assert.ok(html.includes('https://wa.me/14696268272'),path);assert.ok(html.includes('mailto:Eupathfinder@gmail.com'),path);}
+if(!path.endsWith('404.html')){assert.ok(html.includes('tel:+12899143132'),path);assert.ok(html.includes('https://wa.me/447822037104'),path);assert.ok(html.includes('mailto:Eupathfinder@gmail.com'),path);}
 const context=html.match(/name="context" value="([^"]+)"/);if(context)assert.ok(allowedContexts.includes(context[1]),path);
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,path);
 for(const img of html.matchAll(/<img\b[^>]*>/g))assert.match(img[0],/\balt="[^"]*"/,path);

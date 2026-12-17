@@ -1,11 +1,12 @@
 const privacyPage = { slug: "privacy", title: "Privacy Policy", description: "How EU PathFinder Agency handles website enquiries, agreed service information, analytics and advertising choices, retention and privacy requests." };
 
 const contactEmail = "info@eupathfinder.agency";
-const whatsappNumber = "+14696268272";
+const whatsappNumber = "+447822037104";
+const middleEastNumber = "+14696268272";
 const complaintsNumber = "+12899143132";
 const callNumber = "+447822037104";
 const ceoEmail = "Eupathfinder@gmail.com";
-const isValidContactNumber = (number) => /^\+1[2-9]\d{2}[2-9]\d{6}$/.test(number);
+const isValidContactNumber = (number) => /^\+(?:1[2-9]\d{2}[2-9]\d{6}|44[1-9]\d{9})$/.test(number);
 const whatsappLink = (number = whatsappNumber, message = "Hello EU PathFinder Agency, I would like guidance about working in Europe.") => {
   if (!isValidContactNumber(number)) throw new Error("Invalid contact number: " + number);
   return `https://wa.me/${number.slice(1)}?text=${encodeURIComponent(message)}`;
@@ -558,11 +559,11 @@ function renderContactSection({
               <a class="contact-option-action" href="/refund-policy/">Refund and cancellation policy <span aria-hidden="true">↗</span></a>
             </div>
             <div class="contact-option">
-              <span class="contact-option-label">Main line · Asian clients · Calls</span>
-              <a class="contact-number" href="tel:${callNumber}">+44 7822 037104</a>
+              <span class="contact-option-label">Main line · Asian clients · Calls &amp; WhatsApp</span>
+              <a class="contact-number" href="tel:${callNumber}">+44 7822 037104</a><div class="contact-option-actions"><a href="tel:${callNumber}">Call</a> · <a href="${whatsappLink()}">WhatsApp</a></div>
             </div>
           </div>
-          <div class="contact-option"><span class="contact-option-label">Middle East clients · Calls &amp; WhatsApp</span><a class="contact-number" href="tel:${whatsappNumber}">+1 469 626 8272</a><div class="contact-option-actions"><a href="tel:${whatsappNumber}">Call</a> · <a href="${whatsappLink(whatsappNumber)}">WhatsApp</a></div></div>
+          <div class="contact-option"><span class="contact-option-label">Middle East clients · Calls &amp; WhatsApp</span><a class="contact-number" href="tel:${middleEastNumber}">+1 469 626 8272</a><div class="contact-option-actions"><a href="tel:${middleEastNumber}">Call</a> · <a href="${whatsappLink(middleEastNumber)}">WhatsApp</a></div></div>
           </div>
           <a class="contact-email" href="mailto:${contactEmail}">Customer support: ${contactEmail}</a>
           <a class="contact-email ceo-contact" href="mailto:${ceoEmail}">Written cancellation requests: ${ceoEmail}</a>
