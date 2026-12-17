@@ -23,7 +23,7 @@ async function scan(dir){for(const e of await readdir(dir,{withFileTypes:true}))
 assert.doesNotMatch(html,/tel:\+128991443132|wa\.me\/128991443132|adsbygoogle|illustrative/i,path);
 for(const label of html.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/g)){assert.doesNotMatch(label[2],/<label\b/,path);const control=label[2].match(/<(?:input|select|textarea)[^>]*id="([^"]+)"/);if(control)assert.ok(label[1].includes(`for="${control[1]}"`),path);}
 const theme=html.match(/class="page-theme" data-background-key="([^"]+)" style="([^"]+)"/);if(theme){assert.ok(!backgrounds.has(theme[2]),path);backgrounds.add(theme[2]);const photo=theme[2].match(/--page-photo:url\('([^']+)'\)/)[1];const editorial=theme[1].startsWith('insights')||['about','terms','canada','gdpr','refund-policy'].includes(theme[1]);if(editorial){assert.match(photo,/^\/images\/editorial\//);}else{assert.ok(!primaryPhotos.has(photo),path);primaryPhotos.add(photo);}}
-assert.ok(html.includes('tel:+14696268272'),path);
+assert.ok(html.includes('tel:+447822037104'),path);
 assert.ok(!html.includes('wa.me/12899143132'),path);
 if(!path.endsWith('404.html')){assert.ok(html.includes('tel:+12899143132'),path);assert.ok(html.includes('https://wa.me/14696268272'),path);assert.ok(html.includes('mailto:Eupathfinder@gmail.com'),path);}
 const context=html.match(/name="context" value="([^"]+)"/);if(context)assert.ok(allowedContexts.includes(context[1]),path);
