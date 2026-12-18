@@ -9,7 +9,7 @@ function editorialHero(title, intro, eyebrow, imageKey) {
 function renderFocusedServicesPage() {
   return `<article class="editorial-page services-editorial">
     ${editorialHero("Guidance, employer matching and relocation support", "Prepare your next step from India, Bangladesh, Nepal or Pakistan. Understand what support is included, what you need to provide and what happens next.", "Our services", "meeting")}
-    <div class="wrap editorial-body"><section class="reading-card scope-intro"><h2>Start with an agreed scope</h2><p>EU PathFinder Agency provides guidance and employer-matching support. Recruitment or placement services apply only where expressly covered by a separate written agreement. Employers make hiring decisions; authorities decide visas, work permits and residence permissions.</p><p><strong>Get the scope in writing before you agree.</strong> Confirm who handles each step, what’s included and how cancellations are handled.</p><nav class="regional-links" aria-label="Service information"><a href="#service-options">Explore the services</a><a href="/refund-policy/">Refund and cancellation policy</a><a href="#services-contact">Discuss your requirements</a></nav></section>
+    <div class="wrap editorial-body"><section class="reading-card scope-intro"><h2>Start with an agreed scope</h2><p>EU PathFinder Agency provides guidance and employer-matching support. Recruitment or placement services apply only where expressly covered by a separate written agreement. Employers make hiring decisions; authorities decide visas, work permits and residence permissions.</p><p><strong>Get the scope in writing before you agree.</strong> Confirm who handles each step, what’s included and how cancellations are handled.</p><nav class="regional-links" aria-label="Service information"><a href="#service-options">Explore the services</a><a href="/work-with-us/">Workers, employers and agencies</a><a href="/application-process/">Application process</a><a href="/refund-policy/">Refund and cancellation policy</a><a href="#services-contact">Discuss your requirements</a></nav></section>
     <nav class="service-index reading-card" aria-label="On this services page"><h2>Find the support you need</h2><ol>${editorialContent.services.map(s=>`<li><a href="#${s.id}">${escapeHtml(s.title)}</a></li>`).join("")}</ol></nav>
     <section id="service-options" class="service-editorial-grid" aria-label="Service details">${editorialContent.services.map((s,i)=>`<section id="${s.id}" class="reading-card service-editorial-card"><span class="service-number" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.intro)}</p><dl><dt>Support to discuss</dt><dd>${escapeHtml(s.deliverable)}</dd><dt>What you provide</dt><dd>${escapeHtml(s.provide)}</dd><dt>What happens next</dt><dd>${escapeHtml(s.next)}</dd></dl></section>`).join("")}</section>
     <section class="reading-card"><h2>Industries and experience to discuss</h2><p>Tell us about the work you have actually performed, your training and the roles you are exploring. These sectors are areas for discussion, not a list of advertised vacancies.</p><ul class="sector-tags">${editorialContent.industries.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul><p>Requirements, professional recognition and available routes depend on the role and destination.</p></section>
@@ -210,10 +210,11 @@ function renderAgencyInformationPage(kind) {
   const body = isAbout
     ? `<section class="reading-card"><h2>What our team can help with</h2><p>We can explain what to prepare, help you review documents you provide and discuss employer matching or arrival planning where applicable. See our <a href="/services/">services and the information to prepare</a>.</p></section><section class="reading-card"><h2>What we do not promise</h2><p>Employers decide whom to hire. The relevant authorities decide visas, work permits and residence permissions. We do not guarantee any outcome, and recruitment or placement requires a separate written agreement.</p></section>`
     : `<section class="reading-card"><h2>Use the guides to prepare</h2><p>Our guides are general information, not a decision on your eligibility or a confirmed job offer. Verify current requirements with the relevant authority and confirm any offer directly with the named employer.</p></section><section class="reading-card"><h2>Confirm your service in writing</h2><p>Before you agree to a paid service, confirm who does each step, what is included, and the terms that apply to your case. See our <a href="/refund-policy/">Refund and Cancellation Policy</a> and <a href="/privacy/">Privacy Policy</a>. This page does not replace your written agreement or limit mandatory rights.</p></section>`;
-  return `<article class="editorial-page services-editorial">${editorialHero(title,intro,"EU PathFinder Agency","meeting")}<div class="wrap editorial-body">${body}<section class="reading-card"><h2>Contact us</h2><p>For enquiries, use the <a href="/#contact">contact details on our website</a>. For written cancellations, use the address in the <a href="/refund-policy/">refund policy</a>.</p></section></div></article>`;
+  return `<article class="editorial-page services-editorial">${editorialHero(title,intro,"EU PathFinder Agency","meeting")}<div class="wrap editorial-body">${body}<section class="reading-card"><h2>Contact us</h2><p>Read our <a href="/legal-notice/">Legal Notice</a> and <a href="/disclaimer/">Disclaimer</a>. For enquiries, use the <a href="/#contact">contact details on our website</a>. For written cancellations, use the address in the <a href="/refund-policy/">refund policy</a>.</p></section></div></article>`;
 }
 
 function renderEditorialPublication(page) {
+  if (["destinations","work-with-us","application-process","vacancies","legal-notice","disclaimer","armenia","hong-kong"].includes(page.slug)) return renderServiceInformation(page);
   if (["about","terms"].includes(page.slug)) return renderAgencyInformationPage(page.slug);
   if (page.slug === "canada") return renderCanadaPage();
   if (page.slug === "client-success") return renderClientSuccessPage();
@@ -231,4 +232,123 @@ function setupInsightFilters() {
     document.querySelectorAll('[data-insight-category]').forEach(card=>{card.hidden=category!=="All"&&card.dataset.insightCategory!==category;if(!card.hidden)count++;});
     const status=document.querySelector('[data-insight-count]');if(status)status.textContent=`${count} ${count===1?'article':'articles'}`;
   }));
+}
+
+/* Original EuPathFinder content. Destination entries are preparation guides. */
+const destinationOverview = [
+  ["armenia","Armenia","Asia & Caucasus","Ask who prepares the employment-based residence application."],
+  ["belarus","Belarus","Other Europe","Check employer paperwork separately from entry and stay."],
+  ["belgium","Belgium","European Union","Identify the region where the work will take place."],
+  ["bulgaria","Bulgaria","European Union","Match the employer, role and workplace across your records."],
+  ["czechia","Czechia","European Union","Check whether the offered role needs a registered vacancy reference."],
+  ["germany","Germany","European Union","Compare job duties with any qualification and recognition questions."],
+  ["greece","Greece","European Union","Confirm contract dates and accommodation terms for seasonal roles."],
+  ["hong-kong","Hong Kong","Asia & Caucasus","Check which employment route the employer proposes."],
+  ["latvia","Latvia","European Union","Check which permission you need before starting work."],
+  ["lithuania","Lithuania","European Union","Confirm where to apply given your nationality and residence."],
+  ["moldova","Moldova","Other Europe","Separate the job contract from any entry or residence decision."],
+  ["poland","Poland","European Union","Check who hires you if a staffing firm and worksite are different."],
+  ["portugal","Portugal","European Union","Identify the steps before departure and after arrival."],
+  ["romania","Romania","European Union","Ask the employer who supplies each part of the application."],
+  ["serbia","Serbia","Other Europe","Pin down the proposed work route and current application stage."],
+  ["slovakia","Slovakia","European Union","Compare the occupation, workplace and start date across the documents."],
+  ["spain","Spain","European Union","Check what the employer handles and where you apply."],
+  ["ukraine","Ukraine","Other Europe","Check current official travel advice and workplace conditions first."]
+];
+
+const serviceInformationCopy = {
+  "work-with-us": {
+    title: "Work with EU PathFinder Agency", intro: "The right starting point depends on whether you are applying for work, hiring, or coordinating on behalf of others.", label: "Who we help", image: "meeting",
+    sections: [
+      ["If you’re looking for work", "Start with your current country of residence, nationality, preferred destination and the tasks you’ve actually done. Include relevant training and say whether you already have a written offer. We can discuss document preparation, questions to ask the employer and what support may be available."],
+      ["If you’re hiring", "Tell us the legal employer name, job title, worksite, how many people you need, and whether duties, hours and housing are already agreed. Confirm who is responsible for work authorization and whether a regulated recruitment partner is required."],
+      ["If you represent an agency", "Tell us which organization you represent, the destination and who issued the job request. Before any engagement, confirm who may recruit or advertise, who is responsible for employer documents, and how candidate information may be shared. Do not send a candidate roster or identity documents in an initial enquiry."],
+      ["What a written scope should cover", "Identify the employer and service provider separately, name the person responsible for each step, and record which documents or updates you will receive. Any recruitment or placement must be separately agreed and permitted under applicable rules."]
+    ]
+  },
+  "application-process": {
+    title: "What happens at each stage", intro: "Follow the case from a first enquiry to preparation for travel. Know who is responsible and what record to ask for at each step.", label: "Application process", image: "team",
+    sections: [
+      ["Describe the situation", "Share the intended destination, job type, nationality and current country of residence. If you already have an offer, say who issued it. Keep identity documents and banking information out of the first message."],
+      ["Check the employer and role", "Confirm the legal employer, actual workplace and written duties. Check terms directly with the employer or an authorized party. If a recruiter is involved, ask for the permission or licence record that applies to that role."],
+      ["Agree who does what", "Read the written service scope and separate the employer’s responsibilities from yours and any provider’s. Ask who will prepare documents, who can submit anything on your behalf, and who will notify you of changes."],
+      ["Prepare the requested records", "Start from current official instructions for the route. Check which originals, translations or certifications are actually needed. Agree how any sensitive information will be transmitted before sharing it."],
+      ["Check submission and outcome", "Ask for a filing acknowledgement or official reference if one is issued. A signed offer, employer letter or filing acknowledgement is not the same as an approval. Keep a copy of the decision and check what it allows before making commitments."],
+      ["Plan arrival and later changes", "Confirm travel dates, workplace contact, housing arrangements and any registration required after arrival. Keep your records and check what changes if your contract ends, your employer changes or you want to renew."]
+    ]
+  },
+  "vacancies": {
+    title: "Overseas vacancy information", intro: "Check the employer and written terms before applying for a role. Here’s what must be in place before we post an opening.", label: "Work opportunities", image: "logistics",
+    sections: [
+      ["Openings on this website", "No openings are published in this section yet. If you’ve been given a vacancy reference, you can ask us about that specific role."],
+      ["What we check before publication", "We look for a current employer request, the employer’s authority to recruit, and permission to publish the listing. For recruitment from Pakistan, the applicable overseas recruitment permission must be checked as well."],
+      ["What to ask for before accepting", "Confirm the actual worksite, job duties, written compensation terms, hours, contract period, and whether accommodation or insurance is included. Ask when the vacancy was last checked and whether applications are still open."],
+      ["What should stay private", "Ask for the vacancy reference, employer name and a way to verify the details. Do not share passport images, payment information, or full employer paperwork in an initial enquiry."]
+    ]
+  },
+  "legal-notice": {
+    title: "Legal notice", intro: "This notice explains the role of EU PathFinder Agency and the boundaries of the support discussed on this website.", label: "Agency information", image: null,
+    sections: [
+      ["What we do", "EuPathFinder Agency provides administrative guidance and preparation support. We can discuss document checklists, employer matching and relocation planning. Refer to the written agreement for the identity of the contracting party and what work is included."],
+      ["What we are not", "We are not a law firm, a licensed immigration consultancy or a money-services operator. We do not provide escrow, hold funds in trust or operate segregated client accounts. We do not hold a Trust or Company Service Provider (TCSP) licence."],
+      ["Work that requires a licence", "Where a service requires immigration advice, representation or another regulated activity, that work must be carried out by a provider authorized in the relevant jurisdiction. Ask who would do the work and how to verify their authorization before you agree to proceed."],
+      ["Questions or complaints", "Contact the service inbox about your scope or a planned engagement. Use the separate resolutions channel in our Refund and Cancellation Policy for refunds, cancellations or complaints."]
+    ]
+  },
+  "disclaimer": {
+    title: "Website disclaimer", intro: "Use the information on this site to prepare questions and check details with the right people.", label: "Agency information", image: null,
+    sections: [
+      ["General preparation information", "Our guides are not legal advice or an assessment of your individual eligibility. Rules and document requirements vary. Check the current instructions with the relevant official source before acting."],
+      ["Work offers and applications", "A guide, enquiry, employer discussion or submitted application is not a promise of a job, visa or permit. Confirm written employment terms with the named employer. Check the status of your application using the official record."],
+      ["Agreements and your rights", "The responsibilities, deliverables and terms for an engagement belong in a written agreement. Nothing on this page replaces mandatory legal rights. See our Website and Service Terms, Privacy Policy, and Refund and Cancellation Policy."]
+    ]
+  },
+  "armenia": {
+    title: "Prepare to work in Armenia", intro: "Before you make plans, agree what the employer will do and where to verify the employment-related residence process.", label: "Destination guide", image: "logistics",
+    sections: [
+      ["Start with the employer", "Get the legal employer’s name, work location, job duties and written offer. Ask how you will be told when any application is filed and what replaces a draft offer once the terms are finalized."],
+      ["Identify the relevant permission", "Ask which official process applies to the proposed work and who must complete each step. Use the official guidance to check the application channel and what you can verify yourself."],
+      ["Prepare for arrival", "Confirm housing, the start date and what you must do before beginning work. Keep the employment agreement and immigration records separate."]
+    ]
+  },
+  "hong-kong": {
+    title: "Prepare to work in Hong Kong", intro: "Check the proposed duties and employment route with the employer before putting together an application.", label: "Destination guide", image: "arrival",
+    sections: [
+      ["Get a full job description", "Confirm the employer’s legal name, workplace, day-to-day duties and the experience required. Ask for the occupation or employment category the employer proposes."],
+      ["Check the current route", "Different official employment schemes can have different conditions. Compare the employer’s suggestion with the Immigration Department’s current guidance rather than assuming every offer uses the same process."],
+      ["Plan your first weeks separately", "Ask what the employer covers, who arranges housing, and when the employer expects you to start. Verify the permission and any conditions before booking travel or committing to a start date."]
+    ]
+  }
+};
+
+function renderServiceInformation(page) {
+  const infoNav = `<nav class="regional-links service-info-links" aria-label="Planning resources"><a href="/destinations/">Destination directory</a><a href="/work-with-us/">Who we help</a><a href="/application-process/">Application process</a><a href="/vacancies/">Vacancy information</a></nav>`;
+  const policyNav = `<nav class="regional-links service-info-links" aria-label="Related policies"><a href="/legal-notice/">Legal Notice</a><a href="/disclaimer/">Disclaimer</a><a href="/terms/">Service terms</a><a href="/privacy/">Privacy</a><a href="/refund-policy/">Refunds and cancellations</a></nav>`;
+  if (page.slug === "destinations") {
+    const featured = new Set(destinationOverview.map(([slug])=>slug));
+    const rest = countries.filter(c=>!featured.has(c.slug));
+    return `<article class="editorial-page service-info-page">${editorialHero("Compare destinations", "Use these guides to prepare questions about the employer, work permission and moving abroad. If a role is already on your radar, check the vacancy and written offer separately.", "Destination directory", "arrival")}
+      <div class="wrap editorial-body">${infoNav}
+       <div class="route-card-grid" aria-label="Featured destinations">
+        ${destinationOverview.map(([slug,name,region,check])=>`<section class="reading-card route-info-card"><p class="eyebrow">${escapeHtml(region)}</p><h2><a href="/${slug}/">${escapeHtml(name)}</a></h2><p>${escapeHtml(check)}</p><a class="text-link" href="/${slug}/" aria-label="Read the ${escapeHtml(name)} guide">Read the guide</a></section>`).join("")}
+       </div>
+       <section class="reading-card"><h2>More destination guides</h2><div class="destination-pills">${rest.map(c=>`<a class="destination-pill" href="/${escapeHtml(c.slug)}/">${escapeHtml(c.name)}</a>`).join("")}<a class="destination-pill" href="/canada/">Canada</a></div></section>
+      </div></article>`;
+  }
+  const data = serviceInformationCopy[page.slug];
+  if (!data) return renderNotFound();
+  const official = {
+    armenia: ["Armenia’s employment-based residence guidance","https://migration.mia.gov.am/en/acquiring-employment-based-residence-status"],
+    "hong-kong": ["Hong Kong Immigration Department: employment guidance","https://www.immd.gov.hk/eng/services/visas/GEP.html"],
+    vacancies: ["Pakistan Bureau of Emigration & Overseas Employment: foreign jobs","https://beoe.gov.pk/foreign-jobs"]
+  }[page.slug];
+  const legal = page.slug === "legal-notice" || page.slug === "disclaimer";
+  return `<article class="editorial-page service-info-page${data.image ? "" : " service-info-legal"}">
+    ${editorialHero(data.title,data.intro,data.label,data.image)}
+    <div class="wrap editorial-body">
+      ${legal ? policyNav : infoNav}
+      <div class="service-info-grid">${data.sections.map(([title,body])=>`<section class="reading-card"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join("")}</div>
+      ${official ? `<section class="reading-card"><h2>Official starting point</h2><p><a href="${escapeHtml(official[1])}" target="_blank" rel="noopener noreferrer">${escapeHtml(official[0])}</a></p></section>` : ""}
+      <section class="reading-card service-info-next"><div><h2>Ask EuPathFinder</h2><p>${legal ? "For a service question, use our enquiries inbox. For a refund, cancellation or complaint, contact resolutions." : "Tell us the destination and the specific information you need. Please keep sensitive records out of your first message."}</p></div><div class="service-info-links"><a class="button button-gold" href="mailto:${contactEmail}">Email service enquiries</a>${legal ? `<a class="text-link" href="mailto:${resolutionsEmail}">Email resolutions</a>` : ""}</div></section>
+    </div></article>`;
 }

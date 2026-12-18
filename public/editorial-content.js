@@ -321,7 +321,7 @@ const editorialContent = {
           "Customer Support: contact@eupathfinder.agency",
           "Refunds, cancellations and complaints: resolutions@eupathfinder.agency",
           "Refunds and complaints (calls only): +1 289 914 3132",
-          "Customer Support Calls & WhatsApp: +1 469 626 8272",
+          "Middle East enquiries (WhatsApp): +1 469 626 8272",
           "Reading or using this website does not, by itself, give consent to optional analytics, advertising or marketing. Use the separate choices described below."
         ]
       },
@@ -697,8 +697,8 @@ const editorialContent = {
           "Privacy & Customer Support: contact@eupathfinder.agency",
           "Refunds, cancellations and complaints: resolutions@eupathfinder.agency",
           "Refunds and complaints (calls only): +1 289 914 3132",
-          "Customer Support Calls: +1 469 626 8272",
-          "Customer Support WhatsApp: +1 469 626 8272"
+          "Asia enquiries (call or WhatsApp): +44 7822 037104",
+          "Middle East enquiries (WhatsApp): +1 469 626 8272"
         ]
       }
     ]

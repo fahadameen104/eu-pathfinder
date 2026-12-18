@@ -22,7 +22,7 @@ let pages=0; const backgrounds=new Set(); const primaryPhotos=new Set();
 async function scan(dir){for(const e of await readdir(dir,{withFileTypes:true})){const path=dir+'/'+e.name;if(e.isDirectory()){await scan(path);continue;}if(!e.name.endsWith('.html'))continue;const html=await readFile(path,'utf8');pages++;
 assert.doesNotMatch(html,/tel:\+128991443132|wa\.me\/128991443132|adsbygoogle|illustrative/i,path);
 for(const label of html.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/g)){assert.doesNotMatch(label[2],/<label\b/,path);const control=label[2].match(/<(?:input|select|textarea)[^>]*id="([^"]+)"/);if(control)assert.ok(label[1].includes(`for="${control[1]}"`),path);}
-const theme=html.match(/class="page-theme" data-background-key="([^"]+)" style="([^"]+)"/);if(theme){assert.ok(!backgrounds.has(theme[2]),path);backgrounds.add(theme[2]);const photo=theme[2].match(/--page-photo:url\('([^']+)'\)/)[1];const editorial=theme[1].startsWith('insights')||['about','terms','canada','gdpr','refund-policy'].includes(theme[1]);if(editorial){assert.match(photo,/^\/images\/editorial\//);}else{assert.ok(!primaryPhotos.has(photo),path);primaryPhotos.add(photo);}}
+const theme=html.match(/class="page-theme" data-background-key="([^"]+)" style="([^"]+)"/);if(theme){assert.ok(!backgrounds.has(theme[2]),path);backgrounds.add(theme[2]);const photo=theme[2].match(/--page-photo:url\('([^']+)'\)/)[1];const editorial=theme[1].startsWith('insights')||['about','terms','canada','gdpr','refund-policy','destinations','work-with-us','application-process','vacancies','legal-notice','disclaimer','armenia','hong-kong'].includes(theme[1]);if(editorial){assert.match(photo,/^\/images\/editorial\//);}else{assert.ok(!primaryPhotos.has(photo),path);primaryPhotos.add(photo);}}
 assert.ok(html.includes('tel:+447822037104'),path);
 assert.ok(!html.includes('wa.me/12899143132'),path);
 assert.doesNotMatch(html,/current pricing|current rates|current fees|services and pricing|priceRange|(?:[$€£]|\b(?:USD|EUR|GBP|CAD|AED|PKR)\s+)\s*\d|\b\d[\d,.]*\s*(?:euros?|USD|EUR|GBP|CAD|AED|PKR)\b/i,path);
@@ -40,7 +40,7 @@ for(const img of html.matchAll(/<img\b[^>]*>/g))assert.match(img[0],/\balt="[^"]
 for(const json of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))JSON.parse(json[1]);
 }}
 await scan(fileURLToPath(new URL('../public',import.meta.url)));
-assert.equal(backgrounds.size,72);assert.equal(primaryPhotos.size,56);
+assert.equal(backgrounds.size,80);assert.equal(primaryPhotos.size,56);
 assert.equal(runInNewContext('isValidContactNumber("+12899143132")',scope),true);
 const {onRequestPost}=await import('../functions/api/enquiry.js');
 let sent=0,lastPayload;

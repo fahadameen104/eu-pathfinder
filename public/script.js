@@ -201,6 +201,14 @@ const guides = [
 ];
 
 const publicationPages = [
+  { slug: "destinations", title: "Compare work and residence destinations", description: "Browse country guides and compare employer, documentation and relocation questions before making plans." },
+  { slug: "work-with-us", title: "Support for workers, employers and agencies", description: "Find the information to prepare for individual enquiries, hiring plans and recruitment-partner discussions." },
+  { slug: "application-process", title: "Work abroad: understand the process", description: "Follow the stages from a first enquiry through employer checks, document preparation and planning for arrival." },
+  { slug: "vacancies", title: "Overseas vacancy information", description: "Learn what must be checked before a vacancy can be listed and how to ask about a role or employer." },
+  { slug: "legal-notice", title: "Legal Notice | Service boundaries", description: "Read what EU PathFinder Agency provides and does not provide, and how to reach the team." },
+  { slug: "disclaimer", title: "Disclaimer | Website and eligibility information", description: "Understand the limits of general planning information, offer checks and service enquiries." },
+  { slug: "armenia", title: "Working in Armenia: preparation guide", description: "Prepare questions about the role, employer and employment-based residence steps for Armenia." },
+  { slug: "hong-kong", title: "Working in Hong Kong: preparation guide", description: "Prepare to discuss the proposed employer, employment route and entry requirements for Hong Kong." },
   { slug: "canada", title: "Work in Canada: Work Permit Guidance", description: "Explore Canada work permit basics, prepare for a conversation with EU PathFinder Agency and find official resources for studying, visiting and immigration." },
   { slug: "client-success", title: "A New Chapter in Europe", description: "Browse EuPathFinder.Agency’s client photo gallery and learn how our team can help you prepare for working abroad." },
   { slug:"services","title":"Guidance, Employer Matching and Relocation Services","description":"Explore EU PathFinder Agency guidance, employer-matching and relocation support. Understand the support available, what to prepare and what happens next."},
@@ -467,7 +475,15 @@ function pageVisualTheme() {
     canada: editorialContent.photos.arrival.src,
     insights: editorialContent.photos.team.src,
     gdpr: editorialContent.photos.logistics.src,
-    "refund-policy": editorialContent.photos.family.src
+    "refund-policy": editorialContent.photos.family.src,
+    "destinations": editorialContent.photos.arrival.src,
+    "work-with-us": editorialContent.photos.meeting.src,
+    "application-process": editorialContent.photos.team.src,
+    "vacancies": editorialContent.photos.logistics.src,
+    "legal-notice": editorialContent.photos.meeting.src,
+    "disclaimer": editorialContent.photos.team.src,
+    "armenia": editorialContent.photos.logistics.src,
+    "hong-kong": editorialContent.photos.arrival.src
   };
   const primary = editorialPhotos[route] ?? (
     route === "client-success" ? "/logo.png" :
@@ -551,20 +567,28 @@ function renderContactSection({
         <div class="contact-copy">
           <h2 id="${escapeHtml(id)}-title">${escapeHtml(title)}</h2>
           <p>${escapeHtml(description)}</p>
-          <div class="contact-options" aria-label="Call and WhatsApp contact options">
+          <div class="contact-options" aria-label="Choose a contact channel">
             <div class="contact-option">
-              <span class="contact-option-label">Refunds &amp; complaints · Calls only</span>
-              <a class="contact-number" href="tel:${complaintsNumber}">${complaintsNumber}</a>
-              <a class="contact-option-action" href="/refund-policy/">Refund and cancellation policy <span aria-hidden="true">↗</span></a>
+              <h3 class="contact-option-label">Service enquiries</h3>
+              <a class="contact-option-action" href="mailto:${contactEmail}">${contactEmail}</a>
             </div>
             <div class="contact-option">
-              <span class="contact-option-label">Main line · Asian clients · Calls &amp; WhatsApp</span>
-              <a class="contact-number" href="tel:${callNumber}">+44 7822 037104</a><div class="contact-option-actions"><a href="tel:${callNumber}">Call</a> · <a href="${whatsappLink()}">WhatsApp</a></div>
+              <h3 class="contact-option-label">Middle East · WhatsApp</h3>
+              <a class="contact-number" href="${whatsappLink(middleEastNumber)}">+1 469 626 8272</a>
+              <a class="contact-option-action" href="${whatsappLink(middleEastNumber)}">Chat on WhatsApp</a>
             </div>
-            <div class="contact-option"><span class="contact-option-label">Middle East clients · Calls &amp; WhatsApp</span><a class="contact-number" href="tel:${middleEastNumber}">+1 469 626 8272</a><div class="contact-option-actions"><a href="tel:${middleEastNumber}">Call</a> · <a href="${whatsappLink(middleEastNumber)}">WhatsApp</a></div></div>
+            <div class="contact-option">
+              <h3 class="contact-option-label">Asia · Call or WhatsApp</h3>
+              <a class="contact-number" href="tel:${callNumber}">+44 7822 037104</a>
+              <div class="contact-option-actions"><a href="tel:${callNumber}">Call</a><a href="${whatsappLink()}">WhatsApp</a></div>
+            </div>
+            <div class="contact-option">
+              <h3 class="contact-option-label">Refunds, cancellations and complaints</h3>
+              <a class="contact-number" href="tel:${complaintsNumber}">+1 289 914 3132</a>
+              <a class="contact-option-action" href="mailto:${resolutionsEmail}">${resolutionsEmail}</a>
+              <a class="contact-option-action" href="/refund-policy/">Refund and cancellation policy</a>
+            </div>
           </div>
-          <a class="contact-email" href="mailto:${contactEmail}">Customer support: ${contactEmail}</a>
-          <a class="contact-email ceo-contact" href="mailto:${resolutionsEmail}">Refunds, cancellations and complaints: ${resolutionsEmail}</a>
           <figure class="contact-travel-art">
             <img src="/family-airport.svg" alt="Illustration of a family preparing to travel with generic, fictional travel documents." width="700" height="440" loading="lazy" decoding="async">
           </figure>
@@ -1460,7 +1484,7 @@ function getAssistantReply(question) {
   }
   if (matches(/\b(whatsapp|phone|telephone|call|contact|human|adviser|advisor)\b/)) {
     return answer(
-      `Customer support: call ${callNumber} or WhatsApp ${whatsappNumber}, or email ${contactEmail}. For refunds and complaints, email ${resolutionsEmail} or call ${complaintsNumber}.`,
+      `Service enquiries: ${contactEmail}. Middle East: WhatsApp ${middleEastNumber}. Asia: call or WhatsApp ${callNumber}. For refunds, cancellations and complaints, email ${resolutionsEmail} or call ${complaintsNumber}.`,
       { href: whatsappLink(), label: "Chat with our team on WhatsApp" }
     );
   }

@@ -4389,3 +4389,20 @@ body { --device-reading-mode: desktop; }
   .client-journey-facts { grid-template-columns: minmax(0,1fr); gap: .55rem; }
   .client-journey-facts > div { padding-block: .65rem; }
 }
+
+/* Editorial directories and service pages use the existing navy glass palette. */
+.service-info-links { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
+.service-info-page .editorial-hero { padding-bottom:clamp(1.5rem,4vw,3rem); }
+.service-info-legal .editorial-hero { grid-template-columns:minmax(0,1fr); }
+.route-card-grid,.service-info-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.service-info-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.page-theme .service-info-page :is(.route-info-card,.service-info-grid .reading-card) { padding:clamp(1.05rem,2.5vw,1.8rem); }
+.service-info-page .route-info-card { display:flex; flex-direction:column; align-items:flex-start; }
+.service-info-page .route-info-card h2 { margin:.35rem 0 .6rem; font-size:clamp(1.2rem,2.5vw,1.68rem); }
+.service-info-page .route-info-card .text-link { margin-top:auto; padding-top:.75rem; }
+.service-info-page .service-info-next { display:flex; align-items:center; justify-content:space-between; gap:1rem 2rem; flex-wrap:wrap; }
+.service-info-page .service-info-next > div:first-child { max-width:40rem; }
+.page-theme .contact-option .contact-option-label { margin:0; letter-spacing:.04em; text-transform:none; }
+.page-theme .contact-option-actions a { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:900px) { .route-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:540px) { .route-card-grid,.service-info-grid { grid-template-columns:minmax(0,1fr); } .service-info-links a { font-size:.9rem; } }
