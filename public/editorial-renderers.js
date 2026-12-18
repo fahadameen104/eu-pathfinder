@@ -281,6 +281,7 @@ const serviceInformationCopy = {
     title: "Overseas vacancy information", intro: "Check the employer and written terms before applying for a role. Here’s what must be in place before we post an opening.", label: "Work opportunities", image: "logistics",
     sections: [
       ["Openings on this website", "No openings are published in this section yet. If you’ve been given a vacancy reference, you can ask us about that specific role."],
+      ["Our role", "EuPathFinder Agency provides work-permit preparation and coordination support. We are not the employer or the hiring authority. An enquiry or a demand letter is not a job offer."],
       ["What we check before publication", "We look for a current employer request, the employer’s authority to recruit, and permission to publish the listing. For recruitment from Pakistan, the applicable overseas recruitment permission must be checked as well."],
       ["What to ask for before accepting", "Confirm the actual worksite, job duties, written compensation terms, hours, contract period, and whether accommodation or insurance is included. Ask when the vacancy was last checked and whether applications are still open."],
       ["What should stay private", "Ask for the vacancy reference, employer name and a way to verify the details. Do not share passport images, payment information, or full employer paperwork in an initial enquiry."]
