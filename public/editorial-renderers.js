@@ -348,7 +348,7 @@ function renderServiceInformation(page) {
     <div class="wrap editorial-body">
       ${legal ? policyNav : infoNav}
       <div class="service-info-grid">${data.sections.map(([title,body])=>`<section class="reading-card"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join("")}</div>
-      ${official ? `<section class="reading-card"><h2>Official starting point</h2><p><a href="${escapeHtml(official[1])}" target="_blank" rel="noopener noreferrer">${escapeHtml(official[0])}</a></p></section>` : ""}
+      ${official ? `<section class="reading-card"><h2>Official starting point</h2><p><a href="${escapeHtml(official[1])}" target="_blank" rel="noopener noreferrer">${escapeHtml(official[0])}</a></p>${page.slug === "vacancies" ? `<p><a href="https://beoe.gov.pk/files/legal-framework/ordinance.pdf#page=6" target="_blank" rel="noopener noreferrer">Pakistan Emigration Ordinance, 1979: section 9 (official PDF)</a></p>` : ""}</section>` : ""}
       <section class="reading-card service-info-next"><div><h2>Ask EuPathFinder</h2><p>${legal ? "For a service question, use our enquiries inbox. For a refund, cancellation or complaint, contact resolutions." : "Tell us the destination and the specific information you need. Please keep sensitive records out of your first message."}</p></div><div class="service-info-links"><a class="button button-gold" href="mailto:${contactEmail}">Email service enquiries</a>${legal ? `<a class="text-link" href="mailto:${resolutionsEmail}">Email resolutions</a>` : ""}</div></section>
     </div></article>`;
 }
