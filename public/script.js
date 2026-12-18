@@ -561,8 +561,7 @@ function renderContactSection({
               <span class="contact-option-label">Main line · Asian clients · Calls &amp; WhatsApp</span>
               <a class="contact-number" href="tel:${callNumber}">+44 7822 037104</a><div class="contact-option-actions"><a href="tel:${callNumber}">Call</a> · <a href="${whatsappLink()}">WhatsApp</a></div>
             </div>
-          </div>
-          <div class="contact-option"><span class="contact-option-label">Middle East clients · Calls &amp; WhatsApp</span><a class="contact-number" href="tel:${middleEastNumber}">+1 469 626 8272</a><div class="contact-option-actions"><a href="tel:${middleEastNumber}">Call</a> · <a href="${whatsappLink(middleEastNumber)}">WhatsApp</a></div></div>
+            <div class="contact-option"><span class="contact-option-label">Middle East clients · Calls &amp; WhatsApp</span><a class="contact-number" href="tel:${middleEastNumber}">+1 469 626 8272</a><div class="contact-option-actions"><a href="tel:${middleEastNumber}">Call</a> · <a href="${whatsappLink(middleEastNumber)}">WhatsApp</a></div></div>
           </div>
           <a class="contact-email" href="mailto:${contactEmail}">Customer support: ${contactEmail}</a>
           <a class="contact-email ceo-contact" href="mailto:${resolutionsEmail}">Refunds, cancellations and complaints: ${resolutionsEmail}</a>

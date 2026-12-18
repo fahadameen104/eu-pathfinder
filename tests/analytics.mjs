@@ -9,12 +9,14 @@ function setup(saved, hostname = "eupathfinder.agency") {
     if (!buttons.has(key)) buttons.set(key, { addEventListener(_type, handler) { this.click = handler; }, focus() {}, hidden: true });
     return buttons.get(key);
   }
-  const panel = { setAttribute() {}, querySelector: button, hidden: false };
+  let beforeMain = null;
+  const panel = { attributes: {}, classList: new Set(), setAttribute(name,value) { this.attributes[name] = value; }, querySelector: button, hidden: false };
   const document = {
     addEventListener(type, handler) { listeners[type] = handler; },
     referrer: "https://www.google.com/search?q=private-query",
     createElement(type) { return type === "section" ? panel : {}; },
     head: { append(tag) { scripts.push(tag); } }, body: { append() {} },
+    querySelector(selector) { return selector === "#main" ? { before(el) { beforeMain = el; } } : null; },
     querySelectorAll() { settings.addEventListener = (_type, handler) => settings.click = handler; settings.setAttribute = () => {}; return [settings]; },
     get cookie() { return "_ga=sample; _ga_672X9VRT2X=sample; unrelated=keep"; },
     set cookie(value) { cookies.push(value); }
@@ -26,10 +28,12 @@ function setup(saved, hostname = "eupathfinder.agency") {
     localStorage: { getItem() { return stored; }, setItem(_key, value) { stored = value; } },
     URL, URLSearchParams, Date
   });
-  return { listeners, window, panel, scripts, cookies, settings, buttons, reloads: () => reloads, stored: () => JSON.parse(stored), click: key => button(key).click() };
+  return { listeners, window, panel, beforeMain, scripts, cookies, settings, buttons, reloads: () => reloads, stored: () => JSON.parse(stored), click: key => button(key).click() };
 }
 const fresh = setup();
 assert.equal(fresh.scripts.length, 0);
+assert.equal(fresh.beforeMain, fresh.panel);
+assert.equal(fresh.panel.attributes.role, "region");
 assert.equal(fresh.panel.hidden, false);
 fresh.window.euAnalytics.recordEnquirySuccess();
 assert.equal(fresh.window.dataLayer.filter(e => e[0] === "event").length, 0);
@@ -38,6 +42,8 @@ assert.equal(fresh.scripts.length, 0);
 assert.equal(fresh.stored().choice, "rejected");
 assert.ok(fresh.cookies.every(c => !c.startsWith("unrelated=")));
 fresh.settings.click();
+assert.equal(fresh.panel.attributes.role, "dialog");
+assert.ok(fresh.panel.classList.has("analytics-choice-settings"));
 assert.equal(fresh.panel.hidden, false);
 fresh.click("[data-analytics-accept]");
 assert.equal(fresh.scripts.length, 1);

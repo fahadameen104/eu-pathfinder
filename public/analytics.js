@@ -60,14 +60,16 @@
   const panel = document.createElement("section");
   panel.className = "analytics-choice";
   panel.id = "analytics-choice";
-  panel.setAttribute("role", "dialog");
+  panel.setAttribute("role", "region");
   panel.setAttribute("aria-labelledby", "analytics-choice-title");
   panel.setAttribute("aria-describedby", "analytics-choice-description");
   panel.innerHTML = `<h2 id="analytics-choice-title">Optional website analytics</h2>
     <p id="analytics-choice-description">May we use Google Analytics cookies to understand visits and improve this website? Your choice does not affect enquiries. Advertising has a separate choice.</p>
     <div class="analytics-choice-actions"><button type="button" data-analytics-accept>Accept analytics</button><button type="button" data-analytics-reject>Reject analytics</button></div>
     <p><a href="/privacy/">Privacy information</a> · <button type="button" data-analytics-close hidden>Close settings</button></p>`;
-  document.body.append(panel);
+  const main = document.querySelector("#main");
+  if (main) main.before(panel);
+  else document.body.append(panel);
 
   function save(choice) {
     try { localStorage.setItem(preferenceKey, JSON.stringify({ choice, time: Date.now() })); } catch { /* Choice remains effective for this page. */ }
@@ -98,6 +100,8 @@
     button.setAttribute("aria-controls", panel.id);
     button.addEventListener("click", () => {
       returnFocus = button;
+      panel.classList.add("analytics-choice-settings");
+      panel.setAttribute("role", "dialog");
       panel.hidden = false;
       panel.querySelector("[data-analytics-close]").hidden = !stored;
       panel.querySelector("[data-analytics-accept]").focus();
