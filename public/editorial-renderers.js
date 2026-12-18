@@ -94,7 +94,8 @@ function renderClientSuccessPage() {
         </ul>`;
   const photoGallery = photos.length
     ? `<section class="client-success-body" aria-labelledby="client-gallery-title">
-        <h2 id="client-gallery-title">Client Photos and Travel Images</h2>
+        <h2 id="client-gallery-title">Client travel gallery</h2>
+        <p class="client-gallery-note">These airport photos were shared with permission. They are a separate gallery, not a photo record of the Belarus case above.</p>
         ${galleryItems(photos, "Photo shared with EuPathFinder.Agency.", true)}
       </section>`
     : "";
@@ -102,18 +103,29 @@ function renderClientSuccessPage() {
     <header class="wrap client-success-hero">
       <div class="client-success-intro">
         <h1>A New Chapter in Europe</h1>
-        <p>See travel photos shared with permission. These photos do not establish visa status or predict the outcome of another application.</p>
+        <p>Read a client travel story from our team and see photos shared with permission. Every work and visa application is assessed separately.</p>
       </div>
       <div class="client-success-mark" aria-hidden="true">
         <img class="client-success-brand" src="/brand-logo.png" width="120" height="130" alt="" decoding="async">
       </div>
     </header>
     <div class="wrap client-success-content">
+      <section id="belarus-client-journey" class="client-success-body client-journey" aria-labelledby="belarus-journey-title">
+        <p class="client-journey-label">Client travel story</p>
+        <h2 id="belarus-journey-title">From Pakistan to Belarus</h2>
+        <p>Four clients we supported travelled from Pakistan to Belarus. This story records their travel milestone. It does not report their employers, visa categories or employment outcomes.</p>
+        <dl class="client-journey-facts">
+          <div><dt>Departure</dt><dd>Pakistan</dd></div>
+          <div><dt>Destination</dt><dd>Belarus</dd></div>
+          <div><dt>Travel milestone</dt><dd>4 clients travelled</dd></div>
+        </dl>
+        <p class="client-journey-privacy">We’ve kept names, exact travel dates and personal documents private.</p>
+      </section>
       ${photoGallery || '<p class="client-success-body">We’ll share client photos here with their permission.</p>'}
       <section class="client-success-contact">
         <div>
           <h2>Plan your next step</h2>
-          <p>Talk with our team about employer matching and the documents to prepare for your chosen destination.</p>
+          <p>If you’re comparing destinations, start by checking the employer, written job terms and who handles the application. Use our <a href="/services/#check-a-work-offer">work-offer checklist</a> before you commit.</p>
           <p class="client-success-outcomes">Visa decisions are made by the destination’s immigration authority.</p>
         </div>
         <a class="button button-gold" href="/#contact">Speak with an adviser</a>

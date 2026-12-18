@@ -4354,3 +4354,38 @@ body { --device-reading-mode: desktop; }
   }
   .analytics-choice:not(.analytics-choice-settings) button { padding-inline: 7px; }
 }
+
+/* Client Success uses warm, light story cards within the site's navy theme. */
+.page-theme .client-journey h2 { margin-bottom: .65rem; }
+.page-theme .client-journey > p,
+.page-theme .client-gallery-note { max-inline-size: 66ch; }
+.page-theme .client-journey .client-journey-label {
+  margin: 0 0 .55rem;
+  color: #65471b;
+  font-size: .8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+.client-journey-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: clamp(.75rem, 2vw, 1.25rem);
+  margin: 1.25rem 0 .9rem;
+}
+.client-journey-facts > div {
+  padding: .85rem 1rem;
+  background: #f3e8d2;
+  border: 1px solid #d6c29e;
+  border-radius: .7rem;
+}
+.client-journey-facts dt { color: #4d4e58; font-size: .85rem; font-weight: 700; }
+.client-journey-facts dd { margin: .22rem 0 0; color: #172740; font-size: 1.05rem; font-weight: 750; }
+.page-theme .client-journey .client-journey-privacy { color: #4d4e58; font-size: .94rem; }
+.client-gallery-note { margin: -0.45rem 0 1.15rem; }
+.page-theme .client-success-contact h2 { color: #172740; text-shadow: none; }
+.page-theme .client-success-contact a:not(.button) { color: #145363; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 560px) {
+  .client-journey-facts { grid-template-columns: minmax(0,1fr); gap: .55rem; }
+  .client-journey-facts > div { padding-block: .65rem; }
+}
