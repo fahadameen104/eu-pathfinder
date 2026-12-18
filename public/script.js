@@ -209,6 +209,7 @@ const publicationPages = [
   { slug: "disclaimer", title: "Disclaimer | Website and eligibility information", description: "Understand the limits of general planning information, offer checks and service enquiries." },
   { slug: "armenia", title: "Working in Armenia: preparation guide", description: "Prepare questions about the role, employer and employment-based residence steps for Armenia." },
   { slug: "hong-kong", title: "Working in Hong Kong: preparation guide", description: "Prepare to discuss the proposed employer, employment route and entry requirements for Hong Kong." },
+  { slug: "saudi-arabia", title: "Working in Saudi Arabia: employer and work visa guide", description: "Check the Saudi employer, written contract, work visa steps and what to verify before starting a job." },
   { slug: "canada", title: "Work in Canada: Work Permit Guidance", description: "Explore Canada work permit basics, prepare for a conversation with EU PathFinder Agency and find official resources for studying, visiting and immigration." },
   { slug: "client-success", title: "A New Chapter in Europe", description: "Browse EuPathFinder.Agency’s client photo gallery and learn how our team can help you prepare for working abroad." },
   { slug:"services","title":"Guidance, Employer Matching and Relocation Services","description":"Explore EU PathFinder Agency guidance, employer-matching and relocation support. Understand the support available, what to prepare and what happens next."},
@@ -483,7 +484,8 @@ function pageVisualTheme() {
     "legal-notice": editorialContent.photos.meeting.src,
     "disclaimer": editorialContent.photos.team.src,
     "armenia": editorialContent.photos.logistics.src,
-    "hong-kong": editorialContent.photos.arrival.src
+    "hong-kong": editorialContent.photos.arrival.src,
+    "saudi-arabia": editorialContent.photos.arrival.src
   };
   const primary = editorialPhotos[route] ?? (
     route === "client-success" ? "/logo.png" :
