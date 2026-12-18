@@ -56,7 +56,7 @@ const workerMarkets = [
   { slug: "europe-jobs-from-pakistan", country: "Pakistan", audience: "Pakistani workers", titleAudience: "Pakistani Workers", seoHeading: "Jobs in Europe for Pakistani workers", seoTitle: "Jobs in Europe from Pakistan: Guidance | EU PathFinder Agency", seoDescription: "Explore Europe work guidance from Karachi, Lahore and Islamabad. Verify OEP licences and compare written job terms.", planningNote: "If you are applying from Pakistan, tell us about your work history and the kind of role you are seeking. Application procedures depend on the destination, employer and your circumstances.", serviceAreas: ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Sialkot", "Peshawar", "Multan"], seoRoles: ["Construction and skilled trades", "Transport and logistics", "Agriculture and food production", "Manufacturing", "Hospitality and support services"], seoFaq: "What jobs in Europe can Pakistani workers explore?" },
   { slug: "europe-jobs-from-india", country: "India", audience: "Indian workers", titleAudience: "Indian Workers", seoHeading: "Jobs in Europe for Indian workers", seoTitle: "Jobs in Europe from India | EU PathFinder Agency", seoDescription: "Looking for jobs in Europe from India? Explore destinations and discuss work guidance from Delhi, Mumbai, Bengaluru, Hyderabad and more.", planningNote: "If you are applying from India, tell us about your work history and the kind of role you are seeking. Application procedures depend on the destination, employer and your circumstances.", serviceAreas: ["Delhi NCR", "Mumbai", "Pune", "Bengaluru", "Hyderabad", "Chennai", "Kochi", "Ahmedabad", "Kolkata"], seoRoles: ["Manufacturing and production", "Construction and skilled trades", "Transport and logistics", "Agriculture and food production", "Hospitality and support services"], seoFaq: "What jobs in Europe can Indian workers explore?" },
   { slug: "europe-jobs-from-bangladesh", country: "Bangladesh", audience: "Bangladeshi workers", titleAudience: "Bangladeshi Workers", seoHeading: "Jobs in Europe for Bangladeshi workers", seoTitle: "Europe Jobs from Bangladesh: BMET Checks | EU PathFinder Agency", seoDescription: "Explore Europe work guidance from Dhaka, Chattogram and Sylhet. Check agencies through OEP RAIMS and review BMET clearance.", planningNote: "If you are applying from Bangladesh, tell us about your work history and the kind of role you are seeking. Application procedures depend on the destination, employer and your circumstances.", serviceAreas: ["Dhaka", "Chattogram", "Sylhet", "Cumilla", "Rajshahi", "Khulna", "Mymensingh", "Barishal"], seoRoles: ["Construction and skilled trades", "Manufacturing and production", "Agriculture and food production", "Transport and logistics", "Hospitality and support services"], seoFaq: "What jobs in Europe can Bangladeshi workers explore?" },
-  { slug: "europe-jobs-from-malaysia", country: "Malaysia", audience: "workers applying from Malaysia", titleAudience: "Workers Applying from Malaysia", seoTitle: "Jobs in Europe from Malaysia | EU PathFinder Agency", seoDescription: "Explore European work destinations from Malaysia. Share your skills and experience with EU PathFinder Agency and ask about support options and current fees.", planningNote: "If you are applying from Malaysia, tell us about your work history and the kind of role you are seeking. Your nationality and residence status may affect application procedures." },
+  { slug: "europe-jobs-from-malaysia", country: "Malaysia", audience: "workers applying from Malaysia", titleAudience: "Workers Applying from Malaysia", seoTitle: "Jobs in Europe from Malaysia | EU PathFinder Agency", seoDescription: "Explore European work destinations from Malaysia. Share your skills and experience with EU PathFinder Agency and ask about support options.", planningNote: "If you are applying from Malaysia, tell us about your work history and the kind of role you are seeking. Your nationality and residence status may affect application procedures." },
   { slug: "europe-jobs-from-nepal", country: "Nepal", audience: "Nepali workers", titleAudience: "Nepali Workers", seoHeading: "Jobs in Europe for Nepali workers", seoTitle: "Jobs in Europe from Nepal | EU PathFinder Agency", seoDescription: "Looking for jobs in Europe from Nepal? Explore destinations and discuss work guidance from Kathmandu, Pokhara, Butwal and more.", planningNote: "If you are applying from Nepal, tell us about your work history and the kind of role you are seeking. Application procedures depend on the destination, employer and your circumstances.", serviceAreas: ["Kathmandu Valley", "Pokhara", "Butwal", "Biratnagar", "Birgunj", "Dharan", "Chitwan"], seoRoles: ["Hospitality and tourism", "Construction and skilled trades", "Agriculture and food production", "Manufacturing", "Transport and support services"], seoFaq: "What jobs in Europe can Nepali workers explore?" },
   { slug: "europe-jobs-from-saudi-arabia", country: "Saudi Arabia", audience: "South Asian and African workers living in Saudi Arabia", titleAudience: "Workers in Saudi Arabia", diaspora: true, seoTitle: "Europe Jobs from Saudi Arabia | EU PathFinder Agency", seoDescription: "Work in Europe guidance for South Asian and African workers in Saudi Arabia, including Riyadh, Jeddah, Dammam and Al Khobar. Online enquiries welcome.", planningNote: "For Pakistani, Indian, Bangladeshi, Nepali and African workers living in Saudi Arabia, nationality and residence status may affect where an application can be made. We can discuss your work experience and destinations you are considering.", serviceAreas: ["Riyadh", "Jeddah", "Dammam", "Al Khobar", "Mecca", "Medina", "Jubail"] },
   { slug: "europe-jobs-from-uae", country: "the UAE", audience: "South Asian and African workers living in the UAE", titleAudience: "Workers in the UAE", diaspora: true, seoTitle: "Europe Jobs from the UAE | EU PathFinder Agency", seoDescription: "Work in Europe guidance for South Asian and African workers in the UAE, including Dubai, Abu Dhabi, Sharjah and Ajman. Online enquiries welcome.", planningNote: "For Pakistani, Indian, Bangladeshi, Nepali and African workers living in the UAE, nationality and residence status may affect where an application can be made. We can discuss your work experience and destinations you are considering.", serviceAreas: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Al Ain", "Fujairah"] },
@@ -176,7 +176,7 @@ const guides = [
     { heading: "African nationals living in the Gulf", paragraphs: ["Make your current country of residence clear when enquiring. Do not assume that another person's route or application location applies to your circumstances."], links: [{label: "Planning from Gulf countries", url: "/guides/europe-work-guidance-from-gulf/"}] },
     { heading: "Make a destination comparison you can verify", bullets: ["Compare one or two destinations for your actual occupation, rather than assuming every European country has the same route.", "Record the named employer, workplace, qualifications requested, language expectations and official application source for each option.", "Keep adviser charges, official charges, travel and living costs separate. Ask who receives each payment and what the written refund terms cover.", "Check departure or recruitment requirements with your own country's competent authority. This guide does not replace a national clearance checklist."] },
     { heading: "Prepare evidence without oversharing", paragraphs: ["Create a CV with dates, duties, training and languages. Note which references or certificates you can obtain, but ask the employer or authority what is required before paying for new documents.", "For the first discussion, share a summary of your experience and current residence. Passport scans, bank details and payment credentials are not needed in an initial enquiry. Ask how any later document request will be handled before sending files."] },
-    { heading: "Prepare your first enquiry", bullets: ["Share your nationality, current residence, occupation, experience and preferred destination.", "Ask for current rates, a written service scope and itemized costs.", "Do not include passport scans, payment credentials or sensitive documents in an initial message."], links: [{label: "Contact EU PathFinder Agency", url: "/#contact"}] }
+    { heading: "Prepare your first enquiry", bullets: ["Share your nationality, current residence, occupation, experience and preferred destination.", "Ask for a written description of what the service includes.", "Do not include passport scans, payment credentials or sensitive documents in an initial message."], links: [{label: "Contact EU PathFinder Agency", url: "/#contact"}] }
   ],
   resources: [{label: "EU Immigration Portal", url: "https://immigration-portal.ec.europa.eu/index_en"}]
 }, {
@@ -191,7 +191,7 @@ const guides = [
     { heading: "Nationality and current residence are separate", paragraphs: ["Workers from Pakistan, India, Nepal, Bangladesh and African countries can have different circumstances even when they work for the same Gulf employer. Share both nationality and residence when enquiring.", "Verify the application location and required residence evidence with the destination authority. A current Gulf residence permit should not be treated as permission to work in Europe."] },
     { heading: "Choose the country where you live", paragraphs: ["Use your current residence guide to prepare the enquiry, then compare European destinations. These guides do not confirm current vacancies or appointments."], links: [{label: "Saudi Arabia", url: "/europe-jobs-from-saudi-arabia/"}, {label: "United Arab Emirates (UAE)", url: "/europe-jobs-from-uae/"}, {label: "Qatar", url: "/europe-jobs-from-qatar/"}, {label: "Oman", url: "/europe-jobs-from-oman/"}, {label: "Kuwait", url: "/europe-jobs-from-kuwait/"}, {label: "Bahrain", url: "/europe-jobs-from-bahrain/"}] },
     { heading: "Prepare before making commitments", bullets: ["Record your job duties, dates, training and language skills accurately.", "Ask the destination employer what references and qualifications it requires.", "Check current employment and residence obligations with the relevant official services before arranging a move.", "Avoid resigning, booking travel or paying based only on an unverified message."] },
-    { heading: "Separate employer terms from adviser fees", paragraphs: ["Ask for the employer, role, location, pay, hours, deductions and accommodation terms in writing. Separately request the service scope, current rates, third-party costs and cancellation terms.", "EU PathFinder Agency pricing is available by contacting the team. A consultation or quote is not a promise of a job, permit or visa."], links: [{label: "Ask about pricing", url: "/#pricing"}, {label: "Contact the team", url: "/#contact"}] },
+    { heading: "Separate employer terms from adviser fees", paragraphs: ["Ask for the employer, role, location, pay, hours, deductions and accommodation terms in writing. Separately request the service scope, third-party responsibilities and cancellation terms.", "A consultation with EU PathFinder Agency is not a promise of a job, permit or visa."], links: [{label: "Ask about our services", url: "/#contact"}, {label: "Contact the team", url: "/#contact"}] },
     { heading: "Build a move checklist around your current residence", bullets: ["Check passport and residence-document expiry dates, and ask the destination authority whether it accepts applications from your current residence.", "Check notice, final settlement and residence or exit procedures with the appropriate official services for the Gulf country where you live. Do not assume the six countries have identical rules.", "Ask what happens if a residence document expires while a European application is pending.", "Request written employer terms and official approval requirements before resigning or buying non-refundable travel."] },
     { heading: "Compare take-home arrangements, not just a salary headline", paragraphs: ["Ask whether a quoted salary is gross or net, which deductions apply, and who pays for housing, transport, insurance and travel. Record working hours and overtime arrangements separately.", "Keep your relocation budget separate from adviser fees. Ask about payment timing and written cancellation or refund terms. Do not treat an estimated processing time as a guaranteed start date."] },
     { heading: "Planning from your country of origin", paragraphs: ["If you are comparing enquiries from home and from your current Gulf residence, use the relevant guide and make your residence clear."], links: [{label: "Pakistan", url: "/europe-jobs-from-pakistan/"}, {label: "India", url: "/europe-jobs-from-india/"}, {label: "Nepal", url: "/europe-jobs-from-nepal/"}, {label: "Bangladesh", url: "/europe-jobs-from-bangladesh/"}, {label: "African applicants", url: "/guides/europe-work-guidance-from-africa/"}] }
@@ -289,10 +289,9 @@ const faqs = [
   ["What does the process involve?", "The site outlines a typical seven-stage process, from an initial consultation and document preparation through permit and visa applications, travel preparation and arrival support. The exact steps vary by destination and case; the relevant authorities make all permit and visa decisions."],
   ["What documents might I need?", "A valid passport, an updated CV, education or professional certificates, and evidence of work experience are common starting points. The destination authority and employer set the actual requirements, so confirm the current checklist for your case before arranging documents."],
   ["Can you guarantee a job, visa or work permit?", "No. Job offers, work permits and visas cannot be guaranteed by EU PathFinder Agency. Employers make hiring decisions, and government authorities decide permit and visa applications. Check official requirements and independently verify any employer and written job offer."],
-  ["How much do your services cost?", "Fees depend on the destination, role and level of support. Contact us for current rates and a clear breakdown of service fees and any separate costs before you agree to proceed."],
   ["Can I apply from a Gulf country?", "Some destination authorities accept applications from people who legally reside in a Gulf country, but rules vary. Your nationality and residence status may affect where you can apply. Check the destination's official embassy or visa authority before making plans."],
   ["How can I check that a job offer is genuine?", "Ask for the employer's full legal name, the specific role and written terms. Verify the employer and vacancy independently, and confirm immigration requirements through official government sources. Do not rely on promises of guaranteed approval."],
-  ["How do I ask about current fees or my situation?", "Email EU PathFinder Agency using the contact link on this site. Share only the information needed for an initial enquiry; do not send passport scans or other sensitive documents until you have confirmed how they will be handled."],
+  ["How do I ask about my situation?", "Email EU PathFinder Agency using the contact link on this site. Share only the information needed for an initial enquiry; do not send passport scans or other sensitive documents until you have confirmed how they will be handled."],
   ["How should I handle payment requests?", "Ask for written service terms, an itemized fee breakdown and an invoice before paying. Confirm the beneficiary and payment instructions through a contact method you independently verified. Do not pay anyone who promises a guaranteed job, permit or visa."],
   ["Should I send my passport or bank details by email?", "Do not send passport scans, bank logins, card details, passwords or one-time codes in an initial enquiry. First confirm who will receive any documents, why they are needed and how they will be handled."]
 ];
@@ -633,7 +632,7 @@ function renderGuidePage(guide) {
               ${section.bullets ? `<ul class="check-list">${section.bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : ""}
               ${section.links ? `<ul class="check-list">${section.links.map(link => `<li><a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a></li>`).join("")}</ul>` : ""}
             </section>`).join("")}
-          <section id="guide-preparation" class="guide-section reading-card" aria-labelledby="guide-preparation-title"><h2 id="guide-preparation-title">Your preparation checklist</h2><p>Use this before your first conversation. It is a planning aid, not a visa application checklist.</p><ul class="check-list"><li>Note your nationality, current residence and one or two destinations.</li><li>Summarise your occupation, experience, training and languages.</li><li>Write down questions about the employer, role, pay and total costs.</li><li>Identify the official authority for your destination and any departure requirements.</li><li>Request the service scope and current fees in writing. Keep sensitive documents out of your initial message.</li></ul><a class="text-link" href="/services/">See how our support is scoped</a></section>
+          <section id="guide-preparation" class="guide-section reading-card" aria-labelledby="guide-preparation-title"><h2 id="guide-preparation-title">Your preparation checklist</h2><p>Use this before your first conversation. It is a planning aid, not a visa application checklist.</p><ul class="check-list"><li>Note your nationality, current residence and one or two destinations.</li><li>Summarise your occupation, experience, training and languages.</li><li>Write down questions about the employer, role, pay and total costs.</li><li>Identify the official authority for your destination and any departure requirements.</li><li>Request the service scope in writing. Keep sensitive documents out of your initial message.</li></ul><a class="text-link" href="/services/">See how our support is scoped</a></section>
           <section class="guide-resources photo-backed-section" ${sectionPhotoStyle(workplacePhotos.consultation)} aria-labelledby="guide-resources-title">
             <h2 id="guide-resources-title">Official starting points</h2>
             <p>Rules change and depend on the destination. Check current details directly with official sources.</p>
@@ -731,7 +730,7 @@ function renderClientStart() {
     {name: "Workers", title: "Plan your next step in Europe", intro: "Discuss your experience, destination and questions about employer matching, documents or relocation.", items: ["Nationality and current country", "Occupation, experience and training", "Preferred destination and main question"], action: "Discuss my work plans", message: "Hello EU PathFinder Agency, I am a worker seeking guidance.\nNationality: \nCurrent country: \nOccupation and experience: \nPreferred destination: \nMy question: "},
     {name: "Employers", title: "Discuss your workforce needs", intro: "Tell us about your business and roles to discuss candidate requirements and employer-matching support.", items: ["Company website and work location", "Roles, skills and number of workers", "Proposed pay, hours and start date"], action: "Discuss workforce needs", message: "Hello EU PathFinder Agency, I represent an employer and would like to discuss employer-matching support.\nCompany name and website: \nWork location: \nRoles and number of workers: \nProposed pay, hours and start date: \nMy question: "}
   ];
-  return `<section class="section client-start wrap" id="start-here" aria-labelledby="client-start-title"><h2 id="client-start-title">Workers and employers: start here</h2><p class="section-lead">Tell us what you need so we can discuss the relevant support, scope and current pricing.</p><div class="client-start-grid">${audiences.map(a=>`<article class="reading-card" id="${a.name === 'Employers' ? 'employer-enquiries' : 'worker-enquiries'}"><p class="eyebrow">For ${a.name.toLowerCase()}</p><h3>${a.title}</h3><p>${a.intro}</p><ul class="check-list">${a.items.map(i=>`<li>${i}</li>`).join("")}</ul><a class="button button-gold" href="${whatsappLink(whatsappNumber,a.message)}" target="_blank" rel="noopener noreferrer">${a.action}</a><a class="text-link" href="${emailLink(a.name + ' enquiry',a.message)}">Prefer email? Send an enquiry</a></article>`).join("")}</div><p class="client-start-note">Opening WhatsApp or email prepares a message for you to review and send. Share a short summary only; keep passport scans and sensitive documents out of your first enquiry. Recruitment or placement requires a separate written agreement. Jobs and visas are not guaranteed.</p><a class="text-link" href="/services/">What support is included?</a></section>`;
+  return `<section class="section client-start wrap" id="start-here" aria-labelledby="client-start-title"><h2 id="client-start-title">Workers and employers: start here</h2><p class="section-lead">Tell us what you need so we can discuss the support available and what it covers.</p><div class="client-start-grid">${audiences.map(a=>`<article class="reading-card" id="${a.name === 'Employers' ? 'employer-enquiries' : 'worker-enquiries'}"><p class="eyebrow">For ${a.name.toLowerCase()}</p><h3>${a.title}</h3><p>${a.intro}</p><ul class="check-list">${a.items.map(i=>`<li>${i}</li>`).join("")}</ul><a class="button button-gold" href="${whatsappLink(whatsappNumber,a.message)}" target="_blank" rel="noopener noreferrer">${a.action}</a><a class="text-link" href="${emailLink(a.name + ' enquiry',a.message)}">Prefer email? Send an enquiry</a></article>`).join("")}</div><p class="client-start-note">Opening WhatsApp or email prepares a message for you to review and send. Share a short summary only; keep passport scans and sensitive documents out of your first enquiry. Recruitment or placement requires a separate written agreement. Jobs and visas are not guaranteed.</p><a class="text-link" href="/services/">What support is included?</a></section>`;
 }
 
 function renderHome() {
@@ -845,7 +844,7 @@ function renderHome() {
     <section class="section services-section photo-backed-section" ${sectionPhotoStyle(workplacePhotos.construction)} id="services" aria-labelledby="services-title">
       <div class="wrap">
         <div class="section-heading">
-          <div><h2 id="services-title">Support beyond the core process</h2><p class="section-lead">Discuss employer matching, document preparation or relocation guidance. We’ll explain what support is available for your case.</p><a class="text-link" href="/services/">Explore services and what to prepare <span aria-hidden="true">↗</span></a></div>
+          <div><h2 id="services-title">Support beyond the core process</h2><p class="section-lead">Discuss employer matching, document preparation or relocation guidance. We’ll explain what support is available for your case.</p><a class="text-link" href="/services/">Explore services and what to prepare <span aria-hidden="true">↗</span></a> · <a class="text-link" href="/services/#check-a-work-offer">How to check a work offer</a></div>
         </div>
         <div class="services-grid">
           ${services.map(([title, detail]) => `<article class="service-item"><span class="service-symbol" aria-hidden="true">+</span><div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(detail)}</p></div></article>`).join("")}
@@ -942,8 +941,72 @@ function renderWorkOfferGuide(country) {
   </div></section>`;
 }
 
+// Editorial checks use official sources and are not vacancy or eligibility claims.
+const destinationOfferChecks = {
+  germany: {
+    title: "A job offer and a visa route are two different checks",
+    task: "Ask the employer for the full job description, including the tasks you will do and any training they expect. A title such as ‘warehouse worker’ is not enough to tell whether a role fits a skilled work route.",
+    example: "If your CV shows forklift experience but the draft contract only lists packing duties, compare the actual duties with the requirements of the route you are considering. If the route or role depends on your qualification, check whether you need recognition and what evidence the authority accepts.",
+    proof: "Before committing, write down the proposed route, who identified it and the official page that describes it. Verify the duties with the employer rather than relying on a recruiter's summary.",
+    link: "https://www.make-it-in-germany.com/en/visa-recognition",
+    label: "Check official German visa and recognition guidance"
+  },
+  poland: {
+    title: "Check who employs you and who runs the worksite",
+    task: "For warehouse, production or agency work, compare the employer named in the contract with the company or site described in the offer. If they differ, ask which organisation employs you, who directs your shifts and who handles the paperwork.",
+    example: "If an advert names a warehouse brand but the contract names a staffing company, don't assume either document is wrong. Ask for the relationship in writing, then check that the job, location and hiring arrangement match the relevant authorisation.",
+    proof: "Record the legal employer, worksite, duties and proposed permit route separately. Ask the employer to explain any mismatch before sharing documents.",
+    link: "https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/",
+    label: "Check Poland’s official work-permit guidance"
+  },
+  czechia: {
+    title: "Match the written offer to the Employee Card vacancy",
+    task: "If the proposed route requires a central vacancy number, ask the employer for the number and compare the registered position with your offer. Check the job title, employer and workplace, not just the number itself.",
+    example: "If an offer says ‘warehouse operator in Brno’ but the number points to a production role elsewhere, ask which offer and posting are current. Don’t book travel or send sensitive documents on the assumption that the record can be corrected later.",
+    proof: "Save the vacancy number and the employer’s written explanation, if needed. Use the official Employee Card guidance to check whether your case requires a vacancy number.",
+    link: "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/employee-card/",
+    label: "Check Czechia’s official Employee Card guidance"
+  },
+  serbia: {
+    title: "Distinguish employer paperwork from a permit decision",
+    task: "Ask what document you have: a job offer, an employer supporting document, proof of filing or an official decision. The employer should be able to name the proposed route and tell you where any granted permission can be verified.",
+    example: "If you have only a signed contract and a message saying your permit is ‘done’, ask for the exact document type and current stage. A contract can set the job terms without proving that an authority has decided your case.",
+    proof: "Confirm who files the application and who will notify you of its outcome. Check the current work and residence guidance for your circumstances before arranging travel or starting work.",
+    link: "https://welcometoserbia.gov.rs/temporary-residence",
+    label: "Check Serbia’s official residence and work guidance"
+  },
+  croatia: {
+    title: "Confirm the contract dates and where you will stay",
+    task: "For a seasonal hotel or restaurant role, ask the employer whether the start and end dates are fixed. Get the location, duties and accommodation details in writing, including who arranges housing and when it ends.",
+    example: "If a hotel says housing is included but cannot tell you whether it is available before your first shift or if the job ends early, ask for both answers before arranging travel. Check the permission for the specific work arrangement separately.",
+    proof: "Compare your written contract, any housing terms and the route the employer proposes. Keep contact details for both the employer and housing provider if different.",
+    link: "https://gov.hr/en/rad-stranaca/1214",
+    label: "Check Croatia’s official guidance on work by foreign nationals"
+  },
+  uk: {
+    title: "Check the sponsor and the job separately",
+    task: "If an employer proposes the Skilled Worker route, ask for its legal name and the occupation code it intends to use. Check the duties against the proposed occupation and confirm that the named employer is an approved sponsor.",
+    example: "If the advert uses a broad title such as ‘care assistant’ but the contract describes different work, ask for a corrected job description and the employer’s proposed route. A sponsor listing on its own does not make every role eligible.",
+    proof: "Keep the employer’s identity and occupation code with your written offer. Use the current government criteria to check the role before making commitments.",
+    link: "https://www.gov.uk/skilled-worker-visa/your-job",
+    label: "Check the UK’s official Skilled Worker job requirements"
+  }
+};
+function renderDestinationOfferCheck(country) {
+  const check = destinationOfferChecks[country.slug];
+  if (!check) return "";
+  return `<section class="reading-card" id="country-offer-check" aria-labelledby="country-offer-title">
+    <h2 id="country-offer-title">${escapeHtml(check.title)}</h2>
+    <p>${escapeHtml(check.task)}</p>
+    <h3>Example: what to do if the details don’t match</h3>
+    <p>${escapeHtml(check.example)}</p>
+    <p><strong>Before you proceed:</strong> ${escapeHtml(check.proof)}</p>
+    <p><a href="${escapeHtml(check.link)}">${escapeHtml(check.label)}</a></p>
+  </section>`;
+}
+
 function renderCountryPage(country) {
-  const contactMessage = `Hello EU PathFinder Agency, I would like information about working in ${country.name}, including current fees.`;
+  const contactMessage = `Hello EU PathFinder Agency, I would like information about working in ${country.name}.`;
   const contactUrl = emailLink(`Work in ${country.name}`, contactMessage);
   const countryPhoto = countryPhotos[country.slug]
     ? `url('${escapeHtml(countryPhotos[country.slug])}')`
@@ -980,6 +1043,8 @@ function renderCountryPage(country) {
           <h2>Work routes</h2>
           <p>Routes depend on ${escapeHtml(country.name)}'s current rules, which we confirm with you at consultation. Commonly, these include:</p>
           <ul class="check-list">${workRoutes.map((route) => `<li>${escapeHtml(route)}</li>`).join("")}</ul>
+
+          ${renderDestinationOfferCheck(country)}
 
           <h2>Sectors to explore</h2>
           <ul class="sector-tags">${country.sectors.map((sector) => `<li>${escapeHtml(sector)}</li>`).join("")}</ul>
@@ -1021,16 +1086,16 @@ function renderCountryPage(country) {
 
 function renderServicesPage() {
   const support = [
-    { title: "Consultation and planning", output: "Discuss your work history, goals and destinations, and identify questions to resolve before you proceed.", input: "A summary of your occupation, experience, nationality, current residence and preferred destinations.", next: "Ask which support fits your situation and request its scope and current fees in writing." },
+    { title: "Consultation and planning", output: "Discuss your work history, goals and destinations, and identify questions to resolve before you proceed.", input: "A summary of your occupation, experience, nationality, current residence and preferred destinations.", next: "Ask which support fits your situation and request its scope in writing." },
     { title: "Document preparation guidance", output: "Discuss the documents relevant to your proposed route and the preparation support available. Confirm any review or translation arrangements in your agreement.", input: "An accurate CV and a list of records you already hold. Send copies only when requested through an agreed method.", next: "Check the receiving employer or authority's current checklist before arranging certificates, translations or medical checks." },
     { title: "Work-permit and visa process guidance", output: "Discuss the steps, responsibilities and preparation involved in the destination's application process. The agreed scope determines what assistance is included.", input: "The destination, any named employer or offer, and accurate information about your circumstances.", next: "Confirm who submits each application, which charges are separate and which official authority makes the decision." },
     { title: "Travel and relocation planning", output: "Discuss practical preparation for travel, accommodation and arrival. Confirm which arrangements, if any, the team will assist with before paying.", input: "Your destination, expected dates, household needs and any approvals already received.", next: "Check the required approvals before booking non-refundable travel, and confirm third-party costs and responsibilities." }
   ];
-  return `<article class="services-page"><header class="guide-hero"><div class="wrap services-intro"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav><p class="eyebrow">Support with a clear next step</p><h1>Plan your move with clarity.</h1><p class="guide-intro">Understand the support you are discussing, what you need to prepare and what happens next. Your written agreement defines the services included in your case.</p><a class="button button-gold" href="#services-contact">Contact us for current pricing <span aria-hidden="true">↗</span></a></div></header>
+  return `<article class="services-page"><header class="guide-hero"><div class="wrap services-intro"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav><p class="eyebrow">Support with a clear next step</p><h1>Plan your move with clarity.</h1><p class="guide-intro">Understand the support you are discussing, what you need to prepare and what happens next. Your written agreement defines the services included in your case.</p><a class="button button-gold" href="#services-contact">Discuss your service needs <span aria-hidden="true">↗</span></a></div></header>
   <div class="wrap services-body"><section aria-labelledby="support-options-title"><div class="section-heading"><h2 id="support-options-title">Choose the support you need</h2><p>Start with your situation. Confirm the scope before committing.</p></div><div class="service-detail-grid">${support.map((item,index)=>`<section class="service-detail reading-card"><span class="service-number" aria-hidden="true">0${index+1}</span><h3>${escapeHtml(item.title)}</h3><dl><dt>Support to discuss</dt><dd>${escapeHtml(item.output)}</dd><dt>What you provide</dt><dd>${escapeHtml(item.input)}</dd><dt>Your next step</dt><dd>${escapeHtml(item.next)}</dd></dl></section>`).join("")}</div></section>
-  <section class="reading-card service-agreement" aria-labelledby="service-agreement-title"><h2 id="service-agreement-title">Know what you are agreeing to</h2><ul class="check-list"><li>Request the deliverables, responsibilities and communication arrangements in writing.</li><li>Separate service fees from government charges, translations, travel and other third-party costs.</li><li>Ask about payment stages, cancellation and refund terms before paying.</li><li>Employers decide hiring; authorities decide permits, visas and appointments. No outcome is guaranteed.</li></ul><p><strong>Contact us for current pricing.</strong> Rates depend on the destination and agreed support. A discussion or quote is not a job offer.</p></section>
-  <section class="reading-card" aria-labelledby="service-start-title"><h2 id="service-start-title">Start with a short introduction</h2><p>Tell us where you live, your nationality, your occupation and the destinations you are exploring. We can discuss support options and fees before you decide whether to proceed.</p><p>Do not send passport scans, payment details or sensitive records in your first message.</p><nav class="regional-links" aria-label="Prepare for your enquiry"><a href="/guides/europe-work-guidance-from-africa/">Africa planning guide</a><a href="/guides/europe-work-guidance-from-gulf/">Gulf planning guide</a></nav></section></div>
-  ${renderContactSection({id:"services-contact",title:"Contact us for current pricing"})}</article>`;
+  <section class="reading-card service-agreement" aria-labelledby="service-agreement-title"><h2 id="service-agreement-title">Know what you are agreeing to</h2><ul class="check-list"><li>Request the deliverables, responsibilities and communication arrangements in writing.</li><li>Separate service fees from government charges, translations, travel and other third-party costs.</li><li>Ask about payment stages, cancellation and refund terms before paying.</li><li>Employers decide hiring; authorities decide permits, visas and appointments. No outcome is guaranteed.</li></ul><p>A consultation is not a job offer.</p></section>
+  <section class="reading-card" aria-labelledby="service-start-title"><h2 id="service-start-title">Start with a short introduction</h2><p>Tell us where you live, your nationality, your occupation and the destinations you are exploring. We can discuss support options before you decide whether to proceed.</p><p>Do not send passport scans, payment details or sensitive records in your first message.</p><nav class="regional-links" aria-label="Prepare for your enquiry"><a href="/guides/europe-work-guidance-from-africa/">Africa planning guide</a><a href="/guides/europe-work-guidance-from-gulf/">Gulf planning guide</a></nav></section></div>
+  ${renderContactSection({id:"services-contact",title:"Discuss your service needs"})}</article>`;
 }
 
 function renderOriginChecks(market) {
@@ -1064,7 +1129,7 @@ function renderBangladeshPlanning() {
     <h3>4. Prepare a cost sheet you can compare</h3>
     <ul class="check-list"><li>List the Bangladesh intermediary, adviser and European employer separately, with the responsibility of each.</li><li>Record each proposed charge, recipient, due date and written refund condition. Keep official charges separate from commercial service fees.</li><li>Ask the destination authority whether translation, certification or other evidence is needed before buying those services.</li><li>Record who confirms the start date and what happens if a decision is delayed. Avoid non-refundable travel based only on a message.</li></ul>
     <p>For EU destinations, start with the <a href="https://immigration-portal.ec.europa.eu/index_en" target="_blank" rel="noopener noreferrer">EU Immigration Portal</a> and follow the destination's official instructions. For the UK or other non-EU destinations, use that country's own immigration authority. This worksheet is not a vacancy notice, a complete application checklist or a statement that any route is open to you.</p>
-    <p>For an initial EU PathFinder Agency enquiry, send a short summary of your occupation, experience, nationality, current residence and preferred destination. <strong>Contact us for current pricing.</strong> Keep passport scans, bank details and verification codes out of the first message.</p>
+    <p>For an initial EU PathFinder Agency enquiry, send a short summary of your occupation, experience, nationality, current residence and preferred destination. Keep passport scans, bank details and verification codes out of the first message.</p>
     <nav class="regional-links" aria-label="Related preparation from Bangladesh"><a href="/services/">Understand the service scope</a><a href="/guides/europe-work-guidance-from-gulf/">If you currently live in a Gulf country</a><a href="#market-contact">Ask about your next preparation step</a></nav>
   </section>`;
 }
@@ -1076,7 +1141,7 @@ function renderPakistanPlanning() {
     <h3>Check the intermediary and opportunity</h3><p>If an Overseas Employment Promoter is involved, ask for its licence name and number and verify the record through the <a href="https://beoe.gov.pk/list-of-oeps" target="_blank" rel="noopener noreferrer">Bureau of Emigration and Overseas Employment OEP directory</a>. You can also research the <a href="https://beoe.gov.pk/foreign-jobs" target="_blank" rel="noopener noreferrer">Bureau’s foreign jobs listings</a>. A listing or licence check is separate from confirming the employer, contract and destination requirements.</p>
     <h3>Prepare a useful enquiry</h3><ul class="check-list"><li>Summarise your occupation, years of experience, training and preferred destinations.</li><li>Record the proposed employer, work location, duties, pay, hours and accommodation terms.</li><li>Separate government charges, employer responsibilities and any adviser service fee. Request written terms and refund conditions before paying.</li><li>Ask the relevant Protector of Emigrants office which departure and registration steps apply to your route. Confirm destination visa and permit requirements with its official authorities.</li></ul>
     <p>The <a href="https://ophrd.gov.pk/Detail/MjZjNzE5OGItYjQyZC00MzFmLWE4YzEtZWYxNDgzNjQ1MmU2" target="_blank" rel="noopener noreferrer">Ministry’s overseas-employment guidance</a> explains official licence checks and foreign-job resources. Requirements depend on your circumstances; verify them before arranging travel.</p>
-    <h3>Discuss the support you need</h3><p>EU PathFinder Agency provides guidance and employer-matching support. Recruitment or placement requires a separate written agreement. Ask about <a href="/services/">service deliverables and what you should prepare</a>, then <a href="#market-contact">contact customer support for current pricing</a>. Do not send passport scans or sensitive records in your first message. No job, permit or visa is guaranteed.</p>
+    <h3>Discuss the support you need</h3><p>EU PathFinder Agency provides guidance and employer-matching support. Recruitment or placement requires a separate written agreement. Ask about <a href="/services/">service deliverables and what you should prepare</a>, then <a href="#market-contact">contact our service team</a>. Do not send passport scans or sensitive records in your first message. No job, permit or visa is guaranteed.</p>
   </section>`;
 }
 
@@ -1098,12 +1163,12 @@ function renderPriorityPlanning(market) {
       <li>Include your current residence, occupation, years of experience and preferred destination. Distinguish qualifications from practical experience.</li>
       <li>Prepare a clear CV and a list of available references. Ask what evidence is needed before ordering translations, medical checks or certificates.</li>
     </ul>
-    <h2>Compare the complete cost before deciding</h2>
-    <p>Ask for separate amounts for adviser services, official application charges, translations, certification, travel and any accommodation deposit. Confirm who receives each payment, when it is due, what is refundable and what happens if the employer withdraws or an application is refused. EU PathFinder Agency rates are available on request; there is no fixed price quoted on this page.</p>
+    <h2>Review the written terms before deciding</h2>
+    <p>Ask for separate amounts for adviser services, official application charges, translations, certification, travel and any accommodation deposit. Confirm who receives each payment, when it is due, what is refundable and what happens if the employer withdraws or an application is refused.</p>
     <h2>Questions to ask about an offer</h2>
     <ul class="check-list"><li>Who is the legal employer, and can I contact it independently?</li><li>What are the work location, duties, gross pay, hours, deductions and accommodation terms?</li><li>Which authority decides the work authorization, and which application steps must I complete myself?</li><li>Which charges are due before a decision, and what do the written cancellation terms say?</li></ul>
     <p>Keep copies of written terms and receipts. An adviser message or payment receipt is not a job offer or government approval. Do not send passport scans or financial details in your first enquiry.</p>
-    <a class="text-link" href="#market-contact">Discuss your ${escapeHtml(market.country)} work profile and request current fees</a>
+    <a class="text-link" href="#market-contact">Discuss your ${escapeHtml(market.country)} work profile</a>
   </section>`;
 }
 
@@ -1131,7 +1196,7 @@ function renderWorkerMarketPage(market) {
           <a href="/">Home</a><span aria-hidden="true">/</span><a href="/#worker-markets">For workers</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(market.country)}</span>
         </nav>
         <h1 id="worker-market-title">${escapeHtml(market.seoHeading || `European work guidance for ${market.audience}`)}</h1>
-        <p class="country-intro">${market.seoHeading ? `Looking for jobs in Europe from ${escapeHtml(market.country)}?` : `Planning to work in Europe from ${escapeHtml(market.country)}?`} Explore destinations, share your work experience and contact EU PathFinder Agency to discuss support options and current fees.</p>
+        <p class="country-intro">${market.seoHeading ? `Looking for jobs in Europe from ${escapeHtml(market.country)}?` : `Planning to work in Europe from ${escapeHtml(market.country)}?`} Explore destinations, share your work experience and contact EU PathFinder Agency to discuss support options.</p>
         <a class="button button-gold" href="/#destinations">Explore European destinations</a>
       </div>
     </section>
@@ -1146,7 +1211,7 @@ function renderWorkerMarketPage(market) {
         <div class="country-main">
           <h2>Explore Europe work options from ${escapeHtml(market.country)}</h2>
           ${market.country !== "Malaysia" ? `<nav class="regional-links" aria-label="On this preparation page"><a href="#origin-checks">Official checks in ${escapeHtml(market.country)}</a>${market.country === "Bangladesh" ? '<a href="#bangladesh-route-title">Bangladesh planning worksheet</a>' : ""}${market.country === "Pakistan" ? '<a href="#pakistan-preparation">Pakistan preparation checklist</a>' : ""}<a href="#market-contact">Discuss your preparation</a></nav>` : ""}
-          <p>${audienceIntro} We welcome enquiries from labourers and workers with experience in construction, logistics, transport, agriculture, hospitality, cleaning, manufacturing and other fields. We can discuss your profile, support options and current fees; this is not a job offer or a promise of a vacancy.</p>
+          <p>${audienceIntro} We welcome enquiries from labourers and workers with experience in construction, logistics, transport, agriculture, hospitality, cleaning, manufacturing and other fields. We can discuss your profile, support options; this is not a job offer or a promise of a vacancy.</p>
           <p>Work-permit rules are set by each destination country. The available route depends on the role, employer, your experience and the rules in force when you apply. Review our destination guides and contact EU PathFinder Agency to discuss your next steps.</p>
           ${market.seoRoles ? `
           <h2>European job areas to discuss from ${escapeHtml(market.country)}</h2>
@@ -1176,7 +1241,7 @@ function renderWorkerMarketPage(market) {
           ${renderOriginChecks(market)}
           ${renderPriorityPlanning(market)}
           <h2>How EU PathFinder Agency can help you plan</h2>
-          <p>We can discuss your work history and goals, review the documents you provide, and explain the support options and fees before you decide whether to proceed. The steps below are a general overview; the process differs by country and case.</p>
+          <p>We can discuss your work history and goals, review the documents you provide, and explain the support options before you decide whether to proceed. The steps below are a general overview; the process differs by country and case.</p>
           ${renderProcessSteps(true)}
 
           <h2>Check an opportunity before you commit</h2>
@@ -1209,7 +1274,7 @@ function renderWorkerMarketPage(market) {
         <aside class="country-sidebar">
           <div class="side-card">
             <h2>Ask about working in Europe from ${escapeHtml(market.country)}</h2>
-            <p>Tell us your experience and the destinations you are considering. We will explain what can be discussed and share current fees before you decide.</p>
+            <p>Tell us your experience and the destinations you are considering. We will explain what can be discussed before you decide.</p>
               <a class="button button-gold" href="${contactUrl}">Email our team</a>
             <p class="side-email"><a href="mailto:${contactEmail}">${contactEmail}</a></p>
             ${renderBankDetails(true)}
@@ -1221,7 +1286,7 @@ function renderWorkerMarketPage(market) {
     ${renderGuideCards()}
     ${renderContactSection({
       title: `Start a conversation from ${market.country}`,
-      description: "Share your nationality, where you currently live, work experience and the kind of role you are exploring. We can discuss support options and current fees. No job, permit or visa outcome is guaranteed.",
+      description: "Share your nationality, where you currently live, work experience and the kind of role you are exploring. We can discuss support options. No job, permit or visa outcome is guaranteed.",
       id: "market-contact"
     })}
 
@@ -1386,7 +1451,7 @@ function getAssistantReply(question) {
 
 
   if (matches(/\b(price|pricing|fee|fees|cost|costs|payment|pay)\b/)) {
-    return answer(faqAnswer("How much do your services cost?"));
+    return answer("Ask for a written agreement that explains what is included and what to check before paying.", { href: "/terms/", label: "Read the service terms" });
   }
   if (matches(/\b(guarantee|guaranteed|approval|approved)\b/)) {
     return answer(faqAnswer("Can you guarantee a job, visa or work permit?"));
@@ -1404,7 +1469,7 @@ function getAssistantReply(question) {
     return answer(faqAnswer("How do I get started?"), { href: whatsappLink(), label: "Chat with our team on WhatsApp" });
   }
   if (matches(/\b(full cost|full costs|before i commit|before committing|hidden cost|hidden fee)\b/)) {
-    return answer(faqAnswer("How much do your services cost?"));
+    return answer("Ask for a written agreement that explains what is included and what to check before paying.", { href: "/terms/", label: "Read the service terms" });
   }
   if (matches(/\b(document|documents|paperwork|checklist)\b/)) {
     return answer(

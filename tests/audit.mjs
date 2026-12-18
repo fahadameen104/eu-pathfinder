@@ -6,11 +6,11 @@ const source=await readFile(new URL('../public/script.js',import.meta.url),'utf8
 const scope={document:{addEventListener(){}},window:{location:{pathname:'/'}}};
 runInNewContext(source.slice(0,source.indexOf('document.querySelector("#year")')),scope);
 const reply=q=>runInNewContext(`getAssistantReply(${JSON.stringify(q)})`,scope).message;
-assert.match(reply('How much do your services cost?'),/fee|rates|pricing/i);
+assert.match(reply('How much do your services cost?'),/written agreement/i);
 assert.match(reply('Can you guarantee a visa or work permit?'),/^No\./);
 assert.match(reply('Which countries can you help with?'),/37 destination guides/);
-assert.match(reply('What are the fees for calling an adviser?'),/fee|rates|pricing/i);
-assert.match(reply('hidden fees before I commit'),/fee|rates|pricing/i);
+assert.match(reply('What are the fees for calling an adviser?'),/written agreement/i);
+assert.match(reply('hidden fees before I commit'),/written agreement/i);
 assert.match(reply('What documents do I need?'),/passport/i);
 assert.match(reply('How do I get started?'),/contact|email|message/i);
 assert.match(reply('Tell me about Germany'),/Germany|economy/i);
@@ -25,6 +25,14 @@ for(const label of html.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/g)){assert
 const theme=html.match(/class="page-theme" data-background-key="([^"]+)" style="([^"]+)"/);if(theme){assert.ok(!backgrounds.has(theme[2]),path);backgrounds.add(theme[2]);const photo=theme[2].match(/--page-photo:url\('([^']+)'\)/)[1];const editorial=theme[1].startsWith('insights')||['about','terms','canada','gdpr','refund-policy'].includes(theme[1]);if(editorial){assert.match(photo,/^\/images\/editorial\//);}else{assert.ok(!primaryPhotos.has(photo),path);primaryPhotos.add(photo);}}
 assert.ok(html.includes('tel:+447822037104'),path);
 assert.ok(!html.includes('wa.me/12899143132'),path);
+assert.doesNotMatch(html,/current pricing|current rates|current fees|services and pricing|priceRange|(?:[$€£]|\b(?:USD|EUR|GBP|CAD|AED|PKR)\s+)\s*\d|\b\d[\d,.]*\s*(?:euros?|USD|EUR|GBP|CAD|AED|PKR)\b/i,path);
+const countryCheckNames={germany:'make-it-in-germany.com',poland:'mos.cudzoziemcy.gov.pl',czechia:'ipc.gov.cz',serbia:'welcometoserbia.gov.rs',croatia:'gov.hr',uk:'gov.uk'};
+const pageSlug=path.split('/').at(-2);
+if(Object.hasOwn(countryCheckNames,pageSlug)){
+  const focused=html.match(/<section[^>]* id="country-offer-check"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(focused?.includes(countryCheckNames[pageSlug]),path);
+}
+if(pageSlug==='services')assert.ok(html.includes('id="check-a-work-offer"'),path);
 if(!path.endsWith('404.html')){assert.ok(html.includes('tel:+12899143132'),path);assert.ok(html.includes('https://wa.me/447822037104'),path);assert.ok(html.includes('mailto:resolutions@eupathfinder.agency'),path);}
 const context=html.match(/name="context" value="([^"]+)"/);if(context)assert.ok(allowedContexts.includes(context[1]),path);
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,path);

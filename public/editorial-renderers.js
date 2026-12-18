@@ -14,6 +14,20 @@ function renderFocusedServicesPage() {
     <section id="service-options" class="service-editorial-grid" aria-label="Service details">${editorialContent.services.map((s,i)=>`<section id="${s.id}" class="reading-card service-editorial-card"><span class="service-number" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.intro)}</p><dl><dt>Support to discuss</dt><dd>${escapeHtml(s.deliverable)}</dd><dt>What you provide</dt><dd>${escapeHtml(s.provide)}</dd><dt>What happens next</dt><dd>${escapeHtml(s.next)}</dd></dl></section>`).join("")}</section>
     <section class="reading-card"><h2>Industries and experience to discuss</h2><p>Tell us about the work you have actually performed, your training and the roles you are exploring. These sectors are areas for discussion, not a list of advertised vacancies.</p><ul class="sector-tags">${editorialContent.industries.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul><p>Requirements, professional recognition and available routes depend on the role and destination.</p></section>
     <section class="reading-card"><h2>Before you decide</h2><ul class="check-list"><li>Verify the named employer and written role independently.</li><li>Confirm the service deliverables and your own responsibilities in writing.</li><li>Separate adviser fees from official charges, translations, travel and other third-party costs.</li><li>Ask what is refundable, when charges become due and how to cancel.</li></ul><p><a href="/insights/">Read our insights and preparation guides</a> · <a href="/privacy/">Privacy policy</a> · <a href="/gdpr/">GDPR notice</a></p></section></div>
+    <div class="wrap editorial-body"><section class="reading-card" id="check-a-work-offer" aria-labelledby="work-offer-check-title">
+    <h2 id="work-offer-check-title">How to check a work offer before making plans</h2>
+    <p>Keep three separate records: the employer’s offer, any service agreement, and the official application or decision. Review each with the organisation responsible for it.</p>
+    <ol class="check-list">
+      <li><strong>Employer’s offer:</strong> Record who will employ you, where you will work, your day-to-day duties, and who arranges housing or transport if promised. Verify the employer using an independently sourced contact.</li>
+      <li><strong>Service agreement:</strong> Mark what the adviser will do, what you will do, and what depends on the employer or an authority. Ask who will give you updates and how you can cancel.</li>
+      <li><strong>Application:</strong> Write down the proposed work route, the authority that decides, who files the application, and how you will recognise an official decision.</li>
+    </ol>
+    <h3>Example: an offer says accommodation is included</h3>
+    <p>Ask the employer for the location, whether the room is shared, when you can move in, and what happens if the start date changes or the job ends early. If the offer is silent on these details, record them as unconfirmed rather than assuming they’re included.</p>
+    <h3>When to pause</h3>
+    <p>Stop and verify the details if the employer cannot be identified, the worksite changes without explanation, or someone asks for an urgent payment before you have written terms. An employer offer, adviser message and receipt do not substitute for an official decision.</p>
+    <p><a href="/guides/europe-entry-level-seasonal-work-guide/">Use the entry-level work guide</a> or compare the offer checks for <a href="/germany/#country-offer-check">Germany</a>, <a href="/poland/#country-offer-check">Poland</a> and <a href="/serbia/#country-offer-check">Serbia</a>.</p>
+  </section></div>
     ${renderContactSection({id:"services-contact",title:"Discuss the support you need",description:"Share your nationality, current residence, experience and preferred destination. We will discuss the scope and next steps before you decide."})}</article>`;
 }
 function insightCard(article) {
@@ -38,7 +52,7 @@ function renderInsightArticle(article) {
     <section id="article-overview" class="reading-card"><h2>What to consider</h2>${article.paragraphs.map(p=>`<p>${escapeHtml(p)}</p>`).join("")}</section>
     <section id="article-checklist" class="reading-card"><h2>Your preparation checklist</h2><ul class="check-list">${article.checklist.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul></section>
     <section id="article-resources" class="reading-card"><h2>Check the official information</h2>${articleSources(article.source)}<p>For a particular application, follow the destination government or embassy’s current instructions. Rules, eligibility and application locations depend on your circumstances. For non-EU destinations, use that country’s own immigration authority.</p></section>
-    <section id="article-next" class="reading-card"><h2>Turn your questions into a plan</h2><p>Tell us your nationality, current residence, occupation, experience and the destination you are considering. Keep sensitive documents out of the initial enquiry.</p><p><strong>Contact us for current pricing.</strong> Recruitment or placement applies only under a separate written agreement. No job, visa or permit outcome is guaranteed.</p><a class="button button-gold" href="/services/#services-contact">Discuss your next step <span aria-hidden="true">↗</span></a></section>
+    <section id="article-next" class="reading-card"><h2>Turn your questions into a plan</h2><p>Tell us your nationality, current residence, occupation, experience and the destination you are considering. Keep sensitive documents out of the initial enquiry.</p><p>Recruitment or placement applies only under a separate written agreement. No job, visa or permit outcome is guaranteed.</p><a class="button button-gold" href="/services/#services-contact">Discuss your next step <span aria-hidden="true">↗</span></a></section>
     <section class="related-insights"><h2>Keep reading</h2>${editorialContent.articles.filter(x=>x.slug!==article.slug&&x.category===article.category).slice(0,2).map(x=>`<p><a href="/insights/${x.slug}/">${escapeHtml(x.title)}</a></p>`).join("")}</section></div></div></article>`;
 }
 const legalSubheadings=new Set(["Contact Information","Personal Information","Technical Information","Communication Information","Payment Information","Accuracy of Information","Withdrawal of Consent","Scope of Data Rights","Service Nature","Cancellation Requests","Refund Eligibility","Generally Non-Refundable Items","Refused Applications","Refund Processing","Refund Complaints"]);
@@ -118,7 +132,7 @@ function renderCanadaPage() {
       <div class="client-success-intro">
         <p class="eyebrow">Canada</p>
         <h1>Planning to work in Canada?</h1>
-        <p>Start with the two types of Canadian work permits. Then tell EU PathFinder Agency about your plans so we can discuss document preparation, relocation support and pricing.</p>
+        <p>Start with the two types of Canadian work permits. Then tell EU PathFinder Agency about your plans so we can discuss document preparation and relocation support.</p>
         <div class="hero-actions">
           <a class="button button-gold" href="${whatsappLink(whatsappNumber,message)}" target="_blank" rel="noopener noreferrer">Discuss Canada services on WhatsApp</a>
           <a class="text-link" href="${emailLink('Canada services enquiry',message)}">Email our team</a>
@@ -167,7 +181,7 @@ function renderCanadaPage() {
         <p>Tell us where you live, what work experience you have and whether you already have an offer. Please do not send passport scans or sensitive records in your first message.</p>
         <p>We do not guarantee a job or permit. For paid Canadian immigration advice or representation, confirm the individual is <a href="${official}immigration-citizenship-representative/choose.html">authorized under Canadian rules</a>. IRCC makes immigration decisions.</p>
         <div class="hero-actions">
-          <a class="button button-gold" href="${whatsappLink(whatsappNumber,message)}" target="_blank" rel="noopener noreferrer">Ask our team about services and pricing</a>
+          <a class="button button-gold" href="${whatsappLink(whatsappNumber,message)}" target="_blank" rel="noopener noreferrer">Ask about Canada services</a>
           <a class="text-link" href="/#destinations">Compare European destinations</a>
         </div>
       </section>
