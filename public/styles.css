@@ -4414,3 +4414,14 @@ body { --device-reading-mode: desktop; }
 .service-info-page .planning-landmark figcaption { padding:.45rem 0 0; font-size:.75rem; line-height:1.45; overflow-wrap:anywhere; }
 .service-info-page .planning-landmark figcaption span { display:block; opacity:.85; }
 .service-info-page .route-info-card h3 { margin:.25rem 0 .55rem; font-size:clamp(1.14rem,2.1vw,1.48rem); }
+
+/* Overseas vacancy catalogue. */
+.vacancy-country { scroll-margin-top: 7rem; }
+.vacancy-country h2 { margin-block: .4rem 1rem; }
+.vacancy-catalogue-grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%, 19rem),1fr)); }
+.vacancy-catalogue-grid > .vacancy-catalogue-card { padding:0; overflow:hidden; display:flex; flex-direction:column; min-width:0; max-width:38rem; }
+.vacancy-catalogue-art { width:100%; height:auto; aspect-ratio:16 / 10; object-fit:cover; display:block; }
+.vacancy-catalogue-copy { padding:1.15rem; flex:1; display:flex; flex-direction:column; }
+.vacancy-catalogue-copy h3 { margin:.3rem 0 .6rem; overflow-wrap:anywhere; }
+.vacancy-contact-links { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:auto; }
+.vacancy-contact-links a { padding:.5rem .75rem; border:1px solid currentColor; border-radius:.55rem; text-decoration:underline; overflow-wrap:anywhere; }

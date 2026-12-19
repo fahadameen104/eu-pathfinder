@@ -39,7 +39,17 @@ const legal=pages.get('/legal-notice/');
 assert.match(legal,/What we are not[\s\S]*TCSP/);
 assert.ok(legal.includes('href="/disclaimer/"'));
 const vacancies=pages.get('/vacancies/');
-assert.match(vacancies,/No openings are published/);
+assert.equal([...vacancies.matchAll(/class="reading-card vacancy-catalogue-card"/g)].length,34);
+assert.equal([...vacancies.matchAll(/class="vacancy-country"/g)].length,17);
+for(let i=1;i<=34;i++){
+  const id='epf-'+String(i).padStart(2,'0');
+  assert.match(vacancies,new RegExp('id="'+id+'"'));
+  await readFile(new URL('images/vacancies/'+id+'.jpg',base));
+}
+assert.match(vacancies,/Under review/);
+assert.match(vacancies,/WhatsApp · Asia \(UK number\)/);
+assert.match(vacancies,/WhatsApp · Middle East/);
+assert.doesNotMatch(vacancies,/transfer to the EU|7[–-]10 days|Massive Dynamic|[€$]3,000|No openings are published|beoe\.gov\.pk/i);
 assert.doesNotMatch(vacancies,/JobPosting|permitra\.io|pricing|quota/i);
 for(const html of pages.values()){
   assert.doesNotMatch(html,/tel:\+14696268272/);

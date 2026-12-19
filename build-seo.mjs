@@ -6,6 +6,13 @@ import { runInNewContext } from "node:vm";
 
 const root = new URL(".", import.meta.url);
 const publicDir = new URL("public/", root);
+const vacancyArtDir = new URL("images/vacancies/", publicDir);
+const vacancyArt = JSON.parse(await readFile(new URL("assets/vacancy-images.json", root), "utf8"));
+await mkdir(vacancyArtDir, { recursive: true });
+for (const [file, content] of Object.entries(vacancyArt)) {
+  if (!/^epf-\d{2}\.jpg$/.test(file)) throw new Error("Invalid vacancy image filename.");
+  await writeFile(new URL(file, vacancyArtDir), Buffer.from(content, "base64"));
+}
 const galleryDir = new URL("images/client-success/", publicDir);
 const galleryEntries = await readdir(galleryDir, { withFileTypes: true }).catch((error) => {
   if (error.code === "ENOENT") return [];

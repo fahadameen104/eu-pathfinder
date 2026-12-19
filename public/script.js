@@ -204,7 +204,7 @@ const publicationPages = [
   { slug: "destinations", title: "Compare work and residence destinations", description: "Browse country guides and compare employer, documentation and relocation questions before making plans." },
   { slug: "work-with-us", title: "Support for workers, employers and agencies", description: "Find the information to prepare for individual enquiries, hiring plans and recruitment-partner discussions." },
   { slug: "application-process", title: "Work abroad: understand the process", description: "Follow the stages from a first enquiry through employer checks, document preparation and planning for arrival." },
-  { slug: "vacancies", title: "Overseas vacancy information", description: "Learn what must be checked before a vacancy can be listed and how to ask about a role or employer." },
+  { slug: "vacancies", title: "Overseas vacancy catalogue", description: "Browse listed overseas roles by country and ask EuPathFinder about current availability, written job terms and next steps." },
   { slug: "legal-notice", title: "Legal Notice | Service boundaries", description: "Read what EU PathFinder Agency provides and does not provide, and how to reach the team." },
   { slug: "disclaimer", title: "Disclaimer | Website and eligibility information", description: "Understand the limits of general planning information, offer checks and service enquiries." },
   { slug: "armenia", title: "Working in Armenia: preparation guide", description: "Prepare questions about the role, employer and employment-based residence steps for Armenia." },

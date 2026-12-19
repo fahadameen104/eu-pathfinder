@@ -213,8 +213,267 @@ function renderAgencyInformationPage(kind) {
   return `<article class="editorial-page services-editorial">${editorialHero(title,intro,"EU PathFinder Agency","meeting")}<div class="wrap editorial-body">${body}<section class="reading-card"><h2>Contact us</h2><p>Read our <a href="/legal-notice/">Legal Notice</a> and <a href="/disclaimer/">Disclaimer</a>. For enquiries, use the <a href="/#contact">contact details on our website</a>. For written cancellations, use the address in the <a href="/refund-policy/">refund policy</a>.</p></section></div></article>`;
 }
 
+const publicVacancyRows = [
+  {
+    "id": "epf-01",
+    "country": "Albania",
+    "title": "Marine repair and shipbuilding specialist",
+    "workers": 40,
+    "description": "Ship repair, welding and steel fabrication at shipyards. Professional marine trade experience required. Accommodation listed."
+  },
+  {
+    "id": "epf-02",
+    "country": "Belarus",
+    "title": "Agricultural worker",
+    "workers": 50,
+    "description": "Livestock, orchards, field or greenhouse work. Eight-hour workday, accommodation and one meal per day listed."
+  },
+  {
+    "id": "epf-03",
+    "country": "Belgium",
+    "title": "Manufacturing loader and warehouse packer",
+    "workers": 30,
+    "description": "Liège or Charleroi. 38 hours/week on shifts; 12-month renewable contract. Working French required; on-the-job training listed. Employer-assisted accommodation arrangements."
+  },
+  {
+    "id": "epf-04",
+    "country": "Bulgaria",
+    "title": "Hotel staff, Varna, 2027 season",
+    "workers": 40,
+    "description": "Wait service, kitchen assistance, cleaning and housekeeping. Listed season: 1 May–30 September 2027. Accommodation and health insurance listed."
+  },
+  {
+    "id": "epf-05",
+    "country": "Bulgaria",
+    "title": "Resort hotel staff, summer 2027",
+    "workers": 40,
+    "description": "Housekeeping, kitchens, wait service, reception and related resort roles. Listed season: late May–15 October 2027. Accommodation listed."
+  },
+  {
+    "id": "epf-06",
+    "country": "Czech Republic",
+    "title": "Non-seasonal warehouse and general workers",
+    "workers": 40,
+    "description": "Storage, stock sorting, labeling and crop-production assistance. 40 hours/week; accommodation listed."
+  },
+  {
+    "id": "epf-07",
+    "country": "Czech Republic",
+    "title": "Seasonal construction, cleaning, warehouse and forestry workers",
+    "workers": null,
+    "description": "Seasonal roles across four sectors. 40 hours/week; accommodation listed."
+  },
+  {
+    "id": "epf-08",
+    "country": "Czech Republic",
+    "title": "Warehouse worker, two-year contract",
+    "workers": 40,
+    "description": "Warehouse duties; listed two-year contract, 40 hours/week and accommodation."
+  },
+  {
+    "id": "epf-09",
+    "country": "Czech Republic",
+    "title": "Warehouse and storage workers",
+    "workers": 40,
+    "description": "Storage, picking, labeling and sorting; the listing also mentions crop-production support. Five days, 40 hours/week; accommodation listed."
+  },
+  {
+    "id": "epf-10",
+    "country": "Germany",
+    "title": "Construction worker, Hamburg",
+    "workers": 40,
+    "description": "Construction support in Hamburg. Technical qualifications and relevant experience preferred. Accommodation is listed at worker cost."
+  },
+  {
+    "id": "epf-11",
+    "country": "Germany",
+    "title": "Hotel cleaning staff, Hamburg",
+    "workers": 40,
+    "description": "Hotel cleaning in Hamburg. No specialist qualifications listed in the detailed description. Accommodation is listed at worker cost."
+  },
+  {
+    "id": "epf-12",
+    "country": "Germany",
+    "title": "Poultry truck worker",
+    "workers": 40,
+    "description": "Unload and process poultry trucks. 35 hours/week, Monday–Friday. Accommodation is listed at worker cost."
+  },
+  {
+    "id": "epf-13",
+    "country": "Greece",
+    "title": "Construction and restoration support worker, Mount Athos",
+    "workers": 30,
+    "description": "Site preparation, material handling and restoration support. 40 hours/week and a 12-month renewable contract listed. Accommodation, meals and work clothes listed."
+  },
+  {
+    "id": "epf-14",
+    "country": "Hungary",
+    "title": "Seasonal agricultural worker",
+    "workers": 40,
+    "description": "Picking, sorting, packing and plant care. Six-month contract with possible extension and accommodation listed."
+  },
+  {
+    "id": "epf-15",
+    "country": "Kyrgyzstan",
+    "title": "Experienced tailor",
+    "workers": 40,
+    "description": "Skilled tailoring; pay depends on skill and experience. 40 hours/week and accommodation listed."
+  },
+  {
+    "id": "epf-16",
+    "country": "Latvia",
+    "title": "Construction assistant",
+    "workers": 40,
+    "description": "Materials handling, site preparation, scaffold support and supervised tool use. 40 hours/week; training and health insurance listed."
+  },
+  {
+    "id": "epf-17",
+    "country": "Moldova",
+    "title": "Construction worker",
+    "workers": 40,
+    "description": "Masonry, concrete, painting, electrical, tiling and other construction trades. 40 hours/week; accommodation and formal employment contract listed."
+  },
+  {
+    "id": "epf-18",
+    "country": "Moldova",
+    "title": "Additional construction listing",
+    "workers": null,
+    "description": "This entry is being reviewed for overlap. See the main Moldova construction listing for enquiries.",
+    "review": true
+  },
+  {
+    "id": "epf-19",
+    "country": "Montenegro",
+    "title": "Hotel, restaurant and construction staff",
+    "workers": 40,
+    "description": "Work in hospitality or construction. Monday–Friday, eight hours/day; optional Saturday work and accommodation listed."
+  },
+  {
+    "id": "epf-20",
+    "country": "North Macedonia",
+    "title": "Warehouse worker, Skopje",
+    "workers": null,
+    "description": "Goods handling, packing, labeling and stock control. 40 hours/week; accommodation, local transport and work clothing listed."
+  },
+  {
+    "id": "epf-21",
+    "country": "Poland",
+    "title": "Beef packaging worker, Myślachowice",
+    "workers": 40,
+    "description": "Meat packaging, vacuum equipment, scanning and picking. Chilled workspace. Accommodation, lunch and transport listed."
+  },
+  {
+    "id": "epf-22",
+    "country": "Poland",
+    "title": "Beef packing worker, Końskowola",
+    "workers": 40,
+    "description": "Beef packing, labeling, vacuum equipment and warehouse handling. Chilled workspace. Accommodation, lunch and transport listed."
+  },
+  {
+    "id": "epf-23",
+    "country": "Poland",
+    "title": "International C+E truck driver",
+    "workers": 25,
+    "description": "Poland and EU routes; 6/2 or 8/2 rotations listed. B and C+E licences, IDP and communicative English listed. Housing at worker cost."
+  },
+  {
+    "id": "epf-24",
+    "country": "Poland",
+    "title": "Poultry processing worker, Smolina",
+    "workers": 40,
+    "description": "Sorting, cutting, packing and processing-equipment duties. Chilled workspace; accommodation and transport listed."
+  },
+  {
+    "id": "epf-25",
+    "country": "Poland",
+    "title": "Poultry farm and processing worker, Daszyna",
+    "workers": 40,
+    "description": "Sorting, packing and weighing poultry. Accommodation, lunch and work clothing listed."
+  },
+  {
+    "id": "epf-26",
+    "country": "Portugal",
+    "title": "Seasonal agricultural worker",
+    "workers": 40,
+    "description": "Seasonal agricultural work. Eight-hour workday and accommodation listed."
+  },
+  {
+    "id": "epf-27",
+    "country": "Romania",
+    "title": "Cleaner",
+    "workers": 40,
+    "description": "Cleaning work; accommodation and work clothing listed. Five-day schedule in the detailed description."
+  },
+  {
+    "id": "epf-28",
+    "country": "Romania",
+    "title": "Construction worker",
+    "workers": 40,
+    "description": "Maintenance, decorating and general construction trades. Accommodation and work clothing listed."
+  },
+  {
+    "id": "epf-29",
+    "country": "Romania",
+    "title": "Courier",
+    "workers": 40,
+    "description": "Deliveries by foot, bicycle, moped or car. Accommodation and transport listed. Earnings vary with performance."
+  },
+  {
+    "id": "epf-30",
+    "country": "Romania",
+    "title": "Housekeeper, nanny or caregiver",
+    "workers": 40,
+    "description": "Household, childcare or elder-care work depending on assignment. Caregiver roles list medical education; conversational Romanian or English listed."
+  },
+  {
+    "id": "epf-31",
+    "country": "Serbia",
+    "title": "Cleaner and hygiene specialist",
+    "workers": 30,
+    "description": "Office and construction-site cleaning. Primary education required. 40 hours/week, Monday–Friday; accommodation listed, meals not included. Listed overtime premium: 26%."
+  },
+  {
+    "id": "epf-32",
+    "country": "Serbia",
+    "title": "Construction helper",
+    "workers": 70,
+    "description": "Assist tradespeople, handle materials and help keep worksites clean. Primary education and fitness for manual work listed. 40 hours/week; accommodation listed, meals not included. Listed overtime premium: 26%."
+  },
+  {
+    "id": "epf-33",
+    "country": "Serbia",
+    "title": "Driver",
+    "workers": 10,
+    "description": "Transport staff and materials and maintain vehicle records. Secondary education and a valid Category B licence required. 40 hours/week; accommodation listed, meals not included. Listed overtime premium: 26%."
+  },
+  {
+    "id": "epf-34",
+    "country": "Serbia",
+    "title": "Loading and unloading worker",
+    "workers": 70,
+    "description": "Handle materials in warehouses and on worksites. Primary education and fitness for manual work listed. 40 hours/week; accommodation listed, meals not included. Listed overtime premium: 26%."
+  }
+];
+const vacancyCountryId = name => 'vacancies-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+function vacancyWhatsApp(role = '') {
+  const message = role ? `Hello EuPathFinder Agency, I’m asking about ${role}. Please confirm availability, written job terms and your service quote.` : 'Hello EuPathFinder Agency, please tell me about a vacancy and your service quote.';
+  const query = encodeURIComponent(message);
+  return `<div class="vacancy-contact-links"><a href="https://wa.me/447822037104?text=${query}">WhatsApp · Asia (UK number)</a><a href="https://wa.me/14696268272?text=${query}">WhatsApp · Middle East</a></div>`;
+}
+function renderVacancyCatalogue() {
+  const countries = [...new Set(publicVacancyRows.map(r => r.country))];
+  return `<article class="editorial-page vacancy-catalogue">
+    ${editorialHero('Overseas vacancy catalogue', 'Browse roles by country. Message us on WhatsApp to ask about current availability, written job terms and a service quote.', 'Work opportunities', 'logistics')}
+    <div class="wrap editorial-body">
+      <section class="reading-card" aria-labelledby="vacancy-catalogue-choose"><h2 id="vacancy-catalogue-choose">Choose a country</h2><nav class="regional-links" aria-label="Countries in the vacancy catalogue">${countries.map(c => `<a href="#${vacancyCountryId(c)}">${escapeHtml(c)}</a>`).join('')}</nav><p>Images are illustrations, not photos of the employer or worksite. Worker numbers show the employer request listed, not how many places remain. Employers select candidates; the relevant authorities decide visas and permits.</p></section>
+      ${countries.map(country => `<section class="vacancy-country" id="${vacancyCountryId(country)}" aria-labelledby="${vacancyCountryId(country)}-heading"><h2 id="${vacancyCountryId(country)}-heading">${escapeHtml(country)}</h2><div class="vacancy-catalogue-grid">${publicVacancyRows.filter(r=>r.country===country).map(r => `<article class="reading-card vacancy-catalogue-card" id="${r.id}" aria-labelledby="${r.id}-title"><img class="vacancy-catalogue-art" src="/images/vacancies/${r.id}.jpg" width="640" height="640" loading="lazy" decoding="async" alt=""><div class="vacancy-catalogue-copy"><p class="eyebrow">${r.id.toUpperCase()} · ${r.review?'Under review':'Listed role'}</p><h3 id="${r.id}-title">${escapeHtml(r.title)}</h3><p>${escapeHtml(r.description)}</p>${r.workers ? `<p><strong>Listed request:</strong> ${r.workers} workers</p>` : ''}${r.review?'':vacancyWhatsApp(`${r.id.toUpperCase()} – ${r.title}, ${r.country}`)}</div></article>`).join('')}</div></section>`).join('')}
+      <section class="reading-card"><h2>Before you apply</h2><p>Ask for the employer’s legal name, actual worksite, written pay and hours, contract dates, and any housing or insurance terms. Send only the role reference and a short description of your experience in your first message, not passport scans or payment details.</p>${vacancyWhatsApp()}<p><a href="/application-process/">Application process</a> · <a href="/legal-notice/">Legal notice</a> · <a href="/disclaimer/">Disclaimer</a></p></section>
+    </div></article>`;
+}
+
 function renderEditorialPublication(page) {
-  if (["destinations","work-with-us","application-process","vacancies","legal-notice","disclaimer","armenia","hong-kong","saudi-arabia"].includes(page.slug)) return renderServiceInformation(page);
+  if (page.slug === "vacancies") return renderVacancyCatalogue();
+  if (["destinations","work-with-us","application-process","legal-notice","disclaimer","armenia","hong-kong","saudi-arabia"].includes(page.slug)) return renderServiceInformation(page);
   if (["about","terms"].includes(page.slug)) return renderAgencyInformationPage(page.slug);
   if (page.slug === "canada") return renderCanadaPage();
   if (page.slug === "client-success") return renderClientSuccessPage();
@@ -366,16 +625,6 @@ const serviceInformationCopy = {
       ["Plan arrival and later changes", "Confirm travel dates, workplace contact, housing arrangements and any registration required after arrival. Keep your records and check what changes if your contract ends, your employer changes or you want to renew."]
     ]
   },
-  "vacancies": {
-    title: "Overseas vacancy information", intro: "Check the employer and written terms before applying for a role. Here’s what must be in place before we post an opening.", label: "Work opportunities", image: "logistics",
-    sections: [
-      ["Openings on this website", "No openings are published in this section yet. If you’ve been given a vacancy reference, you can ask us about that specific role."],
-      ["Our role", "EuPathFinder helps you prepare for overseas work with document checklists and work-permit guidance. Employers review applications and select candidates. Visa and permit decisions are handled separately by the relevant authorities."],
-      ["What we check before publication", "We look for a current employer request, the employer’s authority to recruit, and permission to publish the listing. For recruitment from Pakistan, the applicable overseas recruitment permission must be checked as well."],
-      ["What to ask for before accepting", "Confirm the actual worksite, job duties, written compensation terms, hours, contract period, and whether accommodation or insurance is included. Ask when the vacancy was last checked and whether applications are still open."],
-      ["What should stay private", "Ask for the vacancy reference, employer name and a way to verify the details. Do not share passport images, payment information, or full employer paperwork in an initial enquiry."]
-    ]
-  },
   "legal-notice": {
     title: "Legal notice", intro: "This notice explains the role of EU PathFinder Agency and the boundaries of the support discussed on this website.", label: "Agency information", image: null,
     sections: [
@@ -443,8 +692,7 @@ function renderServiceInformation(page) {
   const official = {
     armenia: ["Armenia’s employment-based residence guidance","https://migration.mia.gov.am/en/acquiring-employment-based-residence-status"],
     "hong-kong": ["Hong Kong Immigration Department: employment guidance","https://www.immd.gov.hk/eng/services/visas/GEP.html"],
-    "saudi-arabia": ["Saudi government: permanent work visa","https://my.gov.sa/en/services/2691970"],
-    vacancies: ["Pakistan Bureau of Emigration & Overseas Employment: foreign jobs","https://beoe.gov.pk/foreign-jobs"]
+    "saudi-arabia": ["Saudi government: permanent work visa","https://my.gov.sa/en/services/2691970"]
   }[page.slug];
   const legal = page.slug === "legal-notice" || page.slug === "disclaimer";
   const saudi = page.slug === "saudi-arabia";
