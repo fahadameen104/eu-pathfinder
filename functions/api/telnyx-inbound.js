@@ -1,5 +1,5 @@
 const recipient = "contact@eupathfinder.agency";
-const phoneNumber = "+12899143132";
+const forwardedPhoneNumbers = new Set(["+12899143132", "+447822037104"]);
 const telnyxPublicKey = "DoF6dX66xDs6XzhgrDU+A36uwjYIo+UzPPgHsu9H1/0=";
 
 function jsonResponse(status, body) {
@@ -135,9 +135,10 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse(200, { ok: true });
   }
 
-  const addressedToNumber = Array.isArray(message.to)
-    && message.to.some((destination) => destination?.phone_number === phoneNumber);
-  if (!addressedToNumber) {
+  const phoneNumber = Array.isArray(message.to)
+    ? message.to.find((destination) => forwardedPhoneNumbers.has(destination?.phone_number))?.phone_number
+    : undefined;
+  if (!phoneNumber) {
     return jsonResponse(200, { ok: true });
   }
 
