@@ -2,7 +2,7 @@ const privacyPage = { slug: "privacy", title: "Privacy Policy", description: "Ho
 
 const contactEmail = "contact@eupathfinder.agency";
 const whatsappNumber = "+447822037104";
-const middleEastNumber = "+14696268272";
+const otherRegionsNumber = "+14696268272";
 const complaintsNumber = "+12899143132";
 const callNumber = "+447822037104";
 const resolutionsEmail = "resolutions@eupathfinder.agency";
@@ -575,14 +575,14 @@ function renderContactSection({
               <a class="contact-option-action" href="mailto:${contactEmail}">${contactEmail}</a>
             </div>
             <div class="contact-option">
-              <h3 class="contact-option-label">Middle East · WhatsApp</h3>
-              <a class="contact-number" href="${whatsappLink(middleEastNumber)}">+1 469 626 8272</a>
-              <a class="contact-option-action" href="${whatsappLink(middleEastNumber)}">Chat on WhatsApp</a>
-            </div>
-            <div class="contact-option">
-              <h3 class="contact-option-label">Asia · Call or WhatsApp</h3>
+              <h3 class="contact-option-label">Middle East &amp; Africa · Call or WhatsApp</h3>
               <a class="contact-number" href="tel:${callNumber}">+44 7822 037104</a>
               <div class="contact-option-actions"><a href="tel:${callNumber}">Call</a><a href="${whatsappLink()}">WhatsApp</a></div>
+            </div>
+            <div class="contact-option">
+              <h3 class="contact-option-label">All Other Regions · WhatsApp</h3>
+              <a class="contact-number" href="${whatsappLink(otherRegionsNumber)}">+1 469 626 8272</a>
+              <a class="contact-option-action" href="${whatsappLink(otherRegionsNumber)}">Chat on WhatsApp</a>
             </div>
             <div class="contact-option">
               <h3 class="contact-option-label">Refunds, cancellations and complaints</h3>
@@ -1486,8 +1486,8 @@ function getAssistantReply(question) {
   }
   if (matches(/\b(whatsapp|phone|telephone|call|contact|human|adviser|advisor)\b/)) {
     return answer(
-      `Service enquiries: ${contactEmail}. Middle East: WhatsApp ${middleEastNumber}. Asia: call or WhatsApp ${callNumber}. For refunds, cancellations and complaints, email ${resolutionsEmail} or call ${complaintsNumber}.`,
-      { href: whatsappLink(), label: "Chat with our team on WhatsApp" }
+      `Service enquiries: ${contactEmail}. Middle East and Africa: call or WhatsApp ${callNumber}. All other regions: WhatsApp ${otherRegionsNumber}. For refunds, cancellations and complaints, email ${resolutionsEmail} or call ${complaintsNumber}.`,
+      { href: "/#contact", label: "Choose your contact channel" }
     );
   }
   if (matches(/\b(get started|start|begin|apply|application process)\b/)) {

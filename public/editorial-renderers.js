@@ -205,10 +205,36 @@ function renderAgencyInformationPage(kind) {
   const isAbout = kind === "about";
   const title = isAbout ? "About EU PathFinder Agency" : "Website and service terms";
   const intro = isAbout
-    ? "We help applicants prepare for working abroad through document guidance, employer-matching support and relocation planning."
+    ? "EU PathFinder Agency helps people explore overseas employment opportunities and understand what they need to apply. As an independent intermediary, we coordinate with employers to confirm vacancy details, explain job requirements and help applicants obtain employer-issued documents for their work authorisation and visa applications."
     : "This page explains how to use the information on our site and what to confirm before agreeing to a service.";
   const body = isAbout
-    ? `<section class="reading-card"><h2>What our team can help with</h2><p>We can explain what to prepare, help you review documents you provide and discuss employer matching or arrival planning where applicable. See our <a href="/services/">services and the information to prepare</a>.</p></section><section class="reading-card"><h2>How hiring and permits work</h2><p>Employers select candidates. The relevant authorities decide visa, work-permit and residence applications. Any recruitment or placement services require a separate written agreement.</p></section>`
+    ? `<section class="reading-card">
+        <h2>International Employment Facilitation and Documentation Coordination</h2>
+        <h3>Our Services</h3>
+        <ol>
+          <li><strong>Employer Engagement:</strong> We speak directly with overseas employers to identify vacancies and confirm the roles, requirements and employment terms they provide.</li>
+          <li><strong>Vacancy Publication:</strong> We publish employer-confirmed vacancy information so you can compare roles and enquire about positions that match your experience.</li>
+          <li><strong>Availability Verification:</strong> When you enquire, we check with the employer whether the role is still open and whether the requirements have changed.</li>
+          <li><strong>Applicant Coordination:</strong> We explain the next steps and help you communicate with the prospective employer throughout the process.</li>
+          <li><strong>Employment Documentation:</strong> When an employer moves forward with your application, we coordinate the preparation and delivery of the documents the employer provides to support it.</li>
+        </ol>
+        <p><a href="/services/">Explore Our Services</a> · <a href="/vacancies/">Browse Vacancy Information</a></p>
+      </section>
+      <section class="reading-card"><h2>Who Makes the Decisions</h2><p>EU PathFinder Agency does not directly employ applicants or issue job offers, employment contracts, work permits or visas. Employers select candidates and issue job offers and contracts. The relevant government authorities decide work authorisation and visa applications.</p><p>Any recruitment or placement services require a separate written agreement.</p></section>
+      <section class="reading-card"><h2>Our Commitment</h2><p>We’ll explain what the employer has confirmed, what still needs checking and what you need to do next, so you can make an informed decision before proceeding.</p></section>
+      <section class="reading-card" id="business-information">
+        <h2>Business Information</h2>
+        <p><strong>Trading Name:</strong> EU PathFinder Agency</p>
+        <p><strong>Services:</strong> Overseas Employment Facilitation and Coordination of Employer-Issued Documentation</p>
+        <p><strong>Website:</strong> <a href="/">www.eupathfinder.agency</a></p>
+        <h3>Service Enquiries</h3>
+        <p><strong>Middle East &amp; Africa:</strong> <a href="tel:${callNumber}">Call</a> or <a href="${whatsappLink(callNumber)}">WhatsApp +44 7822 037104</a>.</p>
+        <p><strong>All Other Regions:</strong> <a href="${whatsappLink(otherRegionsNumber)}">WhatsApp +1 469 626 8272</a>.</p>
+        <p><strong>Email:</strong> <a href="mailto:${contactEmail}">${contactEmail}</a></p>
+        <h3>Refunds, Cancellations and Complaints</h3>
+        <p><strong>Call:</strong> <a href="tel:${complaintsNumber}">+1 289 914 3132</a></p>
+        <p><strong>Email:</strong> <a href="mailto:${resolutionsEmail}">${resolutionsEmail}</a></p>
+      </section>`
     : `<section class="reading-card"><h2>Use the guides to prepare</h2><p>Our guides are general information, not a decision on your eligibility or a confirmed job offer. Verify current requirements with the relevant authority and confirm any offer directly with the named employer.</p></section><section class="reading-card"><h2>Confirm your service in writing</h2><p>Before you agree to a paid service, confirm who does each step, what is included, and the terms that apply to your case. See our <a href="/refund-policy/">Refund and Cancellation Policy</a> and <a href="/privacy/">Privacy Policy</a>. This page does not replace your written agreement or limit mandatory rights.</p></section>`;
   return `<article class="editorial-page services-editorial">${editorialHero(title,intro,"EU PathFinder Agency","meeting")}<div class="wrap editorial-body">${body}<section class="reading-card"><h2>Contact us</h2><p>Read our <a href="/legal-notice/">Legal Notice</a> and <a href="/disclaimer/">Disclaimer</a>. For enquiries, use the <a href="/#contact">contact details on our website</a>. For written cancellations, use the address in the <a href="/refund-policy/">refund policy</a>.</p></section></div></article>`;
 }
@@ -458,7 +484,7 @@ const vacancyCountryId = name => 'vacancies-' + name.toLowerCase().replace(/[^a-
 function vacancyWhatsApp(role = '') {
   const message = role ? `Hello EuPathFinder Agency, I’m asking about ${role}. Please confirm availability, written job terms and your service quote.` : 'Hello EuPathFinder Agency, please tell me about a vacancy and your service quote.';
   const query = encodeURIComponent(message);
-  return `<div class="vacancy-contact-links"><a href="https://wa.me/447822037104?text=${query}">WhatsApp · Asia (UK number)</a><a href="https://wa.me/14696268272?text=${query}">WhatsApp · Middle East</a></div>`;
+  return `<div class="vacancy-contact-links"><a href="https://wa.me/447822037104?text=${query}">WhatsApp · Middle East &amp; Africa</a><a href="https://wa.me/14696268272?text=${query}">WhatsApp · All Other Regions</a></div>`;
 }
 function renderVacancyCatalogue() {
   const countries = [...new Set(publicVacancyRows.map(r => r.country))];

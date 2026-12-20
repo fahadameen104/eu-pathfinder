@@ -47,12 +47,18 @@ for(let i=1;i<=34;i++){
   await readFile(new URL('images/vacancies/'+id+'.jpg',base));
 }
 assert.match(vacancies,/Under review/);
-assert.match(vacancies,/WhatsApp · Asia \(UK number\)/);
-assert.match(vacancies,/WhatsApp · Middle East/);
+assert.match(vacancies,/href="https:\/\/wa\.me\/447822037104\?[^"]+">WhatsApp · Middle East &amp; Africa/);
+assert.match(vacancies,/href="https:\/\/wa\.me\/14696268272\?[^"]+">WhatsApp · All Other Regions/);
+const about = pages.get('/about/');
+assert.ok(about.includes('International Employment Facilitation and Documentation Coordination'));
+assert.ok(about.includes('www.eupathfinder.agency'));
+assert.ok(about.includes('mailto:contact@eupathfinder.agency'));
 assert.doesNotMatch(vacancies,/transfer to the EU|7[–-]10 days|Massive Dynamic|[€$]3,000|No openings are published|beoe\.gov\.pk/i);
 assert.doesNotMatch(vacancies,/JobPosting|permitra\.io|pricing|quota/i);
 for(const html of pages.values()){
   assert.doesNotMatch(html,/tel:\+14696268272/);
+  assert.match(html,/<h3>Middle East &amp; Africa<\/h3>\s*<a href="tel:\+447822037104">/);
+  assert.match(html,/<h3>All Other Regions<\/h3>\s*<a href="https:\/\/wa\.me\/14696268272">/);
   for(const target of ['https://wa.me/14696268272','https://wa.me/447822037104','tel:+12899143132','mailto:resolutions@eupathfinder.agency'])assert.ok(html.includes(target),target);
 }
 assert.equal([...clientSuccess.matchAll(/src="\/images\/client-success\//g)].length,3);
