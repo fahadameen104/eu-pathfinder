@@ -27,13 +27,26 @@ const stylesheet = (await readFile(new URL("styles.css", publicDir), "utf8")).re
 const analytics = (await readFile(new URL("analytics.js", publicDir), "utf8")).replace(/\r\n/g, "\n");
 const globe = (await readFile(new URL("globe.js", publicDir), "utf8")).replace(/\r\n/g, "\n");
 const advertising = (await readFile(new URL("advertising.js", publicDir), "utf8")).replace(/\r\n/g, "\n");
+const effectAssets = ["journey-tools", "destination-flight", "destination-postcard", "vacancy-card-effects"];
+const effectDigest = (await Promise.all(effectAssets.flatMap(base => ["css", "js"].map(ext =>
+  readFile(new URL(`${base}.${ext}`, publicDir), "utf8")
+)))).join("\n");
 const template = await readFile(new URL("index.html", publicDir), "utf8");
+const effectFiles = (pathname) => {
+  const files = [];
+  if (["/", "/destinations", "/application-process"].includes(pathname)) files.push("journey-tools");
+  if (pathname === "/destinations") files.push("destination-flight");
+  if (pathname === "/vacancies") files.push("vacancy-card-effects");
+  if (["/destinations", "/canada", "/saudi-arabia"].includes(pathname) || countrySlugs.includes(pathname.slice(1))) files.push("destination-postcard");
+  return files;
+};
 const assetVersion = createHash("sha256")
   .update(script)
   .update(stylesheet)
   .update(analytics)
   .update(advertising)
   .update(globe)
+  .update(effectDigest)
   .digest("hex")
   .slice(0, 12);
 const countryData = script.match(/^const countries = \[([\s\S]*?)^\];/m)?.[1];
@@ -169,9 +182,14 @@ function prerender(pathname) {
     ]
   };
   const schemaMarkup = `<script type="application/ld+json" id="page-schema">${JSON.stringify(pageSchema).replaceAll("<", "\\u003c")}</script>`;
-  const cleanHtml = html.replace(/\s*<script type="application\/ld\+json" id="page-schema">[\s\S]*?<\/script>/g, "");
+  const cleanHtml = html
+    .replace(/\s*<script type="application\/ld\+json" id="page-schema">[\s\S]*?<\/script>/g, "")
+    .replace(/^[ \t]*<(?:link|script) data-epf-journey-asset[^>]*>(?:<\/script>)?\r?\n/gm, "");
+  const effectTags = effectFiles(pathname).map(name =>
+    `    <link data-epf-journey-asset rel="stylesheet" href="/${name}.css?v=${assetVersion}">\n    <script data-epf-journey-asset src="/${name}.js?v=${assetVersion}" defer></script>\n`
+  ).join("");
   const prerenderedHtml = cleanHtml
-    .replace("</head>", `${schemaMarkup}\n  </head>`)
+    .replace("</head>", `${schemaMarkup}\n${effectTags}  </head>`)
     .replace(/<script\s+src="\/?advertising\.js(?:\?v=[^"]*)?"\s+defer><\/script>/, `<script src="/advertising.js?v=${assetVersion}" defer></script>`)
     .replace(/<script\s+src="\/?globe\.js(?:\?v=[^"]*)?"\s+defer><\/script>/, `<script src="/globe.js?v=${assetVersion}" defer></script>`)
     .replace(mainPattern, `<main id="main" tabindex="-1" data-prerendered="true">${page.html}</main>`);

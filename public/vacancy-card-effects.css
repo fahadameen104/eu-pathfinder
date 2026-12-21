@@ -1,0 +1,79 @@
+/* Vacancy disclosure stays native; depth effects are decorative. */
+.vacancy-catalogue .vacancy-card-enhanced {
+  perspective: 42rem;
+  scroll-margin-top: 7rem;
+}
+
+.vacancy-catalogue .vacancy-card-enhanced .vacancy-catalogue-art {
+  transform-origin: 50% 45%;
+}
+
+.vacancy-catalogue .vacancy-role-details {
+  --vacancy-accent: #a9ebff;
+  margin: 0.35rem 0 0.85rem;
+  border: 1px solid #7093aa;
+  border-radius: .75rem;
+  background: #142e47;
+  color: #edf8ff;
+}
+
+.vacancy-catalogue .vacancy-role-details > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .66rem .8rem;
+  border-radius: .72rem;
+  color: var(--vacancy-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vacancy-catalogue .vacancy-role-details > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.vacancy-catalogue .vacancy-role-panel {
+  border-top: 1px solid #7093aa;
+  padding: .65rem .8rem .8rem;
+  transform-origin: top center;
+  overflow-wrap: anywhere;
+}
+
+.vacancy-catalogue .vacancy-role-panel > p {
+  margin: 0;
+  color: inherit;
+}
+
+.vacancy-catalogue .vacancy-role-panel > p + p {
+  margin-top: .6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vacancy-catalogue .vacancy-card-enhanced .vacancy-catalogue-art {
+    transition: transform 220ms ease-out;
+  }
+
+  .vacancy-catalogue .vacancy-role-details[open] .vacancy-role-panel {
+    animation: vacancy-role-reveal 260ms ease-out both;
+  }
+
+  @keyframes vacancy-role-reveal {
+    from { transform: perspective(32rem) rotateX(-13deg) translateZ(-8px); }
+    to { transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .vacancy-catalogue .vacancy-card-enhanced:hover .vacancy-catalogue-art {
+    transform: rotateX(2deg) scale(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vacancy-catalogue .vacancy-card-enhanced .vacancy-catalogue-art,
+  .vacancy-catalogue .vacancy-role-panel {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

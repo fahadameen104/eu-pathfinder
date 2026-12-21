@@ -1,0 +1,48 @@
+/* Keeps the travel tools readable on the existing glass and photographic surfaces. */
+.epf-journey-panel {
+  border: 1px solid #81cca98c;
+  border-radius: 20px;
+  color: #f1fff7;
+  background: linear-gradient(145deg,#133f33f2,#09261ff5);
+  box-shadow: 0 14px 42px #021b17a0;
+  margin-block: 1.5rem;
+  padding: clamp(1rem,4vw,2rem);
+  scroll-margin-top: 7rem;
+}
+.epf-journey-panel :is(h2,h3,h4) { color:#f1fff7; }
+.epf-journey-panel p { color:#dcf6e8; }
+.epf-journey-panel a { color:#aaffc9; text-decoration:underline; text-underline-offset:2px; }
+.epf-journey-panel :is(a,select,input,button):focus-visible { outline:3px solid #ffdc8a;outline-offset:3px; }
+.epf-journey-picks,.epf-journey-compare,.epf-journey-bag {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;
+}
+.epf-journey-picks label { display:grid;gap:.35rem;font-weight:650; }
+.epf-journey-picks select {
+  width:100%;min-height:44px;padding:.5rem .7rem;background:#0d2a23;color:#f1fff7;
+  border:1px solid #80bc9c;border-radius:.65rem;font:inherit;
+}
+.epf-journey-compare-card,.epf-journey-stamps li,.epf-journey-bag li {
+  min-width:0;overflow-wrap:anywhere;border-radius:.85rem;border:1px solid #65a98b8a;background:#092a22;
+  padding:.9rem;
+}
+.epf-journey-compare-card h3,.epf-journey-compare-card h4 { margin-block:.25rem .45rem; }
+.epf-journey-stamps,.epf-journey-bag { list-style:none;padding:0; }
+.epf-journey-stamps { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem; }
+.epf-journey-links { display:flex;flex-wrap:wrap;gap:.35rem .85rem; }
+.epf-journey-note { font-size:.95rem; }
+.epf-journey-check,.epf-journey-sound { display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer; }
+.epf-journey-check input,.epf-journey-sound input { flex:none;inline-size:1.15rem;block-size:1.15rem;accent-color:#82e5ae; }
+.epf-stamp-mark { display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:2px dashed #9ac8b0;color:#cbe6d5;font-weight:750; }
+.epf-stamp-mark.is-stamped { border-style:solid;background:#cef9dc;color:#133728;transform:rotate(-11deg); }
+.epf-journey-panel button { min-height:44px;color:#f1fff7;border:1px solid #80bc9c;background:#12362c; }
+#pack-your-suitcase { scroll-margin-top:7rem; }
+@media (max-width:640px) {
+  .epf-journey-stamps,.epf-journey-bag { grid-template-columns:1fr; }
+}
+@media (max-width:480px) {
+  .epf-journey-compare { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .epf-stamp-mark.is-stamped { transform:none; }
+}
+#compare-destinations, #destination-flight { scroll-margin-top:7rem; }

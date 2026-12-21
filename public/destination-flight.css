@@ -1,0 +1,136 @@
+/* Scoped to the destination panel; the original ambient globe is unchanged. */
+.destination-flight {
+  --flight-ink: #f2fff7;
+  --flight-muted: #d3e8de;
+  --flight-live: #f9e2a8;
+  --flight-line: #c1f3da;
+  color: var(--flight-ink);
+  background: linear-gradient(145deg, #184636, #102d25 67%, #21513d);
+  border: 1px solid #789d87;
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  margin-block: 1.5rem;
+}
+.destination-flight .destination-flight__heading {
+  margin: 0 0 .45rem;
+  color: var(--flight-ink);
+  background-image: none;
+}
+.destination-flight .destination-flight__intro,
+.destination-flight .destination-flight__note {
+  margin: .45rem 0 .85rem;
+  color: var(--flight-muted);
+  text-shadow: none;
+}
+.destination-flight .destination-flight__note { font-size: .875rem; margin: .75rem 0 0; }
+.destination-flight__stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: clamp(20rem, 48vw, 28rem);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 46%, #25534b 0%, #113b32 45%, #081e19 100%);
+  border: 1px solid #4f7966;
+  border-radius: 1rem;
+}
+.destination-flight__planet,
+.destination-flight__arcs,
+.destination-flight__pins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.destination-flight__planet,
+.destination-flight__arcs,
+.destination-flight__pins { pointer-events: none; }
+.destination-flight__planet > .webgl-globe { filter: none; }
+.destination-flight__arcs { visibility: hidden; overflow: hidden; }
+.has-live-globe .destination-flight__arcs { visibility: visible; }
+.destination-flight__arcs path {
+  fill: none;
+  stroke: var(--flight-line);
+  stroke-width: 1.8;
+  opacity: .72;
+  stroke-linecap: round;
+  stroke-dasharray: 4 4;
+  filter: drop-shadow(0 1px 2px #061d18);
+}
+.destination-flight__arcs path.is-highlighted { stroke: var(--flight-live); opacity: 1; stroke-width: 2.6; stroke-dasharray: none; }
+.destination-flight__pin {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  text-decoration: none;
+  border-radius: 50%;
+}
+.destination-flight__pin[hidden],
+.destination-flight__pins[hidden] { display: none; }
+.destination-flight__pin-core {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 2px solid #c3ffde;
+  border-radius: 50%;
+  background: #123c2c;
+  color: #fff;
+  font: 850 .69rem / 1 system-ui, sans-serif;
+  letter-spacing: .02em;
+  box-shadow: 0 0 0 2px #0a2825, 0 3px 12px #0a1e1a;
+}
+.destination-flight__pin:is(:hover,:focus-visible,.is-highlighted) { z-index: 2; }
+.destination-flight__pin:is(:hover,:focus-visible,.is-highlighted) .destination-flight__pin-core {
+  background: var(--flight-live);
+  color: #182a1e;
+  border-color: #fff4d9;
+}
+.destination-flight__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.destination-flight :is(.destination-flight__link,.destination-flight__selection-link)s li { margin: 0; padding: 0; }
+.destination-flight :is(.destination-flight__link,.destination-flight__selection-link) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .45rem .85rem;
+  color: var(--flight-ink);
+  background: #163a2d;
+  border: 1px solid #87b39b;
+  border-radius: .55rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-shadow: none;
+}
+.destination-flight :is(.destination-flight__link,.destination-flight__selection-link):is(:hover,:focus-visible) { color: #142c21; background-color: var(--flight-live); }
+.destination-flight a:focus-visible { outline: 3px solid var(--flight-live); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .destination-flight *, .destination-flight *::before, .destination-flight *::after { animation: none; transition: none; }
+}
+@media (forced-colors: active) {
+  .destination-flight__arcs path { stroke: CanvasText; }
+  .destination-flight__pin-core,
+  .destination-flight :is(.destination-flight__link,.destination-flight__selection-link) { border-color: LinkText; }
+  .destination-flight a:focus-visible { outline-color: Highlight; }
+}
+.has-schematic-globe .destination-flight__arcs { visibility:visible; }
+.destination-flight__schematic { display:none; }
+.has-schematic-globe .destination-flight__schematic {
+  display:block;position:absolute;inset:auto auto .6rem .6rem;color:#ecfff3;
+  background:#102d25;padding:.25rem .45rem;border-radius:.45rem;pointer-events:none;font-size:.8rem;
+}
+.destination-flight__selection:not([hidden]) {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;
+  margin-top:.85rem;padding:.7rem .9rem;border:1px solid #87b39b;border-radius:.75rem;background:#15392c;
+}
+.destination-flight__selection h3 { margin:0;color:#ecfff3; }

@@ -158,6 +158,7 @@ function renderCanadaPage() {
       <a href="#canada-enquiries">Talk to our team</a>
     </nav>
     <div class="wrap canada-content">
+      ${renderInternationalLandmark("Canada")}
       <section class="reading-card" id="work-permits" aria-labelledby="work-permits-title">
         <h2 id="work-permits-title">Canadian work permits at a glance</h2>
         <div class="canada-permits">
@@ -590,7 +591,7 @@ const internationalLandmarks = {
   "Denmark": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/The_Nyhavn_Canal_3.jpg/330px-The_Nyhavn_Canal_3.jpg","Nyhavn, Copenhagen","European Commission","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:The_Nyhavn_Canal_3.jpg"],
   "Estonia": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Old_Town_of_Tallinn%2C_Tallinn%2C_Estonia_-_panoramio_%2858%29.jpg/330px-Old_Town_of_Tallinn%2C_Tallinn%2C_Estonia_-_panoramio_%2858%29.jpg","Tallinn Old Town","Ben Bender","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Old_Town_of_Tallinn,_Tallinn,_Estonia_-_panoramio_(58).jpg"],
   "Finland": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kirkko3.png/330px-Kirkko3.png","Helsinki Cathedral","Manster323","CC0","http://creativecommons.org/publicdomain/zero/1.0/deed.en","https://commons.wikimedia.org/wiki/File:Kirkko3.png"],
-  "France": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/330px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg","Eiffel Tower, Paris","Benh LIEU SONG","Public domain","","https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg"],
+  "France": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/330px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg","Eiffel Tower, Paris","Benh LIEU SONG","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg"],
   "Germany": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Brandenburger_Tor_abends.jpg/330px-Brandenburger_Tor_abends.jpg","Brandenburg Gate, Berlin","Thomas Wolf, www.foto-tw.de","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg"],
   "Ireland": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Cliffs-Of-Moher-OBriens-From-South.JPG/330px-Cliffs-Of-Moher-OBriens-From-South.JPG","Cliffs of Moher","Bjørn Christian Tørrissen","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Cliffs-Of-Moher-OBriens-From-South.JPG"],
   "Italy": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/330px-Colosseo_2020.jpg","Colosseum, Rome","FeaturedPics","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"],
@@ -617,9 +618,38 @@ const internationalLandmarks = {
   "United States": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/330px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg","Statue of Liberty, New York Harbour","AskALotl","CC0","http://creativecommons.org/publicdomain/zero/1.0/deed.en","https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg"]
 };
 
+// Reuse the credited landmark imagery already published in the guides.
+const extraPostcardFlagCodes = {
+  Australia:"au", Brazil:"br", Canada:"ca", "Hong Kong":"hk", Japan:"jp",
+  "New Zealand":"nz", Philippines:"ph", "Saudi Arabia":"sa", Singapore:"sg",
+  "South Africa":"za", "United Arab Emirates":"ae", "United States":"us",
+  Armenia:"am", "Türkiye":"tr"
+};
+const postcardNativeLabels = {
+  Germany:["Deutschland","de-DE"], Portugal:["Portugal","pt-PT"],
+  Czechia:["Česko","cs-CZ"], Spain:["España","es-ES"], France:["France","fr-FR"],
+  Poland:["Polska","pl-PL"], Italy:["Italia","it-IT"], Romania:["România","ro-RO"]
+};
+function postcardAttributes(name) {
+  const native = postcardNativeLabels[name];
+  return `data-destination-postcard="${escapeHtml(name)}"${native ? ` data-pronunciation="${escapeHtml(native[0])}" data-pronunciation-lang="${native[1]}"` : ""}`;
+}
+function postcardFlag(name, country) {
+  const code = country?.code || countries.find(c=>c.name===name)?.code || extraPostcardFlagCodes[name];
+  return code ? `<img class="destination-postcard-flag" src="https://flagcdn.com/w80/${escapeHtml(code)}.png" alt="" width="50" height="35" loading="lazy" decoding="async">` : "";
+}
 function renderInternationalLandmark(country, eager = false) {
   const [src, label, artist, licence, licenceUrl, source] = internationalLandmarks[country];
-  return `<figure class="planning-landmark"><img src="${escapeHtml(src)}" alt="${escapeHtml(label)}" width="640" height="400" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><figcaption><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a><span>Photo: ${escapeHtml(artist)} · ${licenceUrl ? `<a href="${escapeHtml(licenceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(licence)}</a>` : escapeHtml(licence)}</span></figcaption></figure>`;
+  return `<figure class="planning-landmark" ${postcardAttributes(country)}><div class="destination-postcard-photo"><img src="${escapeHtml(src)}" alt="${escapeHtml(label)}" width="640" height="400" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">${postcardFlag(country)}</div><figcaption><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a><span>Photo: ${escapeHtml(artist)} · ${licenceUrl ? `<a href="${escapeHtml(licenceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(licence)}</a>` : escapeHtml(licence)}</span></figcaption></figure>`;
+}
+function renderCountryPostcard(country) {
+  if (internationalLandmarks[country.name]) return `<div class="wrap destination-postcard-section">${renderInternationalLandmark(country.name)}</div>`;
+  const photo = countryPhotos[country.slug];
+  if (!photo) return "";
+  const commons = photo.match(/^https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/[^/]+\/[^/]+\/([^/]+)\//);
+  const label = commons ? country.landmark : "Work and relocation illustration";
+  const credit = commons ? `<a href="https://commons.wikimedia.org/wiki/File:${escapeHtml(commons[1])}" target="_blank" rel="noopener noreferrer">Image source and credits</a>` : "";
+  return `<div class="wrap destination-postcard-section"><figure ${postcardAttributes(country.name)}><div class="destination-postcard-photo"><img src="${escapeHtml(photo)}" alt="${escapeHtml(label)}" width="960" height="600" loading="lazy" decoding="async">${postcardFlag(country.name,country)}</div><figcaption>${escapeHtml(label)} ${credit}</figcaption></figure></div>`;
 }
 
 function renderInternationalPlanning() {
@@ -705,7 +735,9 @@ function renderServiceInformation(page) {
     const rest = countries.filter(c=>!featured.has(c.slug));
     return `<article class="editorial-page service-info-page">${editorialHero("Compare destinations", "Use these guides to prepare questions about the employer, work permission and moving abroad. If a role is already on your radar, check the vacancy and written offer separately.", "Destination directory", "arrival")}
       <div class="wrap editorial-body">${infoNav}
-       <div class="regional-links"><a href="#international-planning">Jump to international country planning</a></div>
+       <nav class="regional-links" aria-label="Destination tools"><a href="#destination-flight">Explore the globe</a><a href="#compare-destinations">Compare two destinations</a><a href="#international-planning">Jump to international country planning</a></nav>
+       <div id="destination-flight" data-destination-flight></div>
+       <section id="compare-destinations" data-epf-compare></section>
        <div class="route-card-grid" aria-label="Featured destinations">
         ${destinationOverview.map(([slug,name,region,check])=>`<section class="reading-card route-info-card"><p class="eyebrow">${escapeHtml(region)}</p><h2><a href="/${slug}/">${escapeHtml(name)}</a></h2><p>${escapeHtml(check)}</p><a class="text-link" href="/${slug}/" aria-label="Read the ${escapeHtml(name)} guide">Read the guide</a></section>`).join("")}
        </div>
@@ -728,6 +760,7 @@ function renderServiceInformation(page) {
       ${legal ? policyNav : infoNav}
       ${saudi ? `<nav class="regional-links" aria-label="Related country guides"><a href="/destinations/#international-planning">Compare destinations</a><a href="/europe-jobs-from-saudi-arabia/">Living in Saudi Arabia and planning to work in Europe?</a></nav>` : ""}
       <div class="service-info-grid">${data.sections.map(([title,body])=>`<section class="reading-card"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join("")}</div>
+      ${page.slug === "application-process" ? '<section data-epf-preparation></section>' : ''}
       ${official ? `<section class="reading-card"><h2>Official starting point</h2><p><a href="${escapeHtml(official[1])}" target="_blank" rel="noopener noreferrer">${escapeHtml(official[0])}</a></p></section>` : ""}
       <section class="reading-card service-info-next"><div><h2>Ask EuPathFinder</h2><p>${legal ? "For a service question, use our enquiries inbox. For a refund, cancellation or complaint, contact resolutions." : "Tell us the destination and the specific information you need. Please keep sensitive records out of your first message."}</p></div><div class="service-info-links"><a class="button button-gold" href="mailto:${contactEmail}">Email service enquiries</a>${legal ? `<a class="text-link" href="mailto:${resolutionsEmail}">Email resolutions</a>` : ""}</div></section>
     </div></article>`;

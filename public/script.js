@@ -788,7 +788,7 @@ function renderHome() {
     <section class="section destinations-section photo-backed-section" ${sectionPhotoStyle(workplacePhotos.logistics)} id="destinations" aria-labelledby="destinations-title">
       <div class="wrap">
         <div class="section-heading">
-          <div><h2 id="destinations-title">Choose your European destination</h2><p class="section-lead">Browse all ${countries.length} European destination guides. Each one explains what to check for that country. For Canada, see our <a href="/canada/">Canada work permit guide</a>.</p></div>
+          <div><h2 id="destinations-title">Choose your European destination</h2><p class="section-lead">Browse all ${countries.length} European destination guides. Each one explains what to check for that country. For Canada, see our <a href="/canada/">Canada work permit guide</a>.</p><a class="text-link" href="/destinations/#destination-flight">Explore the interactive globe</a> · <a class="text-link" href="/destinations/#compare-destinations">Compare two destinations</a></div>
         </div>
         <details class="destination-quick-preview">
           <summary>Quick destination preview</summary>
@@ -863,6 +863,7 @@ function renderHome() {
           <div><h2 id="process-title">How we may support your next steps</h2><p class="section-lead">The process depends on the destination, role and your circumstances. We explain the service scope before you decide whether to proceed.</p></div>
         </div>
         ${renderProcessSteps()}
+        <section data-epf-preparation></section>
       </div>
     </section>
 
@@ -1056,6 +1057,8 @@ function renderCountryPage(country) {
         </a>
       </div>
     </section>
+
+    ${renderCountryPostcard(country)}
 
     ${renderPeoplePhotoSection([
       workplacePhotos.consultation,
