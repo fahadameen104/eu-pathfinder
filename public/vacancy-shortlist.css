@@ -1,0 +1,21 @@
+.vacancy-shortlist { scroll-margin-top: 8rem; }
+.vacancy-shortlist [hidden], [data-shortlist-country] [hidden] { display: none !important; }
+.shortlist-controls, .vacancy-shortlist li {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem;
+}
+[data-shortlist-country] { margin-top: .85rem; }
+.vacancy-shortlist ul { padding-left: 0; }
+.vacancy-shortlist ul:empty { display: none; }
+.vacancy-shortlist li { border-top: 1px solid #8edacf5c; padding: .55rem 0; }
+.vacancy-shortlist li > a { flex: 1 1 15rem; overflow-wrap: anywhere; }
+.shortlist-controls button, .vacancy-shortlist li button {
+  background: #0c3839; color: #f1fffc;
+  border: 1px solid #82d7c4; border-radius: .6rem;
+  font: inherit; font-weight: 650; padding: .45rem .8rem;
+  cursor: pointer; min-height: 44px;
+}
+.shortlist-controls button.shortlist-selected { color: #092b2b; background: #bbf3e4; }
+.shortlist-controls button:focus-visible, .vacancy-shortlist button:focus-visible {
+  outline: 2px solid #e4fff7; outline-offset: 3px;
+}
+.vacancy-shortlist input { display: block; max-width: 100%; margin-block: .5rem; }
