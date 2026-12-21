@@ -1,0 +1,16 @@
+.employer-intake { scroll-margin-top: 8rem; }
+.employer-intake [hidden] { display:none !important; }
+.employer-intake-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; margin-block:1rem; }
+.employer-intake label { display:grid; gap:.35rem; align-content:start; }
+.employer-intake input, .employer-intake textarea, .employer-intake select {
+  width:100%; min-height:44px; padding:.55rem .65rem; color:#f1fffc; background:#103336;
+  border:1px solid #82d7c4; border-radius:.6rem; font:inherit;
+}
+.employer-intake input::placeholder { color:#b9d4d2; }
+.employer-intake :is(input,textarea,select,summary,button,a):focus-visible { outline:2px solid #e4fff7; outline-offset:3px; }
+.employer-intake-review { margin-top:1.25rem; padding-top:.75rem; border-top:1px solid #8edacf5c; }
+.employer-intake textarea { display:block; margin-block:.5rem 1rem; resize:vertical; }
+.employer-intake-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; }
+
+.employer-requirements { margin-block:1rem; padding:.8rem 1rem; border:1px solid #8edacf5c; border-radius:.6rem; }
+.employer-requirements summary { cursor:pointer; font-weight:650; }

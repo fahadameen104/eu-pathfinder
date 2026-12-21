@@ -1,0 +1,10 @@
+.vacancy-finder { scroll-margin-top: 8rem; }
+.vacancy-finder [hidden] { display:none !important; }
+.job-finder-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1rem; margin-block:1rem; }
+.job-finder-fields label { display:grid; align-content:start; gap:.35rem; }
+.job-finder-fields select { width:100%; min-height:44px; padding:.45rem .65rem; border:1px solid #82d7c4; border-radius:.5rem; color:#f1fffc; background:#0c3839; font:inherit; }
+.job-finder-fields select:focus-visible { outline:2px solid #e4fff7; outline-offset:3px; }
+.vacancy-finder ul { list-style:none; margin-block:1rem; padding:0; }
+.vacancy-finder li { border-top:1px solid #8edacf5c; padding:.9rem 0; }
+.vacancy-finder li p { margin:.3rem 0 .6rem; }
+.job-finder-note { font-size:.93rem; }

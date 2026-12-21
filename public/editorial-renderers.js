@@ -209,7 +209,19 @@ function renderAgencyInformationPage(kind) {
     ? "EU PathFinder Agency helps eligible applicants secure jobs with overseas employers. As an independent intermediary, we coordinate with employers to confirm vacancy details, explain job requirements and help applicants obtain employer-issued documents for their work authorisation and visa applications."
     : "This page explains how to use the information on our site and what to confirm before agreeing to a service.";
   const body = isAbout
-    ? `<section class="reading-card">
+    ? `<section class="reading-card" id="what-we-check" aria-labelledby="about-check-title">
+        <p class="eyebrow">Before you proceed</p>
+        <h2 id="about-check-title">What We Check</h2>
+        <p>When you enquire about a listed role, we go back to the employer to confirm the details that matter to you.</p>
+        <dl class="about-check-grid">
+          <div><dt>Who is hiring</dt><dd>Confirm the legal employer and where the work takes place.</dd></div>
+          <div><dt>Whether the role is open</dt><dd>Check whether the employer is still recruiting and what they require.</dd></div>
+          <div><dt>What the job involves</dt><dd>Ask for written duties, hours, contract terms and any housing arrangements.</dd></div>
+          <div><dt>Who handles the paperwork</dt><dd>Identify the employer documents needed and who is responsible for the next step.</dd></div>
+        </dl>
+        <p><a class="text-link" href="/services/#check-a-work-offer">Read the work-offer checklist</a></p>
+      </section>
+      <section class="reading-card">
         <h2>International Employment Facilitation and Documentation Coordination</h2>
         <h3>Our Services</h3>
         <ol>
@@ -221,7 +233,25 @@ function renderAgencyInformationPage(kind) {
         </ol>
         <p><a href="/services/">Explore Our Services</a> · <a href="/vacancies/">Browse Vacancy Information</a></p>
       </section>
-      <section class="reading-card"><h2>Who Makes the Decisions</h2><p>EU PathFinder Agency does not directly employ applicants or issue job offers, employment contracts, work permits or visas. Employers select candidates and issue job offers and contracts. A job offer does not guarantee a visa or work permit. The relevant government authorities decide those applications.</p><p>Any recruitment or placement services require a separate written agreement.</p></section>
+      <section class="reading-card" id="who-does-what" aria-labelledby="about-roles-title">
+        <h2 id="about-roles-title">Who Does What</h2>
+        <dl class="about-roles-grid">
+          <div><dt>EU PathFinder Agency</dt><dd>We help you explore roles, communicate with employers and coordinate employer-issued documents.</dd></div>
+          <div><dt>The Employer</dt><dd>The employer selects candidates and issues job offers, contracts and its supporting paperwork.</dd></div>
+          <div><dt>Government Authorities</dt><dd>The relevant authorities decide work authorisation and visa applications. A job offer is not a visa decision.</dd></div>
+        </dl>
+        <p>We are not the employer and do not issue job offers, work permits or visas. Recruitment or placement support requires a separate written agreement.</p>
+      </section>
+      <section class="reading-card" id="client-travel-story" aria-labelledby="about-travel-title">
+        <p class="eyebrow">Client travel story</p>
+        <h2 id="about-travel-title">A Travel Milestone in Belarus</h2>
+        <ol class="about-check-grid">
+          <li><strong>Before travel:</strong> EU PathFinder supported a group of four clients.</li>
+          <li><strong>Travel milestone:</strong> All four travelled to Belarus.</li>
+        </ol>
+        <p>The story records their travel, not an employment outcome. We’ve kept names and personal documents private.</p>
+        <p><a class="text-link" href="/client-success/#belarus-client-journey">Read the client travel story</a></p>
+      </section>
       <section class="reading-card"><h2>Our Commitment</h2><p>We’ll explain what the employer has confirmed, what still needs checking and what you need to do next, so you can make an informed decision before proceeding.</p></section>
       <section class="reading-card" id="business-information">
         <h2>Business Information</h2>
@@ -493,6 +523,25 @@ function renderVacancyCatalogue() {
     ${editorialHero('Overseas vacancy catalogue', 'Browse roles by country. Message us on WhatsApp to ask about current availability, written job terms and a service quote.', 'Work opportunities', 'logistics')}
     <div class="wrap editorial-body">
       <section class="reading-card" aria-labelledby="vacancy-catalogue-choose"><h2 id="vacancy-catalogue-choose">Choose a country</h2><nav class="regional-links" aria-label="Countries in the vacancy catalogue">${countries.map(c => `<a href="#${vacancyCountryId(c)}">${escapeHtml(c)}</a>`).join('')}</nav><p>Images are illustrations, not photos of the employer or worksite. Worker numbers show the employer request listed, not how many places remain. Employers select candidates; the relevant authorities decide visas and permits.</p></section>
+      <section class="reading-card vacancy-finder" id="job-finder" aria-labelledby="job-finder-title" hidden>
+        <h2 id="job-finder-title">Find roles that fit your experience</h2>
+        <p>Choose what you do and where you’d like to work. This search uses the listings below, not a live availability or eligibility check.</p>
+        <form data-job-finder-form>
+          <div class="job-finder-fields">
+            <label>Type of work <select name="sector"><option value="">Any type of work</option></select></label>
+            <label>Destination <select name="country"><option value="">Any destination</option></select></label>
+            <label>Language you can use at work <select name="language"><option value="">Any or not stated</option></select></label>
+          </div>
+          <div class="shortlist-controls"><button type="submit">Find roles</button><button type="reset">Reset filters</button></div>
+        </form>
+        <div data-job-finder-results hidden>
+          <h3 data-job-finder-heading tabindex="-1">Matching listings</h3>
+          <p role="status" data-job-finder-summary></p>
+          <ul data-job-finder-list></ul>
+          <a href="#shortlist">View job shortlist</a>
+        </div>
+        <p class="job-finder-note">Your choices stay on this page. When a language isn’t listed, ask our team before applying.</p>
+      </section>
       <section class="reading-card vacancy-shortlist" id="shortlist" aria-labelledby="shortlist-title" hidden>
         <h2 id="shortlist-title" tabindex="-1">Job shortlist</h2>
         <p data-shortlist-guide>Save up to eight roles, then ask about all of them in one WhatsApp message.</p>
@@ -739,6 +788,49 @@ const serviceInformationCopy = {
   }
 };
 
+function renderEmployerIntake() {
+  return `<section class="reading-card employer-intake" id="hire-with-us" aria-labelledby="hire-with-us-title">
+    <p class="eyebrow">For employers</p>
+    <h2 id="hire-with-us-title">Hire With Us</h2>
+    <p>Tell EU PathFinder where you’re hiring, which roles you need to fill and when you want people to start. We can then discuss the requirements and whether we can support the search.</p>
+    <form data-employer-intake hidden>
+      <div class="employer-intake-fields">
+        <label>Country or work location <input name="location" type="text" required maxlength="90" autocomplete="off" placeholder="e.g. Portugal, Porto"></label>
+        <label>Role or roles <input name="roles" type="text" required maxlength="120" autocomplete="off" placeholder="e.g. Warehouse operatives"></label>
+        <label>Number of workers <input name="headcount" type="number" required min="1" step="1" max="100000" inputmode="numeric"></label>
+        <label>Hiring window <input name="window" type="text" maxlength="90" autocomplete="off" placeholder="e.g. March–April (optional)"></label>
+      </div>
+      <details class="employer-requirements">
+        <summary>Role requirements (optional)</summary>
+        <p>Add what you know. We can discuss anything that is still open.</p>
+        <div class="employer-intake-fields">
+          <label>Main duties <input name="duties" maxlength="140" autocomplete="off" placeholder="e.g. Picking, packing and stock handling"></label>
+          <label>Required skills or licences <input name="skills" maxlength="140" autocomplete="off" placeholder="e.g. Forklift certificate"></label>
+          <label>Hours or shifts <input name="schedule" maxlength="100" autocomplete="off" placeholder="e.g. 40 hours a week, two shifts"></label>
+          <label>Employer-side paperwork <select name="paperwork">
+            <option value="">Not stated yet</option>
+            <option value="available">Our team can prepare employer documents</option>
+            <option value="discuss">We need to discuss what’s required</option>
+          </select></label>
+        </div>
+      </details>
+      <button type="submit" class="button button-gold">Prepare email draft</button>
+    </form>
+    <section class="employer-intake-review" data-employer-review hidden aria-labelledby="employer-review-title">
+      <h3 id="employer-review-title" tabindex="-1">Review your hiring enquiry</h3>
+      <label for="employer-draft-text">Message to EU PathFinder</label>
+      <textarea id="employer-draft-text" rows="9" readonly></textarea>
+      <div class="employer-intake-actions">
+        <a class="button button-gold" data-employer-email>Open email draft</a>
+        <button class="button" type="button" data-employer-copy>Copy message</button>
+      </div>
+      <p role="status" data-employer-status></p>
+    </section>
+    <p>Your entries stay on this page until you choose to send an email. Nothing is published. Please don’t include candidate records or identity documents.</p>
+    <p>Prefer to write directly? <a href="mailto:${contactEmail}?subject=Employer%20hiring%20enquiry">${contactEmail}</a>.</p>
+  </section>`;
+}
+
 function renderServiceInformation(page) {
   const infoNav = `<nav class="regional-links service-info-links" aria-label="Planning resources"><a href="/destinations/">Destination directory</a><a href="/work-with-us/">Who we help</a><a href="/application-process/">Application process</a><a href="/vacancies/">Vacancy information</a></nav>`;
   const policyNav = `<nav class="regional-links service-info-links" aria-label="Related policies"><a href="/legal-notice/">Legal Notice</a><a href="/disclaimer/">Disclaimer</a><a href="/terms/">Service terms</a><a href="/privacy/">Privacy</a><a href="/refund-policy/">Refunds and cancellations</a></nav>`;
@@ -771,6 +863,7 @@ function renderServiceInformation(page) {
     <div class="wrap editorial-body">
       ${legal ? policyNav : infoNav}
       ${saudi ? `<nav class="regional-links" aria-label="Related country guides"><a href="/destinations/#international-planning">Compare destinations</a><a href="/europe-jobs-from-saudi-arabia/">Living in Saudi Arabia and planning to work in Europe?</a></nav>` : ""}
+      ${page.slug === "work-with-us" ? renderEmployerIntake() : ""}
       <div class="service-info-grid">${data.sections.map(([title,body])=>`<section class="reading-card"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join("")}</div>
       ${page.slug === "application-process" ? '<section data-epf-preparation></section>' : ''}
       ${official ? `<section class="reading-card"><h2>Official starting point</h2><p><a href="${escapeHtml(official[1])}" target="_blank" rel="noopener noreferrer">${escapeHtml(official[0])}</a></p></section>` : ""}

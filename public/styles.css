@@ -4477,3 +4477,21 @@ body.home-page { background-color: #092219; }
   .home-page .page-theme .ambient-globe.globe-host { opacity: .63; }
   .home-page .page-theme .ambient-logo { opacity: .77; }
 }
+
+/* About page information cards; keep the shared site branding unchanged. */
+.services-editorial :is(#what-we-check, #who-does-what, #client-travel-story) { scroll-margin-top: 8rem; }
+.about-check-grid, .about-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+  margin-block: 1rem;
+}
+.about-check-grid > div, .about-roles-grid > div, .about-check-grid > li {
+  border: 1px solid #8edacf5c;
+  border-radius: .65rem;
+  background: #10333685;
+  padding: .8rem .95rem;
+}
+.services-editorial ol.about-check-grid { list-style-position: inside; padding-inline-start: 0; }
+.about-check-grid dt, .about-roles-grid dt { font-weight: 700; }
+.about-check-grid dd, .about-roles-grid dd { margin: .3rem 0 0; }

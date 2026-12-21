@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const [about, gallery, home] = await Promise.all(["about","client-success",""].map(p => readFile(new URL(`../public/${p ? p+"/" : ""}index.html`,import.meta.url),"utf8")));
+for(const id of ["what-we-check","who-does-what","client-travel-story"]) assert.match(about,new RegExp('id="'+id+'"'));
+assert.match(about,/A job offer is not a visa decision/);
+assert.match(about,/All four travelled to Belarus/);
+assert.match(about,/not an employment outcome/);
+assert.match(about,/href="\/client-success\/#belarus-client-journey"/);
+assert.match(gallery,/id="belarus-client-journey"/);
+assert.match(gallery,/separate gallery, not a photo record of the Belarus case above/);
+assert.doesNotMatch(home,/id="what-we-check"/);
+console.log("About checks passed: trust sections, distinct responsibilities and a verified story link without unrelated imagery.");
