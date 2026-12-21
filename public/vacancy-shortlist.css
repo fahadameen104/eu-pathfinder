@@ -19,3 +19,35 @@
   outline: 2px solid #e4fff7; outline-offset: 3px;
 }
 .vacancy-shortlist input { display: block; max-width: 100%; margin-block: .5rem; }
+
+.shortlist-mobile { display: none; }
+@media (max-width: 700px) {
+  .shortlist-mobile:not([hidden]) {
+    position: fixed;
+    inset-inline: 0;
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    width: min(calc(100% - 2rem), 24rem);
+    margin-inline: auto;
+    padding: .15rem .45rem .15rem .9rem;
+    border: 1px solid #82d7c4;
+    border-radius: 1rem;
+    background: #0b3536f0;
+    color: #f1fffc;
+    box-shadow: 0 .5rem 1.65rem #001c1b60;
+    backdrop-filter: blur(10px);
+  }
+  .shortlist-mobile a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: .6rem;
+    color: #bafbea;
+    font-weight: 650;
+  }
+  .shortlist-mobile a:focus-visible { outline: 2px solid #e4fff7; outline-offset: 2px; }
+}

@@ -29,7 +29,7 @@ function slot(id,name,country) {
 }
 const slots=[slot("epf-03","Packer","Belgium"),slot("epf-06","Warehouse worker","Czech Republic"),slot("epf-18","Under review","Moldova"),slot("epf-23","Truck driver","Poland")];
 const doc={querySelector:s=>s===".vacancy-finder"?section:undefined,querySelectorAll:()=>slots,createElement:()=>new El()};
-runInNewContext(script,{document:doc,MutationObserver:class {}});
+runInNewContext(script,{document:doc,URLSearchParams,MutationObserver:class {}});
 assert.equal(section.hidden,false);
 const find=()=>form.handlers.submit({preventDefault() {}});
 fields.sector.value="warehouse";fields.language.value="French";find();
@@ -49,3 +49,11 @@ form.handlers.reset();
 assert.equal(results.hidden,true);
 assert.equal(list.children.length,0);
 console.log("Job Finder checks passed: search, language ranking, unknowns, review exclusion and shortlist integration.");
+fields.sector.value="";
+fields.country.value="";
+fields.language.value="";
+runInNewContext(script,{document:doc,URLSearchParams,location:{search:"?sector=warehouse&destination=Belgium",hash:""},MutationObserver:class {}});
+assert.equal(fields.sector.value,"warehouse");
+assert.equal(fields.country.value,"Belgium");
+assert.equal(list.children.length,1);
+assert.match(list.children[0].children[0].textContent,/Packer/);

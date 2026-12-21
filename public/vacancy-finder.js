@@ -163,7 +163,7 @@
       if (mirror.textContent !== text) mirror.textContent = text;
     }
   }
-  function showResults() {
+  function showResults(moveFocus = true) {
     const sectorValue = sector.value;
     const countryValue = country.value;
     const languageValue = language.value;
@@ -210,7 +210,7 @@
       ? matches.length + (matches.length === 1 ? " matching listing." : " matching listings.") +
         (languageValue ? " Listings that name your language appear first, followed by listings that do not state a language." : "")
       : "No listings match those choices. Try a different destination or type of work.";
-    heading.focus();
+    if (moveFocus) heading.focus();
   }
 
   form.addEventListener("submit", event => {event.preventDefault(); showResults();});
@@ -222,4 +222,15 @@
   const shortlist = document.querySelector(".vacancy-catalogue");
   if (shortlist) new MutationObserver(syncSaved).observe(shortlist, {subtree:true, attributes:true, attributeFilter:["aria-pressed"]});
   panel.hidden = false;
+  const query = new URLSearchParams(typeof location === "undefined" ? "" : location.search);
+  const sectorFromLink = query.get("sector");
+  const countryFromLink = query.get("destination");
+  const validSector = Object.hasOwn(labels, sectorFromLink);
+  const validCountry = cards.some(card => card.country === countryFromLink);
+  if (validSector) sector.value = sectorFromLink;
+  if (validCountry) country.value = countryFromLink;
+  if (validSector || validCountry) showResults(false);
+  if (typeof location !== "undefined" && location.hash === "#job-finder") {
+    requestAnimationFrame(() => panel.scrollIntoView());
+  }
 })();

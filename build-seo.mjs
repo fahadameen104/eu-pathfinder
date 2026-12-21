@@ -27,7 +27,7 @@ const stylesheet = (await readFile(new URL("styles.css", publicDir), "utf8")).re
 const analytics = (await readFile(new URL("analytics.js", publicDir), "utf8")).replace(/\r\n/g, "\n");
 const globe = (await readFile(new URL("globe.js", publicDir), "utf8")).replace(/\r\n/g, "\n");
 const advertising = (await readFile(new URL("advertising.js", publicDir), "utf8")).replace(/\r\n/g, "\n");
-const effectAssets = ["journey-tools", "destination-flight", "destination-postcard", "vacancy-card-effects", "vacancy-shortlist", "vacancy-finder", "employer-intake"];
+const effectAssets = ["journey-tools", "destination-flight", "destination-postcard", "vacancy-card-effects", "vacancy-shortlist", "vacancy-finder", "employer-intake", "offer-checklist"];
 const effectDigest = (await Promise.all(effectAssets.flatMap(base => ["css", "js"].map(ext =>
   readFile(new URL(`${base}.${ext}`, publicDir), "utf8")
 )))).join("\n");
@@ -37,6 +37,7 @@ const effectFiles = (pathname) => {
   if (["/", "/destinations", "/application-process"].includes(pathname)) files.push("journey-tools");
   if (pathname === "/destinations") files.push("destination-flight");
   if (pathname === "/work-with-us") files.push("employer-intake");
+  if (pathname === "/services") files.push("offer-checklist");
   if (pathname === "/vacancies") files.push("vacancy-card-effects", "vacancy-shortlist", "vacancy-finder");
   if (["/destinations", "/canada", "/saudi-arabia"].includes(pathname) || countrySlugs.includes(pathname.slice(1))) files.push("destination-postcard");
   return files;

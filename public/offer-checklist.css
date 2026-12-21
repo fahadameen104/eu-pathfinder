@@ -1,0 +1,13 @@
+.offer-checklist {
+  margin-block: 1.2rem;
+  padding: clamp(.8rem, 3vw, 1.4rem);
+  border: 1px solid #8edacf5c;
+  border-radius: .85rem;
+  background: #10333687;
+}
+.offer-checklist[hidden] { display: none !important; }
+.offer-checklist fieldset { border: 0; padding: 0; min-width: 0; }
+.offer-checklist legend { font-weight: 700; margin-bottom: .4rem; }
+.offer-checklist label { display:flex; gap:.6rem; align-items:center; min-height:44px; margin:0; cursor:pointer; }
+.offer-checklist input { accent-color: #a8f1dc; }
+.offer-checklist button:focus-visible, .offer-checklist input:focus-visible { outline: 2px solid #e4fff7; outline-offset: 3px; }

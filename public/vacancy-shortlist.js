@@ -13,6 +13,28 @@
   const urlInput = fallback.querySelector("input");
   const heading = panel.querySelector("h2");
   const roles = new Map();
+  const shortcut = document.getElementById?.("shortlist-mobile");
+  const shortcutCount = shortcut?.querySelector("[data-shortlist-count]");
+  let panelInView = false;
+  const campaignValue = new URL(window.location.href || "https://eupathfinder.agency/vacancies/").searchParams.get("campaign") || "";
+  const campaign = /^EPF-[A-Z]{2}-[A-Z]{2,5}-[A-Z]{2,5}-[0-9]{4}$/.test(campaignValue) ? campaignValue : "";
+  const reference = campaign ? "\n\nCampaign reference: " + campaign : "";
+
+  // Update only existing EPF business links. No identifiers are sent unless the visitor sends the draft.
+  if (reference) for (const link of document.querySelectorAll(".vacancy-contact-links a[href]")) {
+    const href = new URL(link.href);
+    const text = href.searchParams.get("text");
+    if (href.origin !== "https://wa.me" || !["/447822037104", "/14696268272"].includes(href.pathname) ||
+        !text || text.includes(reference)) continue;
+    href.searchParams.set("text", text + reference);
+    link.href = href.href;
+  }
+
+  function updateShortcut() {
+    if (!shortcut || !shortcutCount) return;
+    shortcut.hidden = !selected.length || panelInView;
+    shortcutCount.textContent = selected.length + (selected.length === 1 ? " role saved" : " roles saved");
+  }
 
   for (const slot of document.querySelectorAll("[data-shortlist-country]")) {
     const card = slot.closest(".vacancy-catalogue-card");
@@ -99,11 +121,12 @@
     }
     const draft = "Hello EU PathFinder Agency, I’m interested in these listed roles:\n\n" +
       lines.map(line => "• " + line).join("\n") +
-      "\n\nPlease confirm current availability, written job terms and your service quote.";
+      "\n\nPlease confirm current availability, written job terms and your service quote." + reference;
     for (const contact of actions.querySelectorAll("[data-shortlist-wa]")) {
       contact.href = "https://wa.me/" + contact.dataset.shortlistWa + "?text=" + encodeURIComponent(draft);
     }
     announce(note);
+    updateShortcut();
     if (previouslyVisibleFocus(active) && !selected.length) heading.focus();
     else if (oldIndex >= 0) list.children[Math.min(oldIndex, list.children.length - 1)]?.querySelector("button")?.focus();
   }
@@ -140,6 +163,15 @@
     render(selected.length ? "" : "This link has no currently listed roles.");
     panel.scrollIntoView();
   });
+  if (shortcut) {
+    shortcut.querySelector("a").addEventListener("click", () => heading.focus({preventScroll: true}));
+    if (typeof IntersectionObserver !== "undefined") {
+      new IntersectionObserver(([entry]) => {
+        panelInView = entry.isIntersecting && entry.intersectionRatio >= .15;
+        updateShortcut();
+      }, {threshold: [.15]}).observe(panel);
+    }
+  }
   const openedShared = readShared();
   panel.hidden = false;
   render(openedShared && !selected.length ? "This link has no currently listed roles." : "");

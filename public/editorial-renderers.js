@@ -22,6 +22,19 @@ function renderFocusedServicesPage() {
       <li><strong>Service agreement:</strong> Mark what the adviser will do, what you will do, and what depends on the employer or an authority. Ask who will give you updates and how you can cancel.</li>
       <li><strong>Application:</strong> Write down the proposed work route, the authority that decides, who files the application, and how you will recognise an official decision.</li>
     </ol>
+    <section class="offer-checklist" aria-labelledby="offer-checklist-title" hidden>
+      <h3 id="offer-checklist-title">Your Job-Offer Checklist</h3>
+      <p>Tick an item only after you’ve checked it. Nothing is uploaded or saved, and completing this list doesn’t verify the offer.</p>
+      <fieldset>
+        <legend>What have you confirmed?</legend>
+        <label><input type="checkbox" autocomplete="off" data-next="Confirm the employer’s legal name and the worksite using a contact you found independently."> Employer and worksite</label>
+        <label><input type="checkbox" autocomplete="off" data-next="Ask for the main job duties, pay and working hours in writing."> Written duties, pay and hours</label>
+        <label><input type="checkbox" autocomplete="off" data-next="Check the written housing arrangement, or confirm that it isn’t included."> Housing terms or no housing</label>
+        <label><input type="checkbox" autocomplete="off" data-next="Confirm who prepares each document, who files the application and which authority decides it."> Paperwork responsibilities</label>
+      </fieldset>
+      <p role="status" data-offer-progress></p>
+      <button type="button" class="button" data-offer-reset>Clear my checks</button>
+    </section>
     <h3>Example: an offer says accommodation is included</h3>
     <p>Ask the employer for the location, whether the room is shared, when you can move in, and what happens if the start date changes or the job ends early. If the offer is silent on these details, record them as unconfirmed rather than assuming they’re included.</p>
     <h3>When to pause</h3>
@@ -554,6 +567,10 @@ function renderVacancyCatalogue() {
           <div class="vacancy-contact-links"><a data-shortlist-wa="447822037104">WhatsApp · Middle East &amp; Africa</a><a data-shortlist-wa="14696268272">WhatsApp · All Other Regions</a></div>
         </div>
       </section>
+      <nav class="shortlist-mobile" id="shortlist-mobile" aria-label="Job shortlist shortcut" hidden>
+        <span data-shortlist-count></span>
+        <a href="#shortlist">View shortlist</a>
+      </nav>
       ${countries.map(country => `<section class="vacancy-country" id="${vacancyCountryId(country)}" aria-labelledby="${vacancyCountryId(country)}-heading"><h2 id="${vacancyCountryId(country)}-heading">${escapeHtml(country)}</h2><div class="vacancy-catalogue-grid">${publicVacancyRows.filter(r=>r.country===country).map(r => `<article class="reading-card vacancy-catalogue-card" id="${r.id}" aria-labelledby="${r.id}-title"><img class="vacancy-catalogue-art" src="/images/vacancies/${r.id}.jpg" width="640" height="640" loading="lazy" decoding="async" alt=""><div class="vacancy-catalogue-copy"><p class="eyebrow">${r.id.toUpperCase()} · ${r.review?'Under review':'Listed role'}</p><h3 id="${r.id}-title">${escapeHtml(r.title)}</h3><p>${escapeHtml(r.description)}</p>${r.workers ? `<p><strong>Listed request:</strong> ${r.workers} workers</p>` : ''}${r.review?'':`${vacancyWhatsApp(`${r.id.toUpperCase()} – ${r.title}, ${r.country}`)}<div class="shortlist-controls" data-shortlist-country="${escapeHtml(r.country)}"></div>`}</div></article>`).join('')}</div></section>`).join('')}
       <section class="reading-card"><h2>Before you apply</h2><p>Ask for the employer’s legal name, actual worksite, written pay and hours, contract dates, and any housing or insurance terms. Send only the role reference and a short description of your experience in your first message, not passport scans or payment details.</p>${vacancyWhatsApp()}<p><a href="/application-process/">Application process</a> · <a href="/legal-notice/">Legal notice</a> · <a href="/disclaimer/">Disclaimer</a></p></section>
     </div></article>`;
