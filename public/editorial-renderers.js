@@ -52,7 +52,7 @@ function renderInsightArticle(article) {
     <section id="article-overview" class="reading-card"><h2>What to consider</h2>${article.paragraphs.map(p=>`<p>${escapeHtml(p)}</p>`).join("")}</section>
     <section id="article-checklist" class="reading-card"><h2>Your preparation checklist</h2><ul class="check-list">${article.checklist.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul></section>
     <section id="article-resources" class="reading-card"><h2>Check the official information</h2>${articleSources(article.source)}<p>For a particular application, follow the destination government or embassy’s current instructions. Rules, eligibility and application locations depend on your circumstances. For non-EU destinations, use that country’s own immigration authority.</p></section>
-    <section id="article-next" class="reading-card"><h2>Turn your questions into a plan</h2><p>Tell us your nationality, current residence, occupation, experience and the destination you are considering. Keep sensitive documents out of the initial enquiry.</p><p>Recruitment or placement applies only under a separate written agreement. No job, visa or permit outcome is guaranteed.</p><a class="button button-gold" href="/services/#services-contact">Discuss your next step <span aria-hidden="true">↗</span></a></section>
+    <section id="article-next" class="reading-card"><h2>Turn your questions into a plan</h2><p>Tell us your nationality, current residence, occupation, experience and the destination you are considering. Keep sensitive documents out of the initial enquiry.</p><p>Recruitment or placement applies only under a separate written agreement. A job offer does not guarantee a visa or work permit.</p><a class="button button-gold" href="/services/#services-contact">Discuss your next step <span aria-hidden="true">↗</span></a></section>
     <section class="related-insights"><h2>Keep reading</h2>${editorialContent.articles.filter(x=>x.slug!==article.slug&&x.category===article.category).slice(0,2).map(x=>`<p><a href="/insights/${x.slug}/">${escapeHtml(x.title)}</a></p>`).join("")}</section></div></div></article>`;
 }
 const legalSubheadings=new Set(["Contact Information","Personal Information","Technical Information","Communication Information","Payment Information","Accuracy of Information","Withdrawal of Consent","Scope of Data Rights","Service Nature","Cancellation Requests","Refund Eligibility","Generally Non-Refundable Items","Refused Applications","Refund Processing","Refund Complaints"]);
@@ -205,7 +205,7 @@ function renderAgencyInformationPage(kind) {
   const isAbout = kind === "about";
   const title = isAbout ? "About EU PathFinder Agency" : "Website and service terms";
   const intro = isAbout
-    ? "EU PathFinder Agency helps people explore overseas employment opportunities and understand what they need to apply. As an independent intermediary, we coordinate with employers to confirm vacancy details, explain job requirements and help applicants obtain employer-issued documents for their work authorisation and visa applications."
+    ? "EU PathFinder Agency helps eligible applicants secure jobs with overseas employers. As an independent intermediary, we coordinate with employers to confirm vacancy details, explain job requirements and help applicants obtain employer-issued documents for their work authorisation and visa applications."
     : "This page explains how to use the information on our site and what to confirm before agreeing to a service.";
   const body = isAbout
     ? `<section class="reading-card">
@@ -220,7 +220,7 @@ function renderAgencyInformationPage(kind) {
         </ol>
         <p><a href="/services/">Explore Our Services</a> · <a href="/vacancies/">Browse Vacancy Information</a></p>
       </section>
-      <section class="reading-card"><h2>Who Makes the Decisions</h2><p>EU PathFinder Agency does not directly employ applicants or issue job offers, employment contracts, work permits or visas. Employers select candidates and issue job offers and contracts. The relevant government authorities decide work authorisation and visa applications.</p><p>Any recruitment or placement services require a separate written agreement.</p></section>
+      <section class="reading-card"><h2>Who Makes the Decisions</h2><p>EU PathFinder Agency does not directly employ applicants or issue job offers, employment contracts, work permits or visas. Employers select candidates and issue job offers and contracts. A job offer does not guarantee a visa or work permit. The relevant government authorities decide those applications.</p><p>Any recruitment or placement services require a separate written agreement.</p></section>
       <section class="reading-card"><h2>Our Commitment</h2><p>We’ll explain what the employer has confirmed, what still needs checking and what you need to do next, so you can make an informed decision before proceeding.</p></section>
       <section class="reading-card" id="business-information">
         <h2>Business Information</h2>

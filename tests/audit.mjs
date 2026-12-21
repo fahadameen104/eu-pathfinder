@@ -8,6 +8,7 @@ runInNewContext(source.slice(0,source.indexOf('document.querySelector("#year")')
 const reply=q=>runInNewContext(`getAssistantReply(${JSON.stringify(q)})`,scope).message;
 assert.match(reply('How much do your services cost?'),/written agreement/i);
 assert.match(reply('Can you guarantee a visa or work permit?'),/^No\./);
+assert.match(reply('Can you guarantee a job?'),/Employers select candidates and issue written job offers/);
 assert.match(reply('Which countries can you help with?'),/37 destination guides/);
 assert.match(reply('What are the fees for calling an adviser?'),/written agreement/i);
 assert.match(reply('hidden fees before I commit'),/written agreement/i);

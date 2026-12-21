@@ -297,7 +297,7 @@ const faqs = [
   ["Which destinations are covered?", "The site currently has 37 destination guides. Open a destination page to review general information about sectors, common documents and the process. Availability and requirements depend on the country, role and employer."],
   ["What does the process involve?", "The site outlines a typical seven-stage process, from an initial consultation and document preparation through permit and visa applications, travel preparation and arrival support. The exact steps vary by destination and case; the relevant authorities make all permit and visa decisions."],
   ["What documents might I need?", "A valid passport, an updated CV, education or professional certificates, and evidence of work experience are common starting points. The destination authority and employer set the actual requirements, so confirm the current checklist for your case before arranging documents."],
-  ["Can you guarantee a job, visa or work permit?", "No. Job offers, work permits and visas cannot be guaranteed by EU PathFinder Agency. Employers make hiring decisions, and government authorities decide permit and visa applications. Check official requirements and independently verify any employer and written job offer."],
+  ["How do you help applicants secure a job?", "We help eligible applicants pursue employer-confirmed vacancies and coordinate communication and employment documents. Employers select candidates and issue written job offers. A job offer does not guarantee a visa or work permit; the relevant authorities make those decisions."],
   ["Can I apply from a Gulf country?", "Some destination authorities accept applications from people who legally reside in a Gulf country, but rules vary. Your nationality and residence status may affect where you can apply. Check the destination's official embassy or visa authority before making plans."],
   ["How can I check that a job offer is genuine?", "Ask for the employer's full legal name, the specific role and written terms. Verify the employer and vacancy independently, and confirm immigration requirements through official government sources. Do not rely on promises of guaranteed approval."],
   ["How do I ask about my situation?", "Email EU PathFinder Agency using the contact link on this site. Share only the information needed for an initial enquiry; do not send passport scans or other sensitive documents until you have confirmed how they will be handled."],
@@ -560,7 +560,7 @@ function renderEnquiryForm() {
 
 function renderContactSection({
   title = "Tell us what you are planning",
-  description = "Share a few details and an adviser can reply with the next steps. No job, permit or visa outcome is guaranteed.",
+  description = "Share a few details and an adviser can reply with the next steps. Visa and work-permit approval is not guaranteed.",
   id = "contact"
 } = {}) {
   return `
@@ -780,7 +780,7 @@ function renderHome() {
             </a>
           </div>
           <p class="hero-supporting"><a href="/canada/">Planning to work in Canada instead? Explore Canada services.</a></p>
-          <p class="hero-scope">We don’t guarantee jobs or permits. Recruitment or placement requires a separate written agreement.</p>
+          <p class="hero-scope">We help eligible applicants secure jobs with overseas employers. Recruitment or placement requires a separate written agreement.</p>
         </div>
       </div>
     </section>
@@ -897,7 +897,7 @@ function renderHome() {
           <li><strong>Protect your personal information</strong><p>Do not send passport scans, bank credentials, card details, passwords or one-time codes in an initial chat. Confirm how documents will be handled before sharing them.</p></li>
           <li><strong>Verify credentials with the issuer</strong><p>Ask for the issuing authority, registration or certificate number, scope and expiry date, then confirm the record directly with the issuing body.</p></li>
         </ul>
-        <p class="review-note">EU PathFinder Agency cannot guarantee a job offer, work permit or visa. Employers make hiring decisions; government authorities decide applications.</p>
+        <p class="review-note">We help you pursue employer-confirmed vacancies and coordinate the hiring process. Employers issue job offers. A job offer does not guarantee a visa or work permit; the relevant authorities make those decisions.</p>
       </div>
     </section>
 
@@ -1280,7 +1280,7 @@ function renderWorkerMarketPage(market) {
           ${market.seoFaq ? `
           <details class="faq-item">
             <summary>${escapeHtml(market.seoFaq)}</summary>
-            <div class="faq-answer"><p>Possible roles depend on your skills and experience, the employer and the destination's current rules. Contact EU PathFinder Agency to discuss your background and the destinations you are considering. This page does not advertise a vacancy or guarantee a job offer.</p></div>
+            <div class="faq-answer"><p>Possible roles depend on your skills and experience, the employer and the destination's current rules. Contact EU PathFinder Agency to discuss your background and the destinations you are considering. This guide is not a vacancy listing. Visit our vacancy catalogue to explore roles and ask us to confirm availability with the employer.</p></div>
           </details>
           ` : ""}
           <details class="faq-item">
@@ -1288,8 +1288,8 @@ function renderWorkerMarketPage(market) {
             <div class="faq-answer"><p>That depends on the destination, role, employer and current immigration rules. Review the country guide and verify the official requirements for your situation before making a decision.</p></div>
           </details>
           <details class="faq-item">
-            <summary>Can EU PathFinder Agency guarantee a job, visa or work permit?</summary>
-            <div class="faq-answer"><p>No. Employers make hiring decisions, and work-permit and visa decisions belong to the relevant authorities. Be cautious of anyone promising guaranteed approval.</p></div>
+            <summary>How does EU PathFinder Agency help me secure a job?</summary>
+            <div class="faq-answer"><p>We help eligible applicants pursue employer-confirmed vacancies and coordinate the next steps. Employers issue job offers. A job offer does not guarantee a visa or work permit; the relevant authorities make those decisions.</p></div>
           </details>
           <details class="faq-item">
             <summary>How can I check the fees before I start?</summary>
@@ -1311,7 +1311,7 @@ function renderWorkerMarketPage(market) {
     ${renderGuideCards()}
     ${renderContactSection({
       title: `Start a conversation from ${market.country}`,
-      description: "Share your nationality, where you currently live, work experience and the kind of role you are exploring. We can discuss support options. No job, permit or visa outcome is guaranteed.",
+      description: "Share your nationality, where you currently live, work experience and the kind of role you are exploring. We can discuss support options. Visa and work-permit approval is not guaranteed.",
       id: "market-contact"
     })}
 
@@ -1479,7 +1479,8 @@ function getAssistantReply(question) {
     return answer("Ask for a written agreement that explains what is included and what to check before paying.", { href: "/terms/", label: "Read the service terms" });
   }
   if (matches(/\b(guarantee|guaranteed|approval|approved)\b/)) {
-    return answer(faqAnswer("Can you guarantee a job, visa or work permit?"));
+    if (matches(/\b(visa|visas|permit|permits|approval|approved)\b/) && !matches(/\b(job|jobs)\b/)) return answer("No. We cannot guarantee a visa or work permit. The relevant authorities make those decisions, even when you have a written job offer.");
+    return answer(faqAnswer("How do you help applicants secure a job?"));
   }
   if (matches(/\b(which countries|what countries|destinations|countries do you|countries can you)\b/)) {
     return answer(faqAnswer("Which destinations are covered?"), { href: "/#destinations", label: "Browse destinations" });
